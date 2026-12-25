@@ -1,0 +1,628 @@
+{
+  "study": "Worm GB-105A (C45 steel) - independent 3D linear-elastic FEA of the central segment |z| <= 8 mm",
+  "geometry": {
+    "step": "<REPO_ROOT>\\work\\fea\\worm_full.step",
+    "cut": "OCC intersect with box [-30,30] x [-30,30] x [-8,8]",
+    "axis": "Z (part frame)",
+    "nominal": {
+      "pitch_radius_mm": 12.0,
+      "tip_radius_mm": 14.0,
+      "root_radius_mm": 9.6,
+      "lead_mm": 12.5664
+    }
+  },
+  "material": {
+    "part": "Worm shaft GB-105A / 05a_Input_Shaft (delivered STEP work/fea/worm_full.step, cut |z|<=8)",
+    "material": "C45 steel (homogeneous, isotropic, linear-elastic)",
+    "E_MPa": 210000.0,
+    "nu": 0.3,
+    "density_kg_m3": 7850.0,
+    "Rp0_2_MPa": 430.0,
+    "Rm_MPa": 650.0
+  },
+  "load": {
+    "point": "rated worm-wheel mesh, worm thread flank patch near theta = +90 deg (part frame, worm axis = Z)",
+    "P_in_kW": 0.25,
+    "n_in_rpm": 1400.0,
+    "T_in_Nm": 1.7052,
+    "Fa1_N": 682.07,
+    "Fr1_N": 248.25,
+    "Ft1_N": 142.1,
+    "F_vector_rated_N": [
+      142.1,
+      -248.25,
+      -682.07
+    ],
+    "peak_factor": 2.0
+  },
+  "constraints": "all DOFs fixed on both cut end faces z = +-8 mm (sub-model with fixed ends)",
+  "root_zone_definition_mm": {
+    "r_min": 9.4,
+    "r_max": 10.8
+  },
+  "acceptance": {
+    "rated": "SF = Rp0.2 / sigma_vm(root) >= 2.0",
+    "peak": "SF >= 1.25 at 2.0x rated forces"
+  },
+  "levels": [
+    {
+      "mesh_level": "W0",
+      "mesh_params": {
+        "lc_mm": 0.8
+      },
+      "nodes": 13975,
+      "tets": 65886,
+      "ndof": 41925,
+      "mesh_volume_mm3": 6862.7,
+      "occ_segment_volume_mm3": 6866.7,
+      "min_tet_volume_mm3": 0.004371,
+      "meshing_time_s": 3.4,
+      "assembly_time_s": 8.9,
+      "solver": "pyamg smoothed-aggregation + CG (tol=1e-09)",
+      "fixed_dofs": 5757,
+      "free_dofs": 36168,
+      "amg_setup_s": 0.77,
+      "solve_s": 5.95,
+      "cg_iterations": 112,
+      "relative_residual": 8.435889534929216e-10,
+      "converged": true,
+      "selection": {
+        "loaded_patch": {
+          "facets": 118,
+          "area_mm2": 32.011,
+          "r_range_mm": [
+            9.39,
+            11.48
+          ],
+          "z_range_mm": [
+            -0.91,
+            2.1
+          ],
+          "theta_range_deg": [
+            55.3,
+            125.0
+          ],
+          "mean_outward_normal": [
+            -0.17,
+            0.314,
+            0.924
+          ]
+        },
+        "fixed_end_face_nodes": 1919,
+        "fixed_z_planes_mm": [
+          -8.0,
+          8.0
+        ],
+        "loaded_patch_nodes_shared_with_fix": 0,
+        "root_zone_elements": 9075,
+        "geometry": {
+          "meshed_bbox_mm": [
+            [
+              -14.0,
+              -14.001,
+              -8.0
+            ],
+            [
+              14.001,
+              14.001,
+              8.0
+            ]
+          ],
+          "max_radius_mm": 14.001,
+          "expected_bbox_xy_mm": [
+            -14.0,
+            14.0
+          ],
+          "expected_max_radius_mm": 14.0,
+          "geometry_deviation": "none"
+        }
+      },
+      "traction_MPa": [
+        4.4391,
+        -7.7551,
+        -21.3074
+      ],
+      "applied_force_N": [
+        142.1,
+        -248.25,
+        -682.07
+      ],
+      "reaction_force_N": [
+        -142.1,
+        248.25,
+        682.07
+      ],
+      "force_balance_error_pct": 0.0,
+      "applied_moment_Nmm": [
+        -6520.37,
+        21.22,
+        -1366.15
+      ],
+      "reaction_moment_Nmm": [
+        6520.37,
+        -21.22,
+        1366.15
+      ],
+      "moment_balance_error_pct": 0.0,
+      "rated": {
+        "max_vm_MPa": 33.74,
+        "max_vm_loc_mm": [
+          2.039,
+          9.133,
+          0.826
+        ],
+        "root_vm_MPa": 31.227,
+        "root_vm_loc_mm": [
+          3.247,
+          8.889,
+          1.352
+        ],
+        "root_zone_vm_p99_MPa": 18.73,
+        "root_zone_vm_p95_MPa": 12.537,
+        "root_zone_vm_median_MPa": 0.528,
+        "nodal_max_vm_MPa": 23.732,
+        "max_disp_um": 0.6885,
+        "max_disp_loc_mm": [
+          2.415,
+          13.789,
+          -1.74
+        ],
+        "SF_root_vs_Rp0_2": 13.77,
+        "SF_max_vs_Rp0_2": 12.744,
+        "SF_root_vs_Rm": 20.815
+      },
+      "hotspots_rated": [
+        {
+          "vm_MPa": 33.74,
+          "loc": [
+            2.04,
+            9.13,
+            0.83
+          ]
+        },
+        {
+          "vm_MPa": 31.23,
+          "loc": [
+            3.25,
+            8.89,
+            1.35
+          ]
+        },
+        {
+          "vm_MPa": 29.8,
+          "loc": [
+            -0.03,
+            8.75,
+            1.16
+          ]
+        },
+        {
+          "vm_MPa": 28.52,
+          "loc": [
+            -1.36,
+            9.25,
+            0.32
+          ]
+        },
+        {
+          "vm_MPa": 28.47,
+          "loc": [
+            2.15,
+            8.45,
+            -3.74
+          ]
+        }
+      ],
+      "total_time_s": 19.0,
+      "peak": {
+        "load_factor": 2.0,
+        "max_vm_MPa": 67.48,
+        "max_vm_loc_mm": [
+          2.039,
+          9.133,
+          0.826
+        ],
+        "root_vm_MPa": 62.454,
+        "root_vm_loc_mm": [
+          3.247,
+          8.889,
+          1.352
+        ],
+        "max_disp_um": 1.377,
+        "SF_root_vs_Rp0_2": 6.885,
+        "SF_max_vs_Rp0_2": 6.372,
+        "SF_root_vs_Rm": 10.408,
+        "elastic_linearity_note": "peak results = 2.0 x rated (exact for linear elasticity)"
+      }
+    },
+    {
+      "mesh_level": "W1",
+      "mesh_params": {
+        "lc_mm": 0.6
+      },
+      "nodes": 30048,
+      "tets": 151170,
+      "ndof": 90144,
+      "mesh_volume_mm3": 6864.4,
+      "occ_segment_volume_mm3": 6866.7,
+      "min_tet_volume_mm3": 0.002279,
+      "meshing_time_s": 5.5,
+      "assembly_time_s": 22.7,
+      "solver": "pyamg smoothed-aggregation + CG (tol=1e-09)",
+      "fixed_dofs": 9456,
+      "free_dofs": 80688,
+      "amg_setup_s": 1.17,
+      "solve_s": 20.03,
+      "cg_iterations": 151,
+      "relative_residual": 9.163675154348584e-10,
+      "converged": true,
+      "selection": {
+        "loaded_patch": {
+          "facets": 204,
+          "area_mm2": 31.245,
+          "r_range_mm": [
+            9.35,
+            11.49
+          ],
+          "z_range_mm": [
+            -0.99,
+            2.08
+          ],
+          "theta_range_deg": [
+            55.6,
+            124.0
+          ],
+          "mean_outward_normal": [
+            -0.165,
+            0.318,
+            0.925
+          ]
+        },
+        "fixed_end_face_nodes": 3152,
+        "fixed_z_planes_mm": [
+          -8.0,
+          8.0
+        ],
+        "loaded_patch_nodes_shared_with_fix": 0,
+        "root_zone_elements": 20692,
+        "geometry": {
+          "meshed_bbox_mm": [
+            [
+              -14.0,
+              -14.001,
+              -8.0
+            ],
+            [
+              14.001,
+              14.001,
+              8.0
+            ]
+          ],
+          "max_radius_mm": 14.001,
+          "expected_bbox_xy_mm": [
+            -14.0,
+            14.0
+          ],
+          "expected_max_radius_mm": 14.0,
+          "geometry_deviation": "none"
+        }
+      },
+      "traction_MPa": [
+        4.5479,
+        -7.9452,
+        -21.8295
+      ],
+      "applied_force_N": [
+        142.1,
+        -248.25,
+        -682.07
+      ],
+      "reaction_force_N": [
+        -142.1,
+        248.25,
+        682.07
+      ],
+      "force_balance_error_pct": 0.0,
+      "applied_moment_Nmm": [
+        -6524.7,
+        150.57,
+        -1414.13
+      ],
+      "reaction_moment_Nmm": [
+        6524.7,
+        -150.57,
+        1414.13
+      ],
+      "moment_balance_error_pct": 0.0,
+      "rated": {
+        "max_vm_MPa": 46.301,
+        "max_vm_loc_mm": [
+          1.701,
+          9.328,
+          0.817
+        ],
+        "root_vm_MPa": 46.301,
+        "root_vm_loc_mm": [
+          1.701,
+          9.328,
+          0.817
+        ],
+        "root_zone_vm_p99_MPa": 19.735,
+        "root_zone_vm_p95_MPa": 13.301,
+        "root_zone_vm_median_MPa": 0.51,
+        "nodal_max_vm_MPa": 28.242,
+        "max_disp_um": 0.7378,
+        "max_disp_loc_mm": [
+          3.01,
+          13.671,
+          -1.653
+        ],
+        "SF_root_vs_Rp0_2": 9.287,
+        "SF_max_vs_Rp0_2": 9.287,
+        "SF_root_vs_Rm": 14.038
+      },
+      "hotspots_rated": [
+        {
+          "vm_MPa": 46.3,
+          "loc": [
+            1.7,
+            9.33,
+            0.82
+          ]
+        },
+        {
+          "vm_MPa": 36.14,
+          "loc": [
+            3.42,
+            8.94,
+            1.42
+          ]
+        },
+        {
+          "vm_MPa": 35.32,
+          "loc": [
+            -1.46,
+            9.18,
+            0.18
+          ]
+        },
+        {
+          "vm_MPa": 34.66,
+          "loc": [
+            0.5,
+            9.44,
+            0.75
+          ]
+        },
+        {
+          "vm_MPa": 30.68,
+          "loc": [
+            -2.82,
+            8.88,
+            0.15
+          ]
+        }
+      ],
+      "total_time_s": 49.4,
+      "peak": {
+        "load_factor": 2.0,
+        "max_vm_MPa": 92.602,
+        "max_vm_loc_mm": [
+          1.701,
+          9.328,
+          0.817
+        ],
+        "root_vm_MPa": 92.602,
+        "root_vm_loc_mm": [
+          1.701,
+          9.328,
+          0.817
+        ],
+        "max_disp_um": 1.4756,
+        "SF_root_vs_Rp0_2": 4.644,
+        "SF_max_vs_Rp0_2": 4.644,
+        "SF_root_vs_Rm": 7.019,
+        "elastic_linearity_note": "peak results = 2.0 x rated (exact for linear elasticity)"
+      }
+    },
+    {
+      "mesh_level": "W2",
+      "mesh_params": {
+        "lc_mm": 0.45
+      },
+      "nodes": 65871,
+      "tets": 349438,
+      "ndof": 197613,
+      "mesh_volume_mm3": 6865.4,
+      "occ_segment_volume_mm3": 6866.7,
+      "min_tet_volume_mm3": 0.0009041,
+      "meshing_time_s": 9.5,
+      "assembly_time_s": 52.9,
+      "solver": "pyamg smoothed-aggregation + CG (tol=1e-09)",
+      "fixed_dofs": 16248,
+      "free_dofs": 181365,
+      "amg_setup_s": 3.74,
+      "solve_s": 65.14,
+      "cg_iterations": 199,
+      "relative_residual": 8.914082306689074e-10,
+      "converged": true,
+      "selection": {
+        "loaded_patch": {
+          "facets": 364,
+          "area_mm2": 30.952,
+          "r_range_mm": [
+            9.29,
+            11.47
+          ],
+          "z_range_mm": [
+            -1.05,
+            2.11
+          ],
+          "theta_range_deg": [
+            55.6,
+            124.9
+          ],
+          "mean_outward_normal": [
+            -0.168,
+            0.317,
+            0.924
+          ]
+        },
+        "fixed_end_face_nodes": 5416,
+        "fixed_z_planes_mm": [
+          -8.0,
+          8.0
+        ],
+        "loaded_patch_nodes_shared_with_fix": 0,
+        "root_zone_elements": 48054,
+        "geometry": {
+          "meshed_bbox_mm": [
+            [
+              -14.001,
+              -14.0,
+              -8.0
+            ],
+            [
+              14.001,
+              14.0,
+              8.0
+            ]
+          ],
+          "max_radius_mm": 14.001,
+          "expected_bbox_xy_mm": [
+            -14.0,
+            14.0
+          ],
+          "expected_max_radius_mm": 14.0,
+          "geometry_deviation": "none"
+        }
+      },
+      "traction_MPa": [
+        4.591,
+        -8.0205,
+        -22.0365
+      ],
+      "applied_force_N": [
+        142.1,
+        -248.25,
+        -682.07
+      ],
+      "reaction_force_N": [
+        -142.1,
+        248.25,
+        682.07
+      ],
+      "force_balance_error_pct": 0.0,
+      "applied_moment_Nmm": [
+        -6523.19,
+        89.65,
+        -1391.65
+      ],
+      "reaction_moment_Nmm": [
+        6523.19,
+        -89.65,
+        1391.65
+      ],
+      "moment_balance_error_pct": 0.0,
+      "rated": {
+        "max_vm_MPa": 47.468,
+        "max_vm_loc_mm": [
+          2.776,
+          8.841,
+          1.261
+        ],
+        "root_vm_MPa": 40.653,
+        "root_vm_loc_mm": [
+          -0.369,
+          9.422,
+          0.654
+        ],
+        "root_zone_vm_p99_MPa": 20.569,
+        "root_zone_vm_p95_MPa": 13.703,
+        "root_zone_vm_median_MPa": 0.502,
+        "nodal_max_vm_MPa": 31.851,
+        "max_disp_um": 0.75,
+        "max_disp_loc_mm": [
+          2.909,
+          13.693,
+          -1.668
+        ],
+        "SF_root_vs_Rp0_2": 10.577,
+        "SF_max_vs_Rp0_2": 9.059,
+        "SF_root_vs_Rm": 15.989
+      },
+      "hotspots_rated": [
+        {
+          "vm_MPa": 47.47,
+          "loc": [
+            2.78,
+            8.84,
+            1.26
+          ]
+        },
+        {
+          "vm_MPa": 43.02,
+          "loc": [
+            1.16,
+            9.21,
+            0.92
+          ]
+        },
+        {
+          "vm_MPa": 42.25,
+          "loc": [
+            -2.07,
+            9.06,
+            0.21
+          ]
+        },
+        {
+          "vm_MPa": 40.65,
+          "loc": [
+            -0.37,
+            9.42,
+            0.65
+          ]
+        },
+        {
+          "vm_MPa": 38.53,
+          "loc": [
+            3.93,
+            8.52,
+            1.65
+          ]
+        }
+      ],
+      "total_time_s": 131.3,
+      "peak": {
+        "load_factor": 2.0,
+        "max_vm_MPa": 94.936,
+        "max_vm_loc_mm": [
+          2.776,
+          8.841,
+          1.261
+        ],
+        "root_vm_MPa": 81.306,
+        "root_vm_loc_mm": [
+          -0.369,
+          9.422,
+          0.654
+        ],
+        "max_disp_um": 1.5,
+        "SF_root_vs_Rp0_2": 5.289,
+        "SF_max_vs_Rp0_2": 4.529,
+        "SF_root_vs_Rm": 7.994,
+        "elastic_linearity_note": "peak results = 2.0 x rated (exact for linear elasticity)"
+      }
+    }
+  ],
+  "convergence": {
+    "from": "W1",
+    "to": "W2",
+    "dof_ratio": 2.19,
+    "max_disp_change_pct": 1.65,
+    "root_vm_change_pct": -12.2,
+    "max_vm_change_pct": 2.52,
+    "root_zone_vm_p95_change_pct": 3.02
+  }
+}

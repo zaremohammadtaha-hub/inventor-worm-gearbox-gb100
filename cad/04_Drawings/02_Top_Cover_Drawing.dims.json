@@ -1,0 +1,119 @@
+{
+  "job": "GB-102_Top_Cover_A3",
+  "sheet": "02_Top_Cover_Drawing",
+  "started": "2026-12-22T00:19:51",
+  "dims": [
+    {
+      "tag": "Cover_L_150",
+      "kind": "lin",
+      "expect": 150.0,
+      "model_mm": 150.0,
+      "raw": "150",
+      "display": "150",
+      "override": null,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "tag": "Cover_W_130",
+      "kind": "lin",
+      "expect": 130.0,
+      "model_mm": 130.0,
+      "raw": "130",
+      "display": "130",
+      "override": null,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "tag": "Cover_PitchX_120",
+      "kind": "lin",
+      "expect": 120.0,
+      "model_mm": 120.0,
+      "raw": "120",
+      "display": "120",
+      "override": null,
+      "ok": true,
+      "note": "hole pattern X"
+    },
+    {
+      "tag": "Cover_PitchY_100",
+      "kind": "lin",
+      "expect": 100.0,
+      "model_mm": 100.0,
+      "raw": "100",
+      "display": "100",
+      "override": null,
+      "ok": true,
+      "note": "hole pattern Y"
+    },
+    {
+      "tag": "Cover_R8",
+      "kind": "rad",
+      "expect": 8.0,
+      "model_mm": 8.0,
+      "raw": "R8",
+      "display": "R8",
+      "override": null,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "tag": "Cover_Bolt_4xD9",
+      "kind": "dia",
+      "expect": 9.0,
+      "model_mm": 9.0,
+      "raw": "n9",
+      "display": "4×Ø9",
+      "override": "4×Ø9",
+      "ok": true,
+      "note": "4 clearance holes for M8"
+    },
+    {
+      "tag": "Cover_Breather_M10x1.5",
+      "kind": "dia",
+      "expect": 10.0,
+      "model_mm": 10.0,
+      "raw": "n10",
+      "display": "M10x1.5",
+      "override": "M10x1.5",
+      "ok": true,
+      "note": "breather tapped hole (nominal major dia)"
+    },
+    {
+      "tag": "Cover_Breather_R34",
+      "kind": "rad",
+      "expect": 34.0,
+      "model_mm": 34.0,
+      "raw": "R34",
+      "display": "R34",
+      "override": null,
+      "ok": true,
+      "note": "breather centre 34 from plate centre on X centreline"
+    },
+    {
+      "tag": "Cover_Thick_10",
+      "kind": "lin",
+      "expect": 10.0,
+      "model_mm": 10.0,
+      "raw": "10",
+      "display": "10",
+      "override": null,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "tag": "Cover_Chamfer_1x45",
+      "kind": "lin",
+      "expect": 1.0,
+      "model_mm": 1.0,
+      "raw": "1",
+      "display": "1x45°",
+      "override": "1x45°",
+      "ok": true,
+      "note": "top perimeter chamfer leg"
+    }
+  ],
+  "count": 10,
+  "all_ok": true
+}

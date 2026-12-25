@@ -1,0 +1,229 @@
+{
+  "job": "GB-103A_103B_Bearing_Retainers_A3",
+  "sheet": "03_Bearing_Retainer_Drawing",
+  "started": "2026-12-23T16:02:28",
+  "dims": [
+    {
+      "tag": "IN_Plate_W_100",
+      "kind": "lin",
+      "expect": 100.0,
+      "model_mm": 100.0,
+      "raw": "100",
+      "display": "100",
+      "override": null,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "tag": "IN_Plate_H_84_ref",
+      "kind": "lin",
+      "expect": 84.0,
+      "model_mm": 84.0,
+      "raw": "84",
+      "display": "(84)",
+      "override": "(84)",
+      "ok": true,
+      "note": "reference: 44 + 40"
+    },
+    {
+      "tag": "IN_AxisToEdge_44",
+      "kind": "lin",
+      "expect": 44.0,
+      "model_mm": 44.0,
+      "raw": "44",
+      "display": "44",
+      "override": null,
+      "ok": true,
+      "note": "bearing axis to lower plate edge"
+    },
+    {
+      "tag": "IN_AxisToEdge_40",
+      "kind": "lin",
+      "expect": 40.0,
+      "model_mm": 40.0,
+      "raw": "40",
+      "display": "40",
+      "override": null,
+      "ok": true,
+      "note": "bearing axis to upper plate edge"
+    },
+    {
+      "tag": "IN_Corner_R14",
+      "kind": "rad",
+      "expect": 14.0,
+      "model_mm": 14.0,
+      "raw": "R14",
+      "display": "R14",
+      "override": null,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "tag": "IN_Seat_D52",
+      "kind": "dia",
+      "expect": 52.0,
+      "model_mm": 52.0,
+      "raw": "n52",
+      "display": "n52",
+      "override": null,
+      "ok": true,
+      "note": "oil seal seat D52 H8 through plate"
+    },
+    {
+      "tag": "IN_SpigotBore_D64",
+      "kind": "dia",
+      "expect": 64.0,
+      "model_mm": 64.0,
+      "raw": "n64",
+      "display": "n64",
+      "override": null,
+      "ok": true,
+      "note": "spigot bore D64 (hidden line)"
+    },
+    {
+      "tag": "IN_Spigot_OD_79.6",
+      "kind": "dia",
+      "expect": 79.6,
+      "model_mm": 79.6,
+      "raw": "n80",
+      "display": "Ø79.6",
+      "override": null,
+      "ok": true,
+      "note": "spigot dia (hidden line)"
+    },
+    {
+      "tag": "IN_Holes_4x5.5",
+      "kind": "dia",
+      "expect": 5.5,
+      "model_mm": 5.5,
+      "raw": "n6",
+      "display": "4×Ø5.5",
+      "override": "4×Ø5.5",
+      "ok": true,
+      "note": "4 clearance holes for M5 (bottom-right hole)"
+    },
+    {
+      "tag": "IN_PCD_R45_aligned",
+      "kind": "lin",
+      "expect": 45.0,
+      "model_mm": 45.0,
+      "raw": "45",
+      "display": "45",
+      "override": null,
+      "ok": true,
+      "note": "axis to hole centre on R45 PCD"
+    },
+    {
+      "tag": "IN_Plate_T_6",
+      "kind": "lin",
+      "expect": 6.0,
+      "model_mm": 6.0,
+      "raw": "6",
+      "display": "6",
+      "override": null,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "tag": "IN_Spigot_L_2",
+      "kind": "lin",
+      "expect": 2.0,
+      "model_mm": 2.0,
+      "raw": "2",
+      "display": "2",
+      "override": null,
+      "ok": true,
+      "note": "spigot length Z -2..0"
+    },
+    {
+      "tag": "OUT_Plate_OD_106",
+      "kind": "dia",
+      "expect": 106.0,
+      "model_mm": 106.0,
+      "raw": "n106",
+      "display": "n106",
+      "override": null,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "tag": "OUT_Spigot_OD_84.6",
+      "kind": "dia",
+      "expect": 84.6,
+      "model_mm": 84.6,
+      "raw": "n85",
+      "display": "Ø84.6",
+      "override": null,
+      "ok": true,
+      "note": "spigot dia (hidden line)"
+    },
+    {
+      "tag": "OUT_Seat_D55",
+      "kind": "dia",
+      "expect": 55.0,
+      "model_mm": 55.0,
+      "raw": "n55",
+      "display": "n55",
+      "override": null,
+      "ok": true,
+      "note": "oil seal seat D55 H8 through plate"
+    },
+    {
+      "tag": "OUT_SpigotBore_D70",
+      "kind": "dia",
+      "expect": 70.0,
+      "model_mm": 70.0,
+      "raw": "n70",
+      "display": "n70",
+      "override": null,
+      "ok": true,
+      "note": "spigot bore D70 (hidden line)"
+    },
+    {
+      "tag": "OUT_Holes_4x5.5",
+      "kind": "dia",
+      "expect": 5.5,
+      "model_mm": 5.5,
+      "raw": "n6",
+      "display": "4×Ø5.5",
+      "override": "4×Ø5.5",
+      "ok": true,
+      "note": "4 clearance holes for M5"
+    },
+    {
+      "tag": "OUT_PCD_R47.5_aligned",
+      "kind": "lin",
+      "expect": 47.5,
+      "model_mm": 47.5,
+      "raw": "48",
+      "display": "47.5",
+      "override": null,
+      "ok": true,
+      "note": "axis to hole centre on R47.5 PCD"
+    },
+    {
+      "tag": "OUT_Plate_T_6",
+      "kind": "lin",
+      "expect": 6.0,
+      "model_mm": 6.0,
+      "raw": "6",
+      "display": "6",
+      "override": null,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "tag": "OUT_Spigot_L_2",
+      "kind": "lin",
+      "expect": 2.0,
+      "model_mm": 2.0,
+      "raw": "2",
+      "display": "2",
+      "override": null,
+      "ok": true,
+      "note": "spigot length Z -2..0"
+    }
+  ],
+  "count": 20,
+  "all_ok": true
+}

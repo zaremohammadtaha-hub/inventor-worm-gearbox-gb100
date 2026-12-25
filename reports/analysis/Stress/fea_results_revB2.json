@@ -1,0 +1,158 @@
+{
+ "generated": "2026-12-23 07:52",
+ "geometry": "Rev B2 corrected (08_Worm_Wheel.ipt vol 11.833 cm3; 05a_Input_Shaft.ipt vol 169.349 cm3, thread crest r=14.00)",
+ "reference_load_kW": 0.25,
+ "materials": {
+  "wheel_CuSn12_Rp02_MPa": 170.0,
+  "worm_C45_Rp02_MPa": 430.0
+ },
+ "criteria": {
+  "rated_SF_min": 2.0,
+  "peak2x_SF_min": 1.25
+ },
+ "gears": {
+  "wheel": {
+   "part": "GB-113 CuSn12",
+   "levels": [
+    {
+     "mesh": "M0",
+     "tets": 132416,
+     "ndof": 87723,
+     "disp_rated_um": 3.4935,
+     "root_rated_MPa": 69.136,
+     "max_rated_MPa": 69.136,
+     "p95_rated_MPa": 32.712,
+     "root_peak2x_MPa": 138.272,
+     "SF_rated": 2.459,
+     "SF_peak2x": 1.229,
+     "force_balance_error_pct": 0.0
+    },
+    {
+     "mesh": "M1",
+     "tets": 280176,
+     "ndof": 170199,
+     "disp_rated_um": 3.5761,
+     "root_rated_MPa": 78.019,
+     "max_rated_MPa": 78.019,
+     "p95_rated_MPa": 34.064,
+     "root_peak2x_MPa": 156.038,
+     "SF_rated": 2.179,
+     "SF_peak2x": 1.089,
+     "force_balance_error_pct": 0.0
+    }
+   ],
+   "convergence": {
+    "from": "M0",
+    "to": "M1",
+    "dof_ratio": 1.94,
+    "max_disp_change_pct": 2.36,
+    "root_vm_change_pct": 12.85,
+    "max_vm_change_pct": 12.85,
+    "root_zone_vm_p95_change_pct": 4.13
+   },
+   "finest": {
+    "mesh": "M1",
+    "tets": 280176,
+    "ndof": 170199,
+    "disp_rated_um": 3.5761,
+    "root_rated_MPa": 78.019,
+    "max_rated_MPa": 78.019,
+    "p95_rated_MPa": 34.064,
+    "root_peak2x_MPa": 156.038,
+    "SF_rated": 2.179,
+    "SF_peak2x": 1.089,
+    "force_balance_error_pct": 0.0
+   },
+   "verdict_0p25kW_rated": "PASS",
+   "verdict_0p25kW_peak2x": "FAIL"
+  },
+  "worm": {
+   "part": "GB-105A C45",
+   "levels": [
+    {
+     "mesh": "W0",
+     "tets": 65886,
+     "ndof": 41925,
+     "disp_rated_um": 0.6885,
+     "root_rated_MPa": 31.227,
+     "max_rated_MPa": 33.74,
+     "p95_rated_MPa": 12.537,
+     "root_peak2x_MPa": 62.454,
+     "SF_rated": 13.77,
+     "SF_peak2x": 6.885,
+     "force_balance_error_pct": 0.0
+    },
+    {
+     "mesh": "W1",
+     "tets": 151170,
+     "ndof": 90144,
+     "disp_rated_um": 0.7378,
+     "root_rated_MPa": 46.301,
+     "max_rated_MPa": 46.301,
+     "p95_rated_MPa": 13.301,
+     "root_peak2x_MPa": 92.602,
+     "SF_rated": 9.287,
+     "SF_peak2x": 4.644,
+     "force_balance_error_pct": 0.0
+    },
+    {
+     "mesh": "W2",
+     "tets": 349438,
+     "ndof": 197613,
+     "disp_rated_um": 0.75,
+     "root_rated_MPa": 40.653,
+     "max_rated_MPa": 47.468,
+     "p95_rated_MPa": 13.703,
+     "root_peak2x_MPa": 81.306,
+     "SF_rated": 10.577,
+     "SF_peak2x": 5.289,
+     "force_balance_error_pct": 0.0
+    }
+   ],
+   "convergence": {
+    "from": "W1",
+    "to": "W2",
+    "dof_ratio": 2.19,
+    "max_disp_change_pct": 1.65,
+    "root_vm_change_pct": -12.2,
+    "max_vm_change_pct": 2.52,
+    "root_zone_vm_p95_change_pct": 3.02
+   },
+   "finest": {
+    "mesh": "W2",
+    "tets": 349438,
+    "ndof": 197613,
+    "disp_rated_um": 0.75,
+    "root_rated_MPa": 40.653,
+    "max_rated_MPa": 47.468,
+    "p95_rated_MPa": 13.703,
+    "root_peak2x_MPa": 81.306,
+    "SF_rated": 10.577,
+    "SF_peak2x": 5.289,
+    "force_balance_error_pct": 0.0
+   },
+   "verdict_0p25kW_rated": "PASS",
+   "verdict_0p25kW_peak2x": "PASS"
+  }
+ },
+ "declared_rating": {
+  "P_in_kW": 0.21,
+  "T_out_Nm": 11.8,
+  "n_out_rpm": 140,
+  "wheel_root_rated_MPa": 67.48,
+  "wheel_SF_rated": 2.52,
+  "wheel_root_peak2x_MPa": 134.96,
+  "wheel_SF_peak2x": 1.26,
+  "worm_root_rated_MPa": 35.16,
+  "worm_SF_rated": 12.2,
+  "worm_SF_peak2x": 6.1,
+  "verdict": "PASS (all criteria satisfied for as-built gears at declared rating)"
+ },
+ "history": {
+  "Rev B1 defects found by FEA": [
+   "wheel tooth taper inverted (root 1.29 mm -> 268.8 MPa rated, SF 0.63 FAIL)",
+   "worm groove too wide: crest removed (r 11.48 instead of 14)"
+  ],
+  "fix": "Rev B2: wheel taper sign corrected + radial flank below base circle; worm groove half-width pi*m/4 + B/2; re-verified mesh 180 poses 1 deg worst 1e-5 cm3; FEA re-run"
+ }
+}

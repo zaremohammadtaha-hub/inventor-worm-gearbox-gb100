@@ -1,0 +1,231 @@
+{
+  "job": "05a_Input_Shaft_Drawing",
+  "sheet": "05a_Input_Shaft_Drawing",
+  "started": "2026-12-23T16:34:38",
+  "dims": [
+    {
+      "tag": "IS_Overall_172",
+      "kind": "lin",
+      "expect": 172.0,
+      "model_mm": 172.0,
+      "raw": "172",
+      "display": "172",
+      "override": null,
+      "ok": true,
+      "note": "overall length 172 (Z -86..+86)"
+    },
+    {
+      "tag": "IS_Len_18_SealR",
+      "kind": "lin",
+      "expect": 18.0,
+      "model_mm": 18.0,
+      "raw": "18",
+      "display": "18",
+      "override": null,
+      "ok": true,
+      "note": "seal journal right 18 (dia36 h11, outer)"
+    },
+    {
+      "tag": "IS_Len_18_SeatR",
+      "kind": "lin",
+      "expect": 18.0,
+      "model_mm": 18.0,
+      "raw": "18",
+      "display": "18",
+      "override": null,
+      "ok": true,
+      "note": "bearing seat right 18 (dia40 k6)"
+    },
+    {
+      "tag": "IS_Len_6_CollarR",
+      "kind": "lin",
+      "expect": 6.0,
+      "model_mm": 6.0,
+      "raw": "6",
+      "display": "6",
+      "override": null,
+      "ok": true,
+      "note": "collar width right 6 (dia48)"
+    },
+    {
+      "tag": "IS_Len_20_JourR",
+      "kind": "lin",
+      "expect": 20.0,
+      "model_mm": 20.0,
+      "raw": "20",
+      "display": "20",
+      "override": null,
+      "ok": true,
+      "note": "intermediate journal right 20 (dia40)"
+    },
+    {
+      "tag": "IS_Len_10_NeckR",
+      "kind": "lin",
+      "expect": 10.0,
+      "model_mm": 10.0,
+      "raw": "10",
+      "display": "10",
+      "override": null,
+      "ok": true,
+      "note": "relief neck right 10 (dia18)"
+    },
+    {
+      "tag": "IS_Len_28_Worm",
+      "kind": "lin",
+      "expect": 28.0,
+      "model_mm": 28.0,
+      "raw": "28",
+      "display": "28",
+      "override": null,
+      "ok": true,
+      "note": "worm threaded length 28 (Z -14..+14)"
+    },
+    {
+      "tag": "IS_Len_10_NeckL",
+      "kind": "lin",
+      "expect": 10.0,
+      "model_mm": 10.0,
+      "raw": "10",
+      "display": "10",
+      "override": null,
+      "ok": true,
+      "note": "relief neck left 10 (dia18)"
+    },
+    {
+      "tag": "IS_Len_20_JourL",
+      "kind": "lin",
+      "expect": 20.0,
+      "model_mm": 20.0,
+      "raw": "20",
+      "display": "20",
+      "override": null,
+      "ok": true,
+      "note": "intermediate journal left 20 (dia40)"
+    },
+    {
+      "tag": "IS_Len_6_CollarL",
+      "kind": "lin",
+      "expect": 6.0,
+      "model_mm": 6.0,
+      "raw": "6",
+      "display": "6",
+      "override": null,
+      "ok": true,
+      "note": "collar width left 6 (dia48)"
+    },
+    {
+      "tag": "IS_Len_18_SeatL",
+      "kind": "lin",
+      "expect": 18.0,
+      "model_mm": 18.0,
+      "raw": "18",
+      "display": "18",
+      "override": null,
+      "ok": true,
+      "note": "bearing seat left 18 (dia40 k6)"
+    },
+    {
+      "tag": "IS_Len_18_SealL",
+      "kind": "lin",
+      "expect": 18.0,
+      "model_mm": 18.0,
+      "raw": "18",
+      "display": "18",
+      "override": null,
+      "ok": true,
+      "note": "seal journal left 18 (dia36 h11, outer)"
+    },
+    {
+      "tag": "IS_Chamfer_1x45",
+      "kind": "lin",
+      "expect": 1.0,
+      "model_mm": 1.0,
+      "raw": "1",
+      "display": "1×45°",
+      "override": "1×45°",
+      "ok": true,
+      "note": "end chamfer 1x45 deg (both ends, axial leg)"
+    },
+    {
+      "tag": "IS_Dia_2x48",
+      "kind": "dia",
+      "expect": 48.0,
+      "model_mm": 48.0,
+      "raw": "n48",
+      "display": "2×Ø48",
+      "override": "2×Ø48",
+      "ok": true,
+      "note": "collars 2x dia48, bearing inner-ring abutment"
+    },
+    {
+      "tag": "IS_Dia_2x40_k6",
+      "kind": "dia",
+      "expect": 40.0,
+      "model_mm": 40.0,
+      "raw": "n40",
+      "display": "2×Ø40 k6",
+      "override": "2×Ø40 k6",
+      "ok": true,
+      "note": "bearing seats 2x dia40 k6, Ra 0.8"
+    },
+    {
+      "tag": "IS_Dia_2x40_Journals",
+      "kind": "dia",
+      "expect": 40.0,
+      "model_mm": 40.0,
+      "raw": "n40",
+      "display": "2×Ø40 (JOURNALS)",
+      "override": "2×Ø40 (JOURNALS)",
+      "ok": true,
+      "note": "intermediate journals 2x dia40, L = 20 each"
+    },
+    {
+      "tag": "IS_Dia_2x36_h11",
+      "kind": "dia",
+      "expect": 36.0,
+      "model_mm": 36.0,
+      "raw": "n36",
+      "display": "2×Ø36 h11",
+      "override": "2×Ø36 h11",
+      "ok": true,
+      "note": "seal journals 2x dia36 h11, Ra 0.4 plunge-ground"
+    },
+    {
+      "tag": "IS_Dia_2x18",
+      "kind": "dia",
+      "expect": 18.0,
+      "model_mm": 18.0,
+      "raw": "n18",
+      "display": "2×Ø18",
+      "override": "2×Ø18",
+      "ok": true,
+      "note": "relief necks 2x dia18 (hidden circle, each L = 10)"
+    },
+    {
+      "tag": "IS_Worm_Tip_28",
+      "kind": "dia",
+      "expect": 28.0,
+      "model_mm": 28.0,
+      "raw": "n28",
+      "display": "Ø28",
+      "override": "Ø28",
+      "ok": true,
+      "note": "worm tip diameter da1 = 28 (hidden tip arc, end view); over tip lands"
+    }
+  ],
+  "count": 19,
+  "all_ok": true,
+  "title": "WORM SHAFT (INPUT SHAFT) - GB-105A",
+  "part_no": "GB-105A",
+  "part_name": "Worm Shaft (Input Shaft)",
+  "rev": "C",
+  "material": "C45 (1.0503)",
+  "mass_kg": 1.329,
+  "volume_cm3": 169.35,
+  "model": "<REPO_ROOT>\\01_Models\\05a_Input_Shaft.ipt",
+  "pdf_pages": 1,
+  "pdf_size_mm": [
+    420.2,
+    297.0
+  ]
+}

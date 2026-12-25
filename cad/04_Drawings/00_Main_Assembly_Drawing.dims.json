@@ -1,0 +1,130 @@
+{
+  "job": "00_Main_Assembly_Drawing",
+  "sheet": "GB-100 Main Assembly",
+  "started": "2026-12-23T20:15:11",
+  "dims": [
+    {
+      "tag": "overall_X_200",
+      "kind": "lin",
+      "expect": 200.0,
+      "model_mm": 200.0,
+      "raw": "200",
+      "display": "200",
+      "override": null,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "tag": "overall_H_174",
+      "kind": "lin",
+      "expect": 174.0,
+      "model_mm": 174.0,
+      "raw": "174",
+      "display": "174",
+      "override": null,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "tag": "height_to_cover_162",
+      "kind": "lin",
+      "expect": 162.0,
+      "model_mm": 162.0,
+      "raw": "162",
+      "display": "162",
+      "override": null,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "tag": "base_12",
+      "kind": "lin",
+      "expect": 12.0,
+      "model_mm": 12.0,
+      "raw": "12",
+      "display": "12",
+      "override": null,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "tag": "cover_10",
+      "kind": "lin",
+      "expect": 10.0,
+      "model_mm": 10.0,
+      "raw": "10",
+      "display": "10",
+      "override": null,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "tag": "input_axis_Z_100",
+      "kind": "lin",
+      "expect": 100.0,
+      "model_mm": 100.0,
+      "raw": "100",
+      "display": "100",
+      "override": null,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "tag": "overall_Y_180",
+      "kind": "lin",
+      "expect": 180.0,
+      "model_mm": 180.0,
+      "raw": "180",
+      "display": "180",
+      "override": null,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "tag": "input_shaft_172",
+      "kind": "lin",
+      "expect": 172.0,
+      "model_mm": 172.0,
+      "raw": "172",
+      "display": "172",
+      "override": null,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "tag": "output_shaft_164",
+      "kind": "lin",
+      "expect": 164.0,
+      "model_mm": 164.0,
+      "raw": "164",
+      "display": "164",
+      "override": null,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "tag": "output_axis_Z_68",
+      "kind": "lin",
+      "expect": 68.0,
+      "model_mm": 68.0,
+      "raw": "68",
+      "display": "68",
+      "override": null,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "tag": "axis_offset_32",
+      "kind": "lin",
+      "expect": 32.0,
+      "model_mm": 32.0,
+      "raw": "32",
+      "display": "32",
+      "override": null,
+      "ok": true,
+      "note": ""
+    }
+  ],
+  "count": 11,
+  "all_ok": true
+}

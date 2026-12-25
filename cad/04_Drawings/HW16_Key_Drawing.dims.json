@@ -1,0 +1,42 @@
+{
+  "job": "HW16_Key_Drawing",
+  "sheet": "HW16_Key_Drawing",
+  "started": "2026-12-23T17:15:24",
+  "dims": [
+    {
+      "tag": "Key_Length_16",
+      "kind": "lin",
+      "expect": 16.0,
+      "model_mm": 16.0,
+      "raw": "16",
+      "display": "16",
+      "override": null,
+      "ok": true,
+      "note": "overall length 16 (square ends in CAD)"
+    },
+    {
+      "tag": "Key_Width_8",
+      "kind": "lin",
+      "expect": 8.0,
+      "model_mm": 8.0,
+      "raw": "8",
+      "display": "8",
+      "override": null,
+      "ok": true,
+      "note": "key width b = 8 (local X)"
+    },
+    {
+      "tag": "Key_Height_7",
+      "kind": "lin",
+      "expect": 7.0,
+      "model_mm": 7.0,
+      "raw": "7",
+      "display": "7",
+      "override": null,
+      "ok": true,
+      "note": "key height h = 7 (local Y, -16..-9)"
+    }
+  ],
+  "count": 3,
+  "all_ok": true
+}

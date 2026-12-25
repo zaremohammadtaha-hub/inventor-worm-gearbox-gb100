@@ -1,0 +1,75 @@
+{
+  "job": "GB-115_GB-116_Oil_Seals_A3",
+  "sheet": "09_Oil_Seals_Drawing",
+  "started": "2026-12-23T16:23:15",
+  "dims": [
+    {
+      "tag": "IN_Seal_OD_52",
+      "kind": "dia",
+      "expect": 52.0,
+      "model_mm": 52.0,
+      "raw": "n52",
+      "display": "n52",
+      "override": null,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "tag": "IN_Seal_ID_36.2",
+      "kind": "dia",
+      "expect": 36.2,
+      "model_mm": 36.2,
+      "raw": "n36",
+      "display": "Ø36 (36.2)",
+      "override": "Ø36 (36.2)",
+      "ok": true,
+      "note": "lip ID 36.2 (shaft seal journal D36 h11)"
+    },
+    {
+      "tag": "IN_Seal_W_7",
+      "kind": "lin",
+      "expect": 7.0,
+      "model_mm": 7.0,
+      "raw": "7",
+      "display": "7",
+      "override": null,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "tag": "OUT_Seal_OD_55",
+      "kind": "dia",
+      "expect": 55.0,
+      "model_mm": 55.0,
+      "raw": "n55",
+      "display": "n55",
+      "override": null,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "tag": "OUT_Seal_ID_40.2",
+      "kind": "dia",
+      "expect": 40.2,
+      "model_mm": 40.2,
+      "raw": "n40",
+      "display": "Ø40 (40.2)",
+      "override": "Ø40 (40.2)",
+      "ok": true,
+      "note": "lip ID 40.2 (shaft seal journal D40 h11)"
+    },
+    {
+      "tag": "OUT_Seal_W_8",
+      "kind": "lin",
+      "expect": 8.0,
+      "model_mm": 8.0,
+      "raw": "8",
+      "display": "8",
+      "override": null,
+      "ok": true,
+      "note": ""
+    }
+  ],
+  "count": 6,
+  "all_ok": true
+}

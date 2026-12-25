@@ -1,0 +1,985 @@
+{
+ "inputs_thermal": {
+  "P_in_W": 210.0,
+  "n_in_rpm": 1400.0,
+  "n_out_rpm": 140.0,
+  "eta_assumed": 0.8,
+  "P_loss_rated_W": 42.0,
+  "P_loss_2x_W": 84.0,
+  "h_W_m2K": 12.0,
+  "A_housing_m2": 0.131,
+  "hA_W_K": 1.572,
+  "T_ambient_design_C": 25.0,
+  "T_limit_C": 90.0,
+  "T_warn_C": 80.0,
+  "P_runin_assumed_W": 8.0,
+  "runin_duration_min": 30.0,
+  "basis_note": "Thermal model runs on the CONSERVATIVE 42 W / 84 W loss basis of the withdrawn 0.21 kW rating (P_in_W = 210). Declared Rev C2 rating is 0.16 kW: P_in 160 W, loss 32 W -> steady 45.4 degC at 25 degC ambient; 2x 64 W -> 65.7 degC (same tau 76.7 min). Protocol (d[protocol]) is rebased to 0.16 kW and Rev C2 conjugate wheel stresses.",
+  "declared_P_in_W": 160.0,
+  "declared_loss_W": 32.0
+ },
+ "heat_capacity": {
+  "items": [
+   {
+    "item": "Housing GB-101 AlSi7Mg0.3-T6",
+    "mass_kg": 3.2921,
+    "c_J_kgK": 900.0,
+    "C_J_K": 2962.9
+   },
+   {
+    "item": "Top cover GB-102 AlSi7Mg0.3-T6",
+    "mass_kg": 0.5096,
+    "c_J_kgK": 900.0,
+    "C_J_K": 458.6
+   },
+   {
+    "item": "Input shaft (worm) GB-105A C45",
+    "mass_kg": 1.3294,
+    "c_J_kgK": 460.0,
+    "C_J_K": 611.5
+   },
+   {
+    "item": "Output shaft GB-105B C45",
+    "mass_kg": 1.6676,
+    "c_J_kgK": 460.0,
+    "C_J_K": 767.1
+   },
+   {
+    "item": "Bearings 2x6208 + 2x6209 (100Cr6)",
+    "mass_kg": 2.082,
+    "c_J_kgK": 460.0,
+    "C_J_K": 957.7
+   },
+   {
+    "item": "Retainers 2xGB-103A + 2xGB-103B (Rev C2)",
+    "mass_kg": 1.2758,
+    "c_J_kgK": 460.0,
+    "C_J_K": 586.9
+   },
+   {
+    "item": "Fasteners M8x25/M5 + washers",
+    "mass_kg": 0.1412,
+    "c_J_kgK": 460.0,
+    "C_J_K": 65.0
+   },
+   {
+    "item": "Key GB-114 C45",
+    "mass_kg": 0.007,
+    "c_J_kgK": 460.0,
+    "C_J_K": 3.2
+   },
+   {
+    "item": "Plugs GB-111 + GB-112",
+    "mass_kg": 0.0549,
+    "c_J_kgK": 460.0,
+    "C_J_K": 25.3
+   },
+   {
+    "item": "Worm wheel GB-113 CuSn12-C",
+    "mass_kg": 0.1041,
+    "c_J_kgK": 380.0,
+    "C_J_K": 39.6
+   },
+   {
+    "item": "Oil seals 2xGB-115 + 2xGB-116 NBR",
+    "mass_kg": 0.0446,
+    "c_J_kgK": 1500.0,
+    "C_J_K": 66.9
+   },
+   {
+    "item": "Gasket GB-104 NBR",
+    "mass_kg": 0.0016,
+    "c_J_kgK": 1500.0,
+    "C_J_K": 2.4
+   },
+   {
+    "item": "Oil ISO VG 220 (0.40 L x 0.86 kg/L)",
+    "mass_kg": 0.344,
+    "c_J_kgK": 2000.0,
+    "C_J_K": 688.0
+   }
+  ],
+  "mass_dry_kg": 10.4653,
+  "mass_oil_kg": 0.344,
+  "mass_total_kg": 10.8093,
+  "C_dry_J_K": 6547.0,
+  "C_oil_J_K": 688.0,
+  "C_total_J_K": 7235.0,
+  "tau_s": 4602.4,
+  "tau_min": 76.71,
+  "tau_h": 1.278
+ },
+ "thermal": {
+  "tau_min": 76.71,
+  "t50_from_cold_min": 53.17,
+  "t80_from_cold_min": 123.46,
+  "t95_from_cold_min": 229.79,
+  "t99_from_cold_min": 353.25,
+  "runin_30min_end_C": 26.65,
+  "runin_30min_rise_K": 1.65,
+  "t50_after_runin_to_rated_min": 48.29,
+  "t80_after_runin_to_rated_min": 118.57,
+  "cold42_T_60min_C": 39.5,
+  "cold42_T_120min_C": 46.13,
+  "cold42_T_180min_C": 49.16,
+  "cold84_25C_steady_C": 78.44,
+  "cold84_25C_t_to_60_70_75_C_min": {
+   "60.0": 81.6,
+   "70.0": 141.6,
+   "75.0": 210.5
+  },
+  "cold84_25C_t_to_80C": "never (steady 78.44 < 80)",
+  "cold84_25C_t_to_90C": "never (steady 78.44 < 90)",
+  "cold84_25C_T_30min_C": 42.3,
+  "cold84_25C_T_60min_C": 53.99,
+  "cold84_25C_T_120min_C": 67.26,
+  "steady_table": [
+   {
+    "P_loss_W": 42.0,
+    "T_amb_C": 25.0,
+    "dT_K": 26.72,
+    "T_steady_C": 51.72,
+    "below_90": true,
+    "below_80": true
+   },
+   {
+    "P_loss_W": 42.0,
+    "T_amb_C": 40.0,
+    "dT_K": 26.72,
+    "T_steady_C": 66.72,
+    "below_90": true,
+    "below_80": true
+   },
+   {
+    "P_loss_W": 42.0,
+    "T_amb_C": 55.0,
+    "dT_K": 26.72,
+    "T_steady_C": 81.72,
+    "below_90": true,
+    "below_80": false
+   },
+   {
+    "P_loss_W": 84.0,
+    "T_amb_C": 25.0,
+    "dT_K": 53.44,
+    "T_steady_C": 78.44,
+    "below_90": true,
+    "below_80": true
+   },
+   {
+    "P_loss_W": 84.0,
+    "T_amb_C": 40.0,
+    "dT_K": 53.44,
+    "T_steady_C": 93.44,
+    "below_90": false,
+    "below_80": false
+   },
+   {
+    "P_loss_W": 84.0,
+    "T_amb_C": 55.0,
+    "dT_K": 53.44,
+    "T_steady_C": 108.44,
+    "below_90": false,
+    "below_80": false
+   }
+  ],
+  "max_ambient_42W_C": 63.28,
+  "max_ambient_84W_C": 36.56,
+  "ambient_for_80C_42W_C": 53.28,
+  "time_to_limits": [
+   {
+    "T_amb_C": 25.0,
+    "P_loss_W": 42.0,
+    "T_steady_C": 51.72,
+    "t_to_80C_from_amb_min": null,
+    "t_to_90C_from_amb_min": null,
+    "t_to_80C_from_rated_steady_min": null,
+    "t_to_90C_from_rated_steady_min": null
+   },
+   {
+    "T_amb_C": 25.0,
+    "P_loss_W": 84.0,
+    "T_steady_C": 78.44,
+    "t_to_80C_from_amb_min": null,
+    "t_to_90C_from_amb_min": null,
+    "t_to_80C_from_rated_steady_min": null,
+    "t_to_90C_from_rated_steady_min": null
+   },
+   {
+    "T_amb_C": 40.0,
+    "P_loss_W": 42.0,
+    "T_steady_C": 66.72,
+    "t_to_80C_from_amb_min": null,
+    "t_to_90C_from_amb_min": null,
+    "t_to_80C_from_rated_steady_min": null,
+    "t_to_90C_from_rated_steady_min": null
+   },
+   {
+    "T_amb_C": 40.0,
+    "P_loss_W": 84.0,
+    "T_steady_C": 93.44,
+    "t_to_80C_from_amb_min": 105.9,
+    "t_to_90C_from_amb_min": 210.5,
+    "t_to_80C_from_rated_steady_min": 52.7,
+    "t_to_90C_from_rated_steady_min": 157.3
+   },
+   {
+    "T_amb_C": 55.0,
+    "P_loss_W": 42.0,
+    "T_steady_C": 81.72,
+    "t_to_80C_from_amb_min": 210.5,
+    "t_to_90C_from_amb_min": null,
+    "t_to_80C_from_rated_steady_min": 0.0,
+    "t_to_90C_from_rated_steady_min": null
+   },
+   {
+    "T_amb_C": 55.0,
+    "P_loss_W": 84.0,
+    "T_steady_C": 108.44,
+    "t_to_80C_from_amb_min": 48.4,
+    "t_to_90C_from_amb_min": 81.6,
+    "t_to_80C_from_rated_steady_min": 0.0,
+    "t_to_90C_from_rated_steady_min": 28.5
+   }
+  ],
+  "peak_excursion_from_rated_steady_25C": {
+   "5_min": 53.4,
+   "10_min": 54.98,
+   "30_min": 60.37,
+   "60_min": 66.21
+  },
+  "h_sensitivity": [
+   {
+    "h_W_m2K": 8.4,
+    "hA_W_K": 1.1004,
+    "tau_min": 109.58,
+    "t50_min": 75.96,
+    "t80_min": 176.36,
+    "Tss_42W_25C": 63.17,
+    "Tss_42W_40C": 78.17,
+    "Tss_42W_55C": 93.17,
+    "Tss_84W_25C": 101.34,
+    "Tss_84W_40C": 116.34,
+    "Tss_84W_55C": 131.34,
+    "max_amb_42W_C": 51.83,
+    "max_amb_84W_C": 13.66,
+    "T_runin30min_8W_25C": 26.74
+   },
+   {
+    "h_W_m2K": 12.0,
+    "hA_W_K": 1.572,
+    "tau_min": 76.71,
+    "t50_min": 53.17,
+    "t80_min": 123.46,
+    "Tss_42W_25C": 51.72,
+    "Tss_42W_40C": 66.72,
+    "Tss_42W_55C": 81.72,
+    "Tss_84W_25C": 78.44,
+    "Tss_84W_40C": 93.44,
+    "Tss_84W_55C": 108.44,
+    "max_amb_42W_C": 63.28,
+    "max_amb_84W_C": 36.56,
+    "T_runin30min_8W_25C": 26.65
+   },
+   {
+    "h_W_m2K": 15.6,
+    "hA_W_K": 2.0436,
+    "tau_min": 59.01,
+    "t50_min": 40.9,
+    "t80_min": 94.97,
+    "Tss_42W_25C": 45.55,
+    "Tss_42W_40C": 60.55,
+    "Tss_42W_55C": 75.55,
+    "Tss_84W_25C": 66.1,
+    "Tss_84W_40C": 81.1,
+    "Tss_84W_55C": 96.1,
+    "max_amb_42W_C": 69.45,
+    "max_amb_84W_C": 48.9,
+    "T_runin30min_8W_25C": 26.56
+   }
+  ],
+  "h_break_even_84W_25C_W_m2K": 9.86,
+  "h_break_even_42W_55C_W_m2K": 9.16,
+  "two_node": {
+   "C_oil_J_K": 688.0,
+   "C_metal_J_K": 6547.0,
+   "note": "G_om assumed; 1-node is primary basis",
+   "cases": [
+    {
+     "G_om_W_K": 5.0,
+     "tau_slow_min": 76.9,
+     "tau_fast_s": 124.2,
+     "T_oil_ss_42W_25C": 60.12,
+     "T_metal_ss_42W_25C": 51.72,
+     "T_oil_ss_84W_25C": 95.24,
+     "T_oil_ss_42W_55C": 90.12,
+     "T_oil_cold42_60min": 47.14,
+     "T_oil_cold42_180min": 57.39
+    },
+    {
+     "G_om_W_K": 10.0,
+     "tau_slow_min": 76.8,
+     "tau_fast_s": 62.2,
+     "T_oil_ss_42W_25C": 55.92,
+     "T_metal_ss_42W_25C": 51.72,
+     "T_oil_ss_84W_25C": 86.84,
+     "T_oil_ss_42W_55C": 85.92,
+     "T_oil_cold42_60min": 43.33,
+     "T_oil_cold42_180min": 53.28
+    },
+    {
+     "G_om_W_K": 20.0,
+     "tau_slow_min": 76.8,
+     "tau_fast_s": 31.1,
+     "T_oil_ss_42W_25C": 53.82,
+     "T_metal_ss_42W_25C": 51.72,
+     "T_oil_ss_84W_25C": 82.64,
+     "T_oil_ss_42W_55C": 83.82,
+     "T_oil_cold42_60min": 41.41,
+     "T_oil_cold42_180min": 51.22
+    }
+   ]
+  },
+  "protocol_schedule_prediction": [
+   {
+    "step": "No-load run-in (0%)",
+    "t_start_min": 0.0,
+    "t_end_min": 30.0,
+    "P_loss_W": 8.0,
+    "T_end_C": 26.65
+   },
+   {
+    "step": "25% load",
+    "t_start_min": 30.0,
+    "t_end_min": 45.0,
+    "P_loss_W": 16.5,
+    "T_end_C": 28.22
+   },
+   {
+    "step": "50% load",
+    "t_start_min": 45.0,
+    "t_end_min": 60.0,
+    "P_loss_W": 25.0,
+    "T_end_C": 30.47
+   },
+   {
+    "step": "75% load",
+    "t_start_min": 60.0,
+    "t_end_min": 90.0,
+    "P_loss_W": 33.5,
+    "T_end_C": 35.6
+   },
+   {
+    "step": "100% load, 60 min",
+    "t_start_min": 90.0,
+    "t_end_min": 150.0,
+    "P_loss_W": 42.0,
+    "T_end_C": 44.34
+   },
+   {
+    "step": "100% load, +120 min (extended)",
+    "t_start_min": 150.0,
+    "t_end_min": 270.0,
+    "P_loss_W": 42.0,
+    "T_end_C": 50.18
+   }
+  ],
+  "runin_rise_K_vs_Ploss": {
+   "8W": 1.65,
+   "15W": 3.09,
+   "25W": 5.15
+  }
+ },
+ "loss_budget": {
+  "bearing_power_W": 3.0,
+  "eta_mesh_hand_mu0p05": 0.7628,
+  "P_loss_mesh_only_at_mu0p05_W": 49.8,
+  "aux_loss_range_W": [
+   3.2,
+   10.0,
+   22.4
+  ],
+  "mu_eff_low": 0.0365,
+  "eta_total_if_mu0p05_low": 0.748,
+  "Tss_25C_if_mu0p05_low": 58.7,
+  "Tss_40C_if_mu0p05_low": 73.7,
+  "Tss_55C_if_mu0p05_low": 88.7,
+  "mu_eff_nominal": 0.029,
+  "eta_total_if_mu0p05_nominal": 0.715,
+  "Tss_25C_if_mu0p05_nominal": 63.0,
+  "Tss_40C_if_mu0p05_nominal": 78.0,
+  "Tss_55C_if_mu0p05_nominal": 93.0,
+  "mu_eff_high": 0.0166,
+  "eta_total_if_mu0p05_high": 0.656,
+  "Tss_25C_if_mu0p05_high": 70.9,
+  "Tss_40C_if_mu0p05_high": 85.9,
+  "Tss_55C_if_mu0p05_high": 100.9,
+  "min_eta_for_55C_ambient": 0.738
+ },
+ "seals": {
+  "v_in_m_s": 2.6389,
+  "v_out_m_s": 0.2932,
+  "v_in_limit_fraction_at_12": 0.22,
+  "v_out_limit_fraction_at_12": 0.024,
+  "din3760_nbr_speed_limit_m_s": "10-12",
+  "din3760_pressure_limit_MPa": 0.05,
+  "lip_id_in_mm": 36.2,
+  "lip_id_out_mm": 40.2,
+  "radial_interference_in_mm": 0.1,
+  "radial_interference_out_mm": 0.1,
+  "rel_interference_in_pct": 0.278,
+  "rel_interference_out_pct": 0.25,
+  "Z_input_axis_mm": 100.0,
+  "Z_output_axis_mm": 68.0,
+  "Z_oil_level_mm": 68.0,
+  "input_lip_above_oil_mm": 32.0,
+  "input_lip_lowest_point_above_oil_mm": 14.0,
+  "input_seal_od_bottom_above_oil_mm": 6.0,
+  "output_lip_at_oil_level": true,
+  "output_seal_od_bottom_depth_mm": 27.5,
+  "p_hydro_seal_od_bottom_Pa": 232.0,
+  "p_hydro_seal_od_bottom_mbar": 2.32,
+  "p_hydro_lip_centre_Pa": 168.7,
+  "p_hydro_lip_centre_mbar": 1.69,
+  "p_hydro_fraction_of_0p05MPa_limit": 0.0046,
+  "p_contact_nom_in_MPa": 0.0126,
+  "p_contact_nom_out_MPa": 0.0099,
+  "p_contact_band0p25mm_in_MPa": 0.354,
+  "p_contact_band0p25mm_out_MPa": 0.318,
+  "friction_heat": {
+   "input_per_seal": {
+    "v_m_s": 2.6389,
+    "Q_min_W_mu0p1_F5": 1.319,
+    "Q_nom_W_mu0p1_F10": 2.639,
+    "Q_max_W_mu0p2_F15": 7.917,
+    "Q_film_low_mu0p03_F5": 0.396,
+    "Q_film_high_mu0p05_F5": 0.66
+   },
+   "output_per_seal": {
+    "v_m_s": 0.2932,
+    "Q_min_W_mu0p1_F5": 0.147,
+    "Q_nom_W_mu0p1_F10": 0.293,
+    "Q_max_W_mu0p2_F15": 0.88,
+    "Q_film_low_mu0p03_F5": 0.044,
+    "Q_film_high_mu0p05_F5": 0.073
+   }
+  },
+  "friction_heat_totals_W": {
+   "all4_min_boundary": 2.93,
+   "all4_nom_boundary": 5.86,
+   "all4_max_boundary": 17.59,
+   "all4_film_0p03_0p05_F5": [
+    0.88,
+    1.47
+   ]
+  },
+  "alpha_seat_assumed_W_m2K": 1000.0,
+  "dT_lip_bulk_in_nom_K": 1.35,
+  "dT_lip_bulk_in_max_K": 8.08,
+  "dT_lip_bulk_out_nom_K": 0.14,
+  "note_heat_estimate": "Q=mu*F*v at F=5-15 N, mu=0.1-0.2 gives 1.3-7.9 W per input seal, not 0.05-0.1 W; lower film values only for mu_eff~0.03-0.05 with F~5 N"
+ },
+ "bearings": {
+  "6208": {
+   "d_mm": 40,
+   "D_mm": 80,
+   "B_mm": 18,
+   "dm_mm": 60,
+   "qty": 2,
+   "n_rpm": 1400.0,
+   "dn_mm_rpm": 56000.0,
+   "n_dm_mm_rpm": 84000.0,
+   "C_kN": 32.5,
+   "P_eq_N": 246.3,
+   "nu1_required_approx_cSt": 13.0
+  },
+  "6209": {
+   "d_mm": 45,
+   "D_mm": 85,
+   "B_mm": 19,
+   "dm_mm": 65,
+   "qty": 2,
+   "n_rpm": 140.0,
+   "dn_mm_rpm": 6300.0,
+   "n_dm_mm_rpm": 9100.0,
+   "C_kN": 35.1,
+   "P_eq_N": 349.8,
+   "nu1_required_approx_cSt": 50.0
+  },
+  "oil": {
+   "grade": "ISO VG 220 EP mineral, yellow-metal safe",
+   "nu40_cSt": 220.0,
+   "nu100_cSt": 19.0,
+   "rho_kg_L": 0.86,
+   "walther_D341_cSt": {
+    "0.0": 5286.9,
+    "10.0": 1978.1,
+    "25.0": 585.0,
+    "30.0": 412.4,
+    "40.0": 220.0,
+    "50.0": 127.3,
+    "51.7": 116.7,
+    "60.0": 78.8,
+    "78.4": 37.6,
+    "90.0": 25.6,
+    "100.0": 19.0
+   },
+   "nu_at_oil_steady_51p7C_cSt": 116.7,
+   "nu_at_2x_steady_78p4C_cSt": 37.6,
+   "kappa_6208_rated": 8.98,
+   "kappa_6209_rated": 2.33,
+   "kappa_6208_2x": 2.9,
+   "kappa_6209_2x": 0.75
+  },
+  "oil_supply": {
+   "input_axis_above_oil_mm": 32.0,
+   "input_outer_ring_bottom_above_oil_mm": -8.0,
+   "input_ball_pitch_lowest_above_oil_mm": 2.0,
+   "input_inner_ring_bottom_above_oil_mm": 12.0,
+   "output_axis_at_oil_level": true,
+   "output_immersed_half": true,
+   "input_supply": "splash/mist (rolling contacts at/just above oil surface; outer-ring bottom 8 mm wetted)",
+   "output_supply": "direct oil bath/splash (lower half immersed)"
+  },
+  "churning": {
+   "wheel_tip_speed_m_s": 0.3108,
+   "Re_omega": 56.5,
+   "estimate_W": "< 0.1 (basic drag calc)",
+   "bound_W": 1.0,
+   "note": "half-immersed wheel 21.2 mm radius, 18 mm face, 140 rpm; negligible at 0.31 m/s tip speed"
+  },
+  "friction_torque_W_loaded": 3.0,
+  "verdict": "PASS analytical at rated (kappa 8.9 / 2.3); WATCH continuous 2x (6209 kappa ~0.77 at 78.4 C)"
+ },
+ "breather": {
+  "V_cavity_L": 0.62,
+  "V_oil_L": 0.4,
+  "V_air_L": 0.21999999999999997,
+  "beta_oil_per_K": 0.0007,
+  "unvented_rated": {
+   "case": "rated 42 W",
+   "T_oil_C": 51.72,
+   "dT_K": 26.72,
+   "p_ratio_heat_only": 1.0896,
+   "dp_heat_only_kPa": 9.08,
+   "dp_heat_only_bar": 0.091,
+   "oil_expansion_mL": 7.48,
+   "p_ratio_with_oil_expansion": 1.128,
+   "dp_with_oil_expansion_kPa": 12.97,
+   "dp_with_oil_expansion_bar": 0.13,
+   "air_expelled_mL": 27.2
+  },
+  "unvented_2x": {
+   "case": "2x peak 84 W",
+   "T_oil_C": 78.44,
+   "dT_K": 53.44,
+   "p_ratio_heat_only": 1.1792,
+   "dp_heat_only_kPa": 18.16,
+   "dp_heat_only_bar": 0.182,
+   "oil_expansion_mL": 14.96,
+   "p_ratio_with_oil_expansion": 1.2653,
+   "dp_with_oil_expansion_kPa": 26.88,
+   "dp_with_oil_expansion_bar": 0.269,
+   "air_expelled_mL": 54.39
+  },
+  "vent_flow_initial_rated_step_mL_min": 0.333,
+  "vent_flow_cold_start_84W_mL_min": 0.631,
+  "vent_flow_ambient_15K_in_5min_mL_min": 2.87,
+  "equiv_hole_d_mm_for_0p67mLmin_at_1mbar": 0.94,
+  "standard_breather": "GB-112 M10x1.5 vented breather (DIN 3401 type); CAD solid is simplified without vent hole",
+  "verdict": "PASS (vented breather required; any standard DIN 3401 M10x1.5 breather has >1000x margin)"
+ },
+ "oil_life": {
+  "ref": "L_ref = 2500-5000 h at 90 C, Arrhenius Ea = 80-90 kJ/mol (ASSUMED)",
+  "Ea_80kJ": {
+   "52.0C": {
+    "factor_vs_90C": 22.12,
+    "life_2500h": 55310,
+    "life_5000h": 110620
+   },
+   "65.0C": {
+    "factor_vs_90C": 7.09,
+    "life_2500h": 17730,
+    "life_5000h": 35460
+   },
+   "78.4C": {
+    "factor_vs_90C": 2.39,
+    "life_2500h": 5977,
+    "life_5000h": 11953
+   },
+   "90.0C": {
+    "factor_vs_90C": 1.0,
+    "life_2500h": 2500,
+    "life_5000h": 5000
+   }
+  },
+  "Ea_90kJ": {
+   "52.0C": {
+    "factor_vs_90C": 32.58,
+    "life_2500h": 81454,
+    "life_5000h": 162907
+   },
+   "65.0C": {
+    "factor_vs_90C": 9.06,
+    "life_2500h": 22649,
+    "life_5000h": 45298
+   },
+   "78.4C": {
+    "factor_vs_90C": 2.67,
+    "life_2500h": 6665,
+    "life_5000h": 13329
+   },
+   "90.0C": {
+    "factor_vs_90C": 1.0,
+    "life_2500h": 2500,
+    "life_5000h": 5000
+   }
+  },
+  "rule10K": {
+   "52C_x_vs_90C": 13.9,
+   "78p4C_x_vs_90C": 2.23,
+   "life_2500_5000_at_52C_h": [
+    34822.02253184496,
+    69644.04506368992
+   ],
+   "life_2500_5000_at_78p4C_h": [
+    5572.855108367327,
+    11145.710216734655
+   ]
+  },
+  "equiv_hours_at_78p4C_per_hour_at_51p7C": {
+   "Ea_80kJ": 9.5,
+   "Ea_90kJ": 12.6
+  },
+  "recommendation": "first change 300 h; then 2500-5000 h or 1 year (whichever first) with oil sampling: viscosity 40 C 190-250 cSt, TAN rise <0.5-1.0 mgKOH/g, water <0.05 %, Fe/Cu by ICP trending, visual",
+  "verdict": "WATCH (analytical estimate only; oxidation life long, contamination/additive depletion govern)"
+ },
+ "virtual_leak": {
+  "mu_52C_Pa_s": 0.1004,
+  "mu_25C_Pa_s": 0.5031,
+  "dp_hydro_Pa": 232.0,
+  "D_seal_mm": 40.0,
+  "L_full_seal_mm": 8.0,
+  "L_lip_land_mm": 0.3,
+  "gap_table": [
+   {
+    "gap_mm": 0.02,
+    "q_52C_mL_h": 0.087,
+    "q_25C_mL_h": 0.017,
+    "q_52C_mL_h_if_L_0p3mm": 2.32,
+    "q_52C_mL_per_day": 2.1
+   },
+   {
+    "gap_mm": 0.05,
+    "q_52C_mL_h": 1.362,
+    "q_25C_mL_h": 0.272,
+    "q_52C_mL_h_if_L_0p3mm": 36.32,
+    "q_52C_mL_per_day": 32.7
+   },
+   {
+    "gap_mm": 0.1,
+    "q_52C_mL_h": 10.895,
+    "q_25C_mL_h": 2.173,
+    "q_52C_mL_h_if_L_0p3mm": 290.53,
+    "q_52C_mL_per_day": 261.5
+   }
+  ],
+  "couette_0p05mm_mL_h": 3316.2,
+  "gasket_channel_10mm_x_0p05mm_x_30mm_blocked_breather_mL_h": 1.62,
+  "verdict": "PASS analytical (lip contact essential); physical leak test NOT RUN (hardware)"
+ },
+ "protocol": {
+  "load_steps": [
+   {
+    "step": "25%",
+    "load_pct": 25,
+    "duration_min": 15,
+    "P_in_W": 40.0,
+    "T_in_Nm": 0.273,
+    "T_out_Nm": 2.18,
+    "n_out_rpm": 140.0,
+    "P_out_W": 32.0
+   },
+   {
+    "step": "50%",
+    "load_pct": 50,
+    "duration_min": 15,
+    "P_in_W": 80.0,
+    "T_in_Nm": 0.545,
+    "T_out_Nm": 4.37,
+    "n_out_rpm": 140.0,
+    "P_out_W": 64.0
+   },
+   {
+    "step": "75%",
+    "load_pct": 75,
+    "duration_min": 30,
+    "P_in_W": 120.0,
+    "T_in_Nm": 0.818,
+    "T_out_Nm": 6.55,
+    "n_out_rpm": 140.0,
+    "P_out_W": 96.0
+   },
+   {
+    "step": "100% (declared Rev C2 rating; min 60 min, extend to 180 min)",
+    "load_pct": 100,
+    "duration_min": 60,
+    "P_in_W": 160.0,
+    "T_in_Nm": 1.091,
+    "T_out_Nm": 8.73,
+    "n_out_rpm": 140.0,
+    "P_out_W": 128.0
+   }
+  ],
+  "overload_1p5x": {
+   "step": "150% (preferred overload)",
+   "load_pct": 150,
+   "duration_min": 10,
+   "P_in_W": 240.0,
+   "T_in_Nm": 1.637,
+   "T_out_Nm": 13.1,
+   "n_out_rpm": 140.0,
+   "P_out_W": 192.0
+  },
+  "overload_2p0x": {
+   "step": "200% peak = 2x declared (optional, only if 150% passed)",
+   "load_pct": 200,
+   "duration_min": 5,
+   "P_in_W": 320.0,
+   "T_in_Nm": 2.183,
+   "T_out_Nm": 17.46,
+   "n_out_rpm": 140.0,
+   "P_out_W": 256.0
+  },
+  "wheel_root_MPa_rated": 66.96,
+  "wheel_root_MPa_1p5x": 100.4,
+  "wheel_root_MPa_2p0x": 133.9,
+  "SF_1p5x": 1.69,
+  "SF_2p0x": 1.27,
+  "no_load_loss_estimate_W": {
+   "seals": [
+    0.6,
+    17.6
+   ],
+   "seals_nom": 5.9,
+   "bearings": [
+    1.0,
+    4.0
+   ],
+   "churning": [
+    0.1,
+    1.0
+   ],
+   "total_range": [
+    2.6,
+    22.6
+   ],
+   "expected": [
+    8.0,
+    15.0
+   ],
+   "acceptance_max_W": 25.0
+  },
+  "acceptance": {
+   "static_leak": "no wet spots/drops after 30 min; level stable +/-2 mm; optional air 0.2-0.3 bar max (never >0.3 bar, do not spin)",
+   "no_load_power_W_max": 25.0,
+   "runin_oil_rise_K_max": 20.0,
+   "oil_temp_C_max": 80.0,
+   "oil_temp_hard_limit_C": 90.0,
+   "extrapolated_steady_oil_C_max": 80.0,
+   "extrapolated_dT_K_max": 35.0,
+   "ratio": "n_out/n_in = 0.100 +/- 0.5 %",
+   "efficiency_min": 0.72,
+   "vibration_mm_s_rms_max": 1.8,
+   "vibration_alarm_mm_s_rms": 4.5,
+   "noise_dBA_max": 70.0,
+   "leak": "no drip; no running film; slight damp film at lip = record/monitor"
+  },
+  "instrumentation": [
+   "tachometer input+output",
+   "torque transducer or reaction torque + speed (input), dynamometer/brake torque (output)",
+   "thermocouples: ambient, sump oil (via drain-port thermowell), housing skin (3 points), seal retainer",
+   "vibration meter (velocity RMS, housing)",
+   "sound level meter",
+   "stopwatch",
+   "dipstick (94 mm from cover top)",
+   "clean tray, 10-20 um filter paper, magnet, balance, 0.40 L ISO VG 220 EP oil, new bonded seals"
+  ],
+  "basis_note": "Rev C2: protocol rebased to declared 0.16 kW (T_in 1.091, T_out 8.73 N.m; 2x = 0.32 kW / 17.46 N.m; wheel root 66.96 MPa rated, SF 2.54 / 1.27; 150% -> 240 W, SF 1.69; 200% -> 320 W, SF 1.27). Thermal sections use conservative 42/84 W loss basis of withdrawn 0.21 kW rating; 0.16 kW loss = 32 W -> steady 45.4 degC at 25 degC ambient."
+ },
+ "verdicts": [
+  {
+   "item": "Thermal transient, rated 42 W, 25 C ambient (1-node)",
+   "method": "lumped C, closed-form step",
+   "result": "tau 76.7 min; t50 53.2 min; t80 123.5 min; steady 51.7 C",
+   "criterion": "<= 90 C (warn 80 C); stabilised",
+   "verdict": "PASS analytical"
+  },
+  {
+   "item": "Thermal steady rated at 25/40/55 C ambient",
+   "method": "dT=P/(hA), h=12 assumed",
+   "result": "51.7 / 66.7 / 81.7 C; max continuous ambient 63.3 C",
+   "criterion": "<= 90 C",
+   "verdict": "PASS analytical (WATCH at 55 C if h < 9.2)"
+  },
+  {
+   "item": "Thermal 2x peak 84 W, 25 C ambient, steady",
+   "method": "dT=P/(hA)",
+   "result": "78.4 C steady (never reaches 80/90 from cold at 25 C); 2-node oil 86.8 C (G=10 W/K)",
+   "criterion": "<= 90 C",
+   "verdict": "PASS analytical (short-time only); WATCH for continuous 2x / low h"
+  },
+  {
+   "item": "Thermal 2x peak at 40 / 55 C ambient",
+   "method": "transient step from rated steady",
+   "result": "steady 93.4 / 108.4 C; 90 C reached in 157 / 28.5 min",
+   "criterion": "not continuous",
+   "verdict": "WATCH (limit 2x duration)"
+  },
+  {
+   "item": "Thermal h sensitivity +-30 %",
+   "method": "h = 8.4 / 12 / 15.6 W/m2K",
+   "result": "tau 109.6 / 76.7 / 59.0 min; 84 W at 25 C -> 101.3 / 78.4 / 66.1 C",
+   "criterion": "<= 90 C",
+   "verdict": "WATCH (h assumed; break-even h 9.9 W/m2K at 84 W/25 C; 9.2 at 42 W/55 C)"
+  },
+  {
+   "item": "Efficiency / loss budget consistency",
+   "method": "mesh formula + aux losses",
+   "result": "eta 0.80 <=> mu_eff 0.029 (aux 10 W); mu=0.05 gives eta_mesh 0.763 -> loss 53-60 W",
+   "criterion": "consistent with assumed eta",
+   "verdict": "WATCH (measured P_in/P_out in run-in test decides)"
+  },
+  {
+   "item": "Seal speed / pressure / interference",
+   "method": "DIN 3760 NBR limits",
+   "result": "v_in 2.64 m/s, v_out 0.29 m/s vs 10-12 m/s; p 0.0023 bar vs 0.5 bar; radial interference 0.1 mm; nominal PV 0.013/0.010 MPa",
+   "criterion": "<= 10-12 m/s, <= 0.05 MPa",
+   "verdict": "PASS analytical"
+  },
+  {
+   "item": "Seal lubrication position / friction heat",
+   "method": "oil level Z=68; Q=mu*F*v",
+   "result": "input lip 32 mm above oil (lowest lip point 14 mm above); output lip at oil level (half immersed); input seal 1.3-7.9 W (nom 2.6 W), output 0.15-0.88 W; bulk lip rise ~1.4 K (max ~8 K)",
+   "criterion": "NBR <= 100-120 C; no dry-running damage",
+   "verdict": "WATCH (pre-lubricate lips at assembly; input seals run on splash mist)"
+  },
+  {
+   "item": "Bearing speed / oil viscosity",
+   "method": "dn / n.dm / Walther D341 / kappa",
+   "result": "6208 dn 56k, n.dm 84k, kappa 8.9; 6209 dn 6.3k, n.dm 9.1k, kappa 2.3; VG220 at 51.7 C ~116 cSt; at 78.4 C ~38 cSt (6209 kappa ~0.77)",
+   "criterion": "kappa >= 1 at rating",
+   "verdict": "PASS analytical at rated; WATCH continuous 2x"
+  },
+  {
+   "item": "Churning loss vs 42 W budget",
+   "method": "drag estimate half-immersed wheel",
+   "result": "tip speed 0.31 m/s; churning < 0.1 W (bound 1 W); bearings ~3 W; seals 0.6-17.6 W; mesh remaining 20-39 W",
+   "criterion": "sum <= 42 W",
+   "verdict": "PASS analytical (loss budget closed within assumption band)"
+  },
+  {
+   "item": "Breather / overpressure",
+   "method": "isochoric heating + oil expansion",
+   "result": "unvented 9.1 kPa (0.091 bar) heating; 13.0 kPa (0.130 bar) incl. oil expansion; 2x: 18.2 / 26.9 kPa; vent flow <= 0.67 mL/min (std breather >1000x)",
+   "criterion": "vented breather fitted (GB-112 DIN 3401)",
+   "verdict": "PASS analytical (vented part required in production)"
+  },
+  {
+   "item": "Oil oxidation life",
+   "method": "Arrhenius Ea 80-90 kJ/mol, ref 2500-5000 h @ 90 C",
+   "result": "52 C: 55,000-163,000 h; 78.4 C: 6,000-13,400 h (1 h at 78.4 C = 9-12 h at 52 C)",
+   "criterion": ">= service interval 2500-5000 h / 1 yr",
+   "verdict": "WATCH (analytical estimate only; contamination governs)"
+  },
+  {
+   "item": "Virtual leak through 0.02-0.10 mm gap",
+   "method": "laminar annulus q=pi D c^3 dp/(12 mu L), dp=2.32 mbar",
+   "result": "c=0.05 mm: 1.37 mL/h at 52 C (0.27 mL/h at 25 C) over 8 mm; 36 mL/h if only 0.3 mm land; Couette 0.05 mm -> 3.3 L/h",
+   "criterion": "zero-gap lip contact (garter spring)",
+   "verdict": "PASS analytical (leak test NOT RUN)"
+  },
+  {
+   "item": "Static / dynamic leak test",
+   "method": "protocol steps 1-5 (report section 8)",
+   "result": "not executed (no hardware)",
+   "criterion": "no drops/wet spots; level stable",
+   "verdict": "NOT RUN (hardware)"
+  },
+  {
+   "item": "Run-in / load-step / overload functional test",
+   "method": "protocol steps 2-5",
+   "result": "not executed (no hardware)",
+   "criterion": "no-load <=25 W; oil <=80 C; eta >=0.72; ratio 10:1 +/-0.5 %; vib <=1.8 mm/s",
+   "verdict": "NOT RUN (hardware)"
+  },
+  {
+   "item": "Oil life / seal life / wear / pitting",
+   "method": "long-term test + oil sampling + teardown",
+   "result": "not executed (no hardware)",
+   "criterion": "per oil limits / tooth contact pattern / seal lip condition",
+   "verdict": "NOT RUN (hardware)"
+  }
+ ],
+ "plots": [
+  "virtual_thermal.png",
+  "virtual_sensitivity.png"
+ ],
+ "meta": {
+  "project": "GB-100 worm gearbox Rev C2",
+  "generated": "2026-12-23T19:45:36",
+  "disclaimer": "Offline analytical/virtual validation only. Leak, run-in, life and overload tests are NOT RUN (no hardware)."
+ },
+ "inputs_seals_bearings": {
+  "oil_level_Z_mm": 68.0,
+  "oil_volume_L": 0.4,
+  "oil_density_kg_m3": 860.0,
+  "seal_GB115": "36x52x7 NBR DIN 3760 x2",
+  "seal_GB116": "40x55x8 NBR DIN 3760 x2"
+ },
+ "protocol_schedule_prediction": [
+  {
+   "step": "No-load run-in (0%)",
+   "t_start_min": 0.0,
+   "t_end_min": 30.0,
+   "P_loss_W": 8.0,
+   "T_end_C": 26.65
+  },
+  {
+   "step": "25% load",
+   "t_start_min": 30.0,
+   "t_end_min": 45.0,
+   "P_loss_W": 16.5,
+   "T_end_C": 28.22
+  },
+  {
+   "step": "50% load",
+   "t_start_min": 45.0,
+   "t_end_min": 60.0,
+   "P_loss_W": 25.0,
+   "T_end_C": 30.47
+  },
+  {
+   "step": "75% load",
+   "t_start_min": 60.0,
+   "t_end_min": 90.0,
+   "P_loss_W": 33.5,
+   "T_end_C": 35.6
+  },
+  {
+   "step": "100% load, 60 min",
+   "t_start_min": 90.0,
+   "t_end_min": 150.0,
+   "P_loss_W": 42.0,
+   "T_end_C": 44.34
+  },
+  {
+   "step": "100% load, +120 min (extended)",
+   "t_start_min": 150.0,
+   "t_end_min": 270.0,
+   "P_loss_W": 42.0,
+   "T_end_C": 50.18
+  }
+ ],
+ "declared_rating_basis_note": "Rev C2: protocol rebased to declared 0.16 kW (T_in 1.091, T_out 8.73 N.m; 2x = 0.32 kW / 17.46 N.m; wheel root 66.96 MPa rated, SF 2.54 / 1.27; 150% -> 240 W, SF 1.69; 200% -> 320 W, SF 1.27). Thermal sections use conservative 42/84 W loss basis of withdrawn 0.21 kW rating; 0.16 kW loss = 32 W -> steady 45.4 degC at 25 degC ambient."
+}

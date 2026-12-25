@@ -1,0 +1,97 @@
+{
+  "job": "GB-104_Gasket_Free_A3",
+  "sheet": "04_Gasket_Drawing",
+  "started": "2026-12-22T01:05:39",
+  "dims": [
+    {
+      "tag": "G_Outer_L_100.4",
+      "kind": "lin",
+      "expect": 100.4,
+      "model_mm": 100.4,
+      "raw": "100",
+      "display": "100.4",
+      "override": null,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "tag": "G_Outer_W_80.4",
+      "kind": "lin",
+      "expect": 80.4,
+      "model_mm": 80.4,
+      "raw": "80",
+      "display": "80.4",
+      "override": null,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "tag": "G_Inner_L_95.6",
+      "kind": "lin",
+      "expect": 95.6,
+      "model_mm": 95.6,
+      "raw": "96",
+      "display": "95.6",
+      "override": null,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "tag": "G_Inner_W_75.6",
+      "kind": "lin",
+      "expect": 75.6,
+      "model_mm": 75.6,
+      "raw": "76",
+      "display": "75.6",
+      "override": null,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "tag": "G_Outer_R7.2",
+      "kind": "rad",
+      "expect": 7.2,
+      "model_mm": 7.2,
+      "raw": "R7",
+      "display": "R7.2",
+      "override": null,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "tag": "G_Inner_R4.8",
+      "kind": "rad",
+      "expect": 4.8,
+      "model_mm": 4.8,
+      "raw": "R5",
+      "display": "R4.8",
+      "override": null,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "tag": "G_Section_W_2.4",
+      "kind": "lin",
+      "expect": 2.4,
+      "model_mm": 2.4,
+      "raw": "2",
+      "display": "2.4",
+      "override": null,
+      "ok": true,
+      "note": "ring section width (outer bottom to inner bottom)"
+    },
+    {
+      "tag": "G_Thick_1.5",
+      "kind": "lin",
+      "expect": 1.5,
+      "model_mm": 1.5,
+      "raw": "2",
+      "display": "1.5",
+      "override": null,
+      "ok": true,
+      "note": ""
+    }
+  ],
+  "count": 8,
+  "all_ok": true
+}

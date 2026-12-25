@@ -1,0 +1,846 @@
+{
+ "meta": {
+  "project": "GB-100 worm gearbox, ZA worm 2-start LH m=2 q=12 z2=20, a=32 mm",
+  "script": "calc_lubrication.py",
+  "revision": "lub-1",
+  "date": "2026-12-23",
+  "engine": "Python/numpy/scipy offline; no Inventor",
+  "inputs": {
+   "P_in_W": 210.0,
+   "n1_rpm": 1400.0,
+   "n2_rpm": 140.0,
+   "T2_Nm": 11.46,
+   "eta_assumed": 0.8,
+   "P_loss_decl_W": 42.0,
+   "dT_decl_K": 26.7,
+   "hA_W_perK": 1.5730337078651686,
+   "T_oil_decl_C": 51.7,
+   "T_amb_C": 25.0,
+   "T_limit_C": 90,
+   "oil": {
+    "nu40": 220.0,
+    "nu100": 19.0,
+    "rho15": 875.0,
+    "beta": 0.00065,
+    "VI": 95.0
+   }
+  },
+  "disclaimer": "Offline engineering estimates from assumed material/tribological data (alpha, Ra, mu, bulk-to-sump rise, scuffing limit, housing conductance). No EHL solver, no thermal FEA, no hardware test."
+ },
+ "kinematics": {
+  "gamma_deg": 9.462,
+  "omega1_rad_s": 146.60765716752366,
+  "omega2_rad_s": 14.660765716752367,
+  "v1_m_s": 1.7592918860102842,
+  "v2_m_s": 0.2932153143350474,
+  "v2_check_v1_tan_gamma": 0.29320514598619923,
+  "ratio_v2_v1": 0.16666666666666669,
+  "tan_gamma": 0.16666088687030145,
+  "vs_m_s": 1.7835574557087897,
+  "vs_over_v1": 1.0137928048730644,
+  "vs_over_v2": 6.082756829238386,
+  "u_entrainment_normal_m_s": 0.2892160455043977,
+  "u_entrainment_normal_wheel_m_s": 0.28922607551131757,
+  "slide_to_roll_ratio_vs_over_u": 6.1668689667554055,
+  "u_mean_gear_convention_m_s": 1.0262536001726659,
+  "u_along_contact_line_m_s": 0.8435768894085862,
+  "contact_line_velocity_worm_along": 1.7353564530679053,
+  "contact_line_velocity_wheel_along": -0.048202674250732956,
+  "note": "At the pitch point worm velocity v1 (along Y) and wheel velocity v2 (along X) are perpendicular. Contact line at pitch taken along the tooth helix (angle gamma to v1): sliding along the line vs = v1/cos(gamma); rolling/entrainment normal to the line u = v1 sin(gamma) = v2 cos(gamma) (identical on both bodies, conjugacy)."
+ },
+ "viscosity": {
+  "oil": "ISO VG 220 EP mineral (yellow-metal compatible)",
+  "nu40": 220.0,
+  "nu100": 19.0,
+  "rho15": 875.0,
+  "beta_perK": 0.00065,
+  "ASTM_D341": {
+   "A": 8.822197159315017,
+   "B": 3.3866645276017846,
+   "formula": "log10(log10(nu+0.7)) = A - B log10(T[K])"
+  },
+  "table": [
+   {
+    "T_C": 25.0,
+    "nu_cSt": 585.0122383816154,
+    "rho_kg_m3": 869.3492300049678,
+    "eta_Pas": 0.50857993898054
+   },
+   {
+    "T_C": 40.0,
+    "nu_cSt": 219.99999999999946,
+    "rho_kg_m3": 861.0086100861008,
+    "eta_Pas": 0.1894218942189417
+   },
+   {
+    "T_C": 51.7,
+    "nu_cSt": 116.78914908948254,
+    "rho_kg_m3": 854.6132020647456,
+    "eta_Pas": 0.09980954866977963
+   },
+   {
+    "T_C": 60.0,
+    "nu_cSt": 78.81991885469668,
+    "rho_kg_m3": 850.1335924216662,
+    "eta_Pas": 0.06700746077032751
+   },
+   {
+    "T_C": 70.0,
+    "nu_cSt": 51.70184339281691,
+    "rho_kg_m3": 844.7984552256819,
+    "eta_Pas": 0.043677637430571854
+   },
+   {
+    "T_C": 80.0,
+    "nu_cSt": 35.604647899881996,
+    "rho_kg_m3": 839.5298632765652,
+    "eta_Pas": 0.029891165183398172
+   },
+   {
+    "T_C": 90.0,
+    "nu_cSt": 25.554460620020986,
+    "rho_kg_m3": 834.326579261025,
+    "eta_Pas": 0.021320765713962683
+   },
+   {
+    "T_C": 100.0,
+    "nu_cSt": 19.00000000000016,
+    "rho_kg_m3": 829.1873963515754,
+    "eta_Pas": 0.015754560530680067
+   }
+  ],
+  "eta_at_sump_Pas": 0.09980954866977963,
+  "nu_at_sump_cSt": 116.78914908948254
+ },
+ "ehl": {
+  "equations": {
+   "hmin": "2.65*R*U^0.70*G^0.54*W^-0.13",
+   "hc": "2.69*R*U^0.67*G^0.53*W^-0.067",
+   "U": "eta0*u_e/(E*R)",
+   "G": "alpha*E*",
+   "W": "f'/(E*R)",
+   "E_star_Pa": 80423074111.08133,
+   "T_oil_C": 51.7,
+   "eta0_Pas": 0.09980954866977963,
+   "u_e_primary_m_s": 0.2892160455043977,
+   "u_e_alt_m_s": 1.0262536001726659
+  },
+  "Rq_cases_um": {
+   "ground_0.4_hobbed_0.8_baseline": 1.118033988749895,
+   "fine_0.4_0.4": 0.7071067811865476,
+   "coarse_0.8_1.6": 2.23606797749979
+  },
+  "Rq_baseline_um": 1.118033988749895,
+  "Rq_formula": "Rq=1.25*Ra; Rq=sqrt(Rq1^2+Rq2^2)",
+  "cases": [
+   {
+    "case": "pitch (R=6.92, f'=34.0)",
+    "R_eq_mm": 6.923790367776707,
+    "fprime_N_mm": 34.0,
+    "u_e_m_s": 0.2892160455043977,
+    "alpha_20": {
+     "U": 5.184058521219552e-11,
+     "G": 1608.4614822216265,
+     "W": 6.105965373992047e-05,
+     "hmin_um": 0.220380115563763,
+     "hc_um": 0.2294442255638163,
+     "hmin_m": 2.2038011556376299e-07,
+     "hc_m": 2.294442255638163e-07,
+     "lambda_baseline": 0.19711396771593337,
+     "regime": "boundary"
+    },
+    "alpha_25": {
+     "U": 5.184058521219552e-11,
+     "G": 2010.5768527770333,
+     "W": 6.105965373992047e-05,
+     "hmin_um": 0.248601539355017,
+     "hc_um": 0.25824947014800825,
+     "hmin_m": 2.48601539355017e-07,
+     "hc_m": 2.5824947014800827e-07,
+     "lambda_baseline": 0.22235597652356287,
+     "regime": "boundary"
+    }
+   },
+   {
+    "case": "median R (5.36, 29.2)",
+    "R_eq_mm": 5.358374926960976,
+    "fprime_N_mm": 29.2,
+    "u_e_m_s": 0.2892160455043977,
+    "alpha_20": {
+     "U": 6.698548523473281e-11,
+     "G": 1608.4614822216265,
+     "W": 6.775932698569136e-05,
+     "hmin_um": 0.2013266401040175,
+     "hc_um": 0.20937034863176282,
+     "hmin_m": 2.0132664010401748e-07,
+     "hc_m": 2.0937034863176283e-07,
+     "lambda_baseline": 0.18007202118168736,
+     "regime": "boundary"
+    },
+    "alpha_25": {
+     "U": 6.698548523473281e-11,
+     "G": 2010.5768527770333,
+     "W": 6.775932698569136e-05,
+     "hmin_um": 0.2271081150629089,
+     "hc_um": 0.2356554472704211,
+     "hmin_m": 2.271081150629089e-07,
+     "hc_m": 2.356554472704211e-07,
+     "lambda_baseline": 0.2031316734090033,
+     "regime": "boundary"
+    }
+   },
+   {
+    "case": "root-end worst (R=0.79, f'=52.0)",
+    "R_eq_mm": 0.7882956059615852,
+    "fprime_N_mm": 52.0,
+    "u_e_m_s": 0.2892160455043977,
+    "alpha_20": {
+     "U": 4.5532835885120774e-10,
+     "G": 1608.4614822216265,
+     "W": 0.000820226068965447,
+     "hmin_um": 0.08192428601031156,
+     "hc_um": 0.094120242681986,
+     "hmin_m": 8.192428601031156e-08,
+     "hc_m": 9.4120242681986e-08,
+     "lambda_baseline": 0.07327530901087667,
+     "regime": "boundary"
+    },
+    "alpha_25": {
+     "U": 4.5532835885120774e-10,
+     "G": 2010.5768527770333,
+     "W": 0.000820226068965447,
+     "hmin_um": 0.09241534137789058,
+     "hc_um": 0.10593643288732218,
+     "hmin_m": 9.241534137789058e-08,
+     "hc_m": 1.0593643288732218e-07,
+     "lambda_baseline": 0.08265879419392497,
+     "regime": "boundary"
+    }
+   },
+   {
+    "case": "tip best (R=10.46, f'=23.6)",
+    "R_eq_mm": 10.472129997865721,
+    "fprime_N_mm": 23.6,
+    "u_e_m_s": 0.2892160455043977,
+    "alpha_20": {
+     "U": 3.427510397839404e-11,
+     "G": 1608.4614822216265,
+     "W": 2.8021818032427748e-05,
+     "hmin_um": 0.27609165784040773,
+     "hc_um": 0.27710125197077035,
+     "hmin_m": 2.7609165784040773e-07,
+     "hc_m": 2.771012519707703e-07,
+     "lambda_baseline": 0.24694388598070577,
+     "regime": "boundary"
+    },
+    "alpha_25": {
+     "U": 3.427510397839404e-11,
+     "G": 2010.5768527770333,
+     "W": 2.8021818032427748e-05,
+     "hmin_um": 0.311447387014121,
+     "hc_um": 0.3118895292437749,
+     "hmin_m": 3.11447387014121e-07,
+     "hc_m": 3.1188952924377487e-07,
+     "lambda_baseline": 0.2785670115113039,
+     "regime": "boundary"
+    }
+   },
+   {
+    "case": "pitch, upper-bound u_mean=1.026",
+    "R_eq_mm": 6.923790367776707,
+    "fprime_N_mm": 34.0,
+    "u_e_m_s": 1.0262536001726659,
+    "alpha_20": {
+     "U": 1.8395102220656202e-10,
+     "G": 1608.4614822216265,
+     "W": 6.105965373992047e-05,
+     "hmin_um": 0.5348044637909024,
+     "hc_um": 0.5360419519501709,
+     "hmin_m": 5.348044637909024e-07,
+     "hc_m": 5.360419519501709e-07,
+     "lambda_baseline": 0.478343654282713,
+     "regime": "boundary"
+    },
+    "alpha_25": {
+     "U": 1.8395102220656202e-10,
+     "G": 2010.5768527770333,
+     "W": 6.105965373992047e-05,
+     "hmin_um": 0.603290422151926,
+     "hc_um": 0.6033385661725137,
+     "hmin_m": 6.032904221519259e-07,
+     "hc_m": 6.033385661725137e-07,
+     "lambda_baseline": 0.5395993576425006,
+     "regime": "boundary"
+    }
+   }
+  ],
+  "pitch_matrix": [
+   {
+    "u_e": "u_n=0.289",
+    "alpha_GPa": 20.0,
+    "Rq_case": "ground_0.4_hobbed_0.8_baseline",
+    "Rq_um": 1.118033988749895,
+    "hmin_um": 0.220380115563763,
+    "hc_um": 0.2294442255638163,
+    "lam": 0.19711396771593337,
+    "regime": "boundary"
+   },
+   {
+    "u_e": "u_n=0.289",
+    "alpha_GPa": 20.0,
+    "Rq_case": "fine_0.4_0.4",
+    "Rq_um": 0.7071067811865476,
+    "hmin_um": 0.220380115563763,
+    "hc_um": 0.2294442255638163,
+    "lam": 0.31166454830762363,
+    "regime": "boundary"
+   },
+   {
+    "u_e": "u_n=0.289",
+    "alpha_GPa": 20.0,
+    "Rq_case": "coarse_0.8_1.6",
+    "Rq_um": 2.23606797749979,
+    "hmin_um": 0.220380115563763,
+    "hc_um": 0.2294442255638163,
+    "lam": 0.09855698385796668,
+    "regime": "boundary"
+   },
+   {
+    "u_e": "u_n=0.289",
+    "alpha_GPa": 25.0,
+    "Rq_case": "ground_0.4_hobbed_0.8_baseline",
+    "Rq_um": 1.118033988749895,
+    "hmin_um": 0.248601539355017,
+    "hc_um": 0.25824947014800825,
+    "lam": 0.22235597652356287,
+    "regime": "boundary"
+   },
+   {
+    "u_e": "u_n=0.289",
+    "alpha_GPa": 25.0,
+    "Rq_case": "fine_0.4_0.4",
+    "Rq_um": 0.7071067811865476,
+    "hmin_um": 0.248601539355017,
+    "hc_um": 0.25824947014800825,
+    "lam": 0.35157566858269373,
+    "regime": "boundary"
+   },
+   {
+    "u_e": "u_n=0.289",
+    "alpha_GPa": 25.0,
+    "Rq_case": "coarse_0.8_1.6",
+    "Rq_um": 2.23606797749979,
+    "hmin_um": 0.248601539355017,
+    "hc_um": 0.25824947014800825,
+    "lam": 0.11117798826178144,
+    "regime": "boundary"
+   },
+   {
+    "u_e": "u_mean=1.026",
+    "alpha_GPa": 20.0,
+    "Rq_case": "ground_0.4_hobbed_0.8_baseline",
+    "Rq_um": 1.118033988749895,
+    "hmin_um": 0.5348044637909024,
+    "hc_um": 0.5360419519501709,
+    "lam": 0.478343654282713,
+    "regime": "boundary"
+   },
+   {
+    "u_e": "u_mean=1.026",
+    "alpha_GPa": 20.0,
+    "Rq_case": "fine_0.4_0.4",
+    "Rq_um": 0.7071067811865476,
+    "hmin_um": 0.5348044637909024,
+    "hc_um": 0.5360419519501709,
+    "lam": 0.7563277259107649,
+    "regime": "boundary"
+   },
+   {
+    "u_e": "u_mean=1.026",
+    "alpha_GPa": 20.0,
+    "Rq_case": "coarse_0.8_1.6",
+    "Rq_um": 2.23606797749979,
+    "hmin_um": 0.5348044637909024,
+    "hc_um": 0.5360419519501709,
+    "lam": 0.2391718271413565,
+    "regime": "boundary"
+   },
+   {
+    "u_e": "u_mean=1.026",
+    "alpha_GPa": 25.0,
+    "Rq_case": "ground_0.4_hobbed_0.8_baseline",
+    "Rq_um": 1.118033988749895,
+    "hmin_um": 0.603290422151926,
+    "hc_um": 0.6033385661725137,
+    "lam": 0.5395993576425006,
+    "regime": "boundary"
+   },
+   {
+    "u_e": "u_mean=1.026",
+    "alpha_GPa": 25.0,
+    "Rq_case": "fine_0.4_0.4",
+    "Rq_um": 0.7071067811865476,
+    "hmin_um": 0.603290422151926,
+    "hc_um": 0.6033385661725137,
+    "lam": 0.8531814970570435,
+    "regime": "boundary"
+   },
+   {
+    "u_e": "u_mean=1.026",
+    "alpha_GPa": 25.0,
+    "Rq_case": "coarse_0.8_1.6",
+    "Rq_um": 2.23606797749979,
+    "hmin_um": 0.603290422151926,
+    "hc_um": 0.6033385661725137,
+    "lam": 0.2697996788212503,
+    "regime": "boundary"
+   }
+  ],
+  "temperature_sweep": [
+   {
+    "T_C": 30,
+    "eta_Pas": 0.35740831735909534,
+    "hmin_a20_um": 0.5382291321592042,
+    "lam_a20": 0.4814067707914795,
+    "hmin_a25_um": 0.607153646499378,
+    "lam_a25": 0.5430547305437945,
+    "hmin_umean_a20_um": 1.3061402644457845,
+    "lam_umean_a20": 1.1682473677801302
+   },
+   {
+    "T_C": 40,
+    "eta_Pas": 0.1894218942189417,
+    "hmin_a20_um": 0.34510644096407705,
+    "lam_a20": 0.3086725845874777,
+    "hmin_a25_um": 0.38930006114901916,
+    "lam_a25": 0.34820056014961265,
+    "hmin_umean_a20_um": 0.8374823864595876,
+    "lam_umean_a20": 0.7490670184329549
+   },
+   {
+    "T_C": 50,
+    "eta_Pas": 0.10888447023724901,
+    "hmin_a20_um": 0.23422222484510002,
+    "lam_a20": 0.20949472663795352,
+    "hmin_a25_um": 0.264216240647181,
+    "lam_a25": 0.2363221899386159,
+    "hmin_umean_a20_um": 0.5683956152112702,
+    "lam_umean_a20": 0.5083884934900855
+   },
+   {
+    "T_C": 51.7,
+    "eta_Pas": 0.09980954866977963,
+    "hmin_a20_um": 0.220380115563763,
+    "lam_a20": 0.19711396771593337,
+    "hmin_a25_um": 0.248601539355017,
+    "lam_a25": 0.22235597652356287,
+    "hmin_umean_a20_um": 0.5348044637909024,
+    "lam_umean_a20": 0.478343654282713
+   },
+   {
+    "T_C": 60,
+    "eta_Pas": 0.06700746077032751,
+    "hmin_a20_um": 0.16673936943815296,
+    "lam_a20": 0.14913622583566435,
+    "hmin_a25_um": 0.1880916697378553,
+    "lam_a25": 0.16823430381411378,
+    "hmin_umean_a20_um": 0.404632508868088,
+    "lam_umean_a20": 0.36191431829413245
+   },
+   {
+    "T_C": 70,
+    "eta_Pas": 0.043677637430571854,
+    "hmin_a20_um": 0.12357577404984708,
+    "lam_a20": 0.11052953245904502,
+    "hmin_a25_um": 0.13940063320681556,
+    "lam_a25": 0.12468371678278163,
+    "hmin_umean_a20_um": 0.2998858377454321,
+    "lam_umean_a20": 0.2682260474753034
+   },
+   {
+    "T_C": 80,
+    "eta_Pas": 0.029891165183398172,
+    "hmin_a20_um": 0.09476150147836236,
+    "lam_a20": 0.08475726358222602,
+    "hmin_a25_um": 0.10689646422432136,
+    "lam_a25": 0.09561110422398275,
+    "hmin_umean_a20_um": 0.22996119162798687,
+    "lam_umean_a20": 0.20568354266681366
+   },
+   {
+    "T_C": 90,
+    "eta_Pas": 0.021320765713962683,
+    "hmin_a20_um": 0.0748021189992889,
+    "lam_a20": 0.06690504917737541,
+    "hmin_a25_um": 0.08438112432543847,
+    "lam_a25": 0.0754727720038166,
+    "hmin_umean_a20_um": 0.1815250302392341,
+    "lam_umean_a20": 0.16236092289305296
+   }
+  ],
+  "tca_points": {
+   "alpha_GPa": 20.0,
+   "Rq_um": 1.118033988749895,
+   "hmin_um_min": 0.08483702316555772,
+   "hmin_um_median": 0.18998790686435066,
+   "hmin_um_max": 0.2640923901551306,
+   "lambda_min": 0.07588054032276458,
+   "lambda_median": 0.1699303498606348,
+   "lambda_max": 0.23621141469090728,
+   "lambda_interior_min": 0.08049390974339429,
+   "lambda_interior_median": 0.1709706716195781,
+   "pct_points_lambda_lt_1": 100.0,
+   "n_points": 4845,
+   "n_interior": 3653,
+   "note": "per-point DH film with local R_eq, f' from TCA; u_e=u_n, alpha=20, sump 51.7 C; single representative Rq baseline"
+  }
+ },
+ "flash": {
+  "method": "Jaeger moving-band heat source, full Green's function G(s)=exp(a)K0(|a|), a=u_perp*s/(2*kappa); Hertz parabolic pressure p(x)=p0 sqrt(1-(x/b)^2); friction flux q=mu*p*vs; heat partition solved from T1(x)=T2(x) on the band (matrix solution); u_perp = surface velocity normal to contact line = u_n on both bodies",
+  "materials": {
+   "steel": {
+    "name": "C45 worm",
+    "k": 45.0,
+    "rho": 7850.0,
+    "c": 470.0,
+    "kappa": 1.2196774630708768e-05,
+    "eff": 12885.165889502548
+   },
+   "bronze": {
+    "name": "CuSn12 wheel",
+    "k": 60.0,
+    "rho": 8800.0,
+    "c": 380.0,
+    "kappa": 1.7942583732057417e-05,
+    "eff": 14164.744967700619
+   }
+  },
+  "u_perp_m_s": 0.2892160455043977,
+  "pe_pitch": {
+   "steel": 1.4476164936673468,
+   "bronze": 0.98404178509763
+  },
+  "b_pitch_mm": 0.061048660333366596,
+  "p0_pitch_MPa": 354.22749831103744,
+  "p0_pitch_check_MPa": 354.5544184311526,
+  "b_root_mm": 0.02547480974288644,
+  "p0_root_MPa": 1299.4887301310748,
+  "R_root_mm": 0.7882956059615852,
+  "fprime_root_N_mm": 52.0,
+  "F_unit_pitch_m2K_W": 5.934864352630961e-07,
+  "F_unit_root_m2K_W": 3.38515278767022e-07,
+  "highPe_coeff": 1.0638,
+  "note_highPe": "high-Pe closed form dT = 1.0638*mu*p0*vs*sqrt(b)/(sqrt(k1 rho1 c1 u1)+sqrt(k2 rho2 c2 u2)); the commonly quoted 0.785*mu*q*vs/denominator lacks sqrt(length) -> dimensionally incomplete; full Jaeger solution used as primary (Pe ~ 1-1.5 here, high-Pe asymptote is not valid)",
+  "convergence_N": [
+   [
+    101,
+    5.93217048103234e-07
+   ],
+   [
+    201,
+    5.934126881085811e-07
+   ],
+   [
+    401,
+    5.935231521855426e-07
+   ]
+  ],
+  "cases": [
+   {
+    "mu": 0.03,
+    "dT_pitch_full_K": 11.248676527729167,
+    "dT_root_full_K": 23.53743597222258,
+    "dT_pitch_highPe_K": 10.829581051220718,
+    "dT_root_highPe_K": 25.663702191879782,
+    "ratio_full_over_hp_pitch": 1.0386991403015733
+   },
+   {
+    "mu": 0.05,
+    "dT_pitch_full_K": 18.747794212881946,
+    "dT_root_full_K": 39.2290599537043,
+    "dT_pitch_highPe_K": 18.04930175203453,
+    "dT_root_highPe_K": 42.7728369864663,
+    "ratio_full_over_hp_pitch": 1.0386991403015733
+   },
+   {
+    "mu": 0.07,
+    "dT_pitch_full_K": 26.24691189803473,
+    "dT_root_full_K": 54.92068393518602,
+    "dT_pitch_highPe_K": 25.269022452848347,
+    "dT_root_highPe_K": 59.88197178105284,
+    "ratio_full_over_hp_pitch": 1.0386991403015733
+   }
+  ],
+  "T_bulk_assumed_C": 66.7,
+  "T_bulk_range_C": [
+   61.7,
+   71.7
+  ],
+  "T_crit_assumed_C": [
+   250.0,
+   350.0
+  ],
+  "tca_points": {
+   "0.03": {
+    "dT_point_max_K": 18.78325784873024,
+    "dT_point_max_at": {
+     "theta_deg": 56.0,
+     "R_eq_mm": 0.7882956059615852,
+     "fprime_N_mm": 39.745671156490175,
+     "p0_MPa": 1136.0979157527975
+    },
+    "dT_point_mean_K": 11.809877267542282,
+    "dT_phase_max_all": {
+     "min": 9.886474510275388,
+     "mean": 13.343024452498913,
+     "max": 18.78325784873024
+    },
+    "dT_phase_max_interior": {
+     "min": 9.87440047569779,
+     "mean": 13.211533652200723,
+     "max": 17.529959034664056
+    },
+    "T_contact_max_K_at_pitch": 77.94867652772916,
+    "T_contact_pitch_C": 77.94867652772916,
+    "T_contact_phase_peak_mean_K": 79.91153365220073,
+    "T_contact_worst_point_K": 85.48325784873025,
+    "T_contact_root_end_C": 90.23743597222258
+   },
+   "0.05": {
+    "dT_point_max_K": 31.305429747883743,
+    "dT_point_max_at": {
+     "theta_deg": 56.0,
+     "R_eq_mm": 0.7882956059615852,
+     "fprime_N_mm": 39.745671156490175,
+     "p0_MPa": 1136.0979157527975
+    },
+    "dT_point_mean_K": 19.683128779237137,
+    "dT_phase_max_all": {
+     "min": 16.477457517125647,
+     "mean": 22.238374087498187,
+     "max": 31.305429747883743
+    },
+    "dT_phase_max_interior": {
+     "min": 16.457334126162984,
+     "mean": 22.019222753667872,
+     "max": 29.216598391106764
+    },
+    "T_contact_max_K_at_pitch": 85.44779421288194,
+    "T_contact_pitch_C": 85.44779421288194,
+    "T_contact_phase_peak_mean_K": 88.71922275366788,
+    "T_contact_worst_point_K": 98.00542974788374,
+    "T_contact_root_end_C": 105.9290599537043
+   },
+   "0.07": {
+    "dT_point_max_K": 43.82760164703724,
+    "dT_point_max_at": {
+     "theta_deg": 56.0,
+     "R_eq_mm": 0.7882956059615852,
+     "fprime_N_mm": 39.745671156490175,
+     "p0_MPa": 1136.0979157527975
+    },
+    "dT_point_mean_K": 27.556380290931997,
+    "dT_phase_max_all": {
+     "min": 23.068440523975905,
+     "mean": 31.133723722497468,
+     "max": 43.82760164703724
+    },
+    "dT_phase_max_interior": {
+     "min": 23.040267776628177,
+     "mean": 30.826911855135027,
+     "max": 40.903237747549476
+    },
+    "T_contact_max_K_at_pitch": 92.94691189803473,
+    "T_contact_pitch_C": 92.94691189803473,
+    "T_contact_phase_peak_mean_K": 97.52691185513503,
+    "T_contact_worst_point_K": 110.52760164703724,
+    "T_contact_root_end_C": 121.62068393518602
+   }
+  },
+  "friction_integral": [
+   {
+    "mu": 0.03,
+    "Fn_mean_N": 616.3082589958384,
+    "Fn_min_N": 615.8942524708918,
+    "Fn_max_N": 616.6630990819211,
+    "P_friction_W": 32.97663571040794,
+    "P_friction_0p25kW_W": 39.25789965524755,
+    "share_of_Pin_pct": 15.70315986209902
+   },
+   {
+    "mu": 0.05,
+    "Fn_mean_N": 616.3082589958384,
+    "Fn_min_N": 615.8942524708918,
+    "Fn_max_N": 616.6630990819211,
+    "P_friction_W": 54.96105951734656,
+    "P_friction_0p25kW_W": 65.4298327587459,
+    "share_of_Pin_pct": 26.171933103498365
+   },
+   {
+    "mu": 0.07,
+    "Fn_mean_N": 616.3082589958384,
+    "Fn_min_N": 615.8942524708918,
+    "Fn_max_N": 616.6630990819211,
+    "P_friction_W": 76.9454833242852,
+    "P_friction_0p25kW_W": 91.60176586224429,
+    "share_of_Pin_pct": 36.640706344897715
+   }
+  ],
+  "profile_pitch": {
+   "x_over_b": null
+  }
+ },
+ "efficiency": {
+  "formula": "eta_mesh = tan(gamma)/tan(gamma + atan(mu)); gamma = 9.4620 deg; aux (bearings+seals) = 1.5 % of output power",
+  "aux_loss": 0.015,
+  "assumed_eta_total": 0.8,
+  "rows": [
+   {
+    "mu": 0.03,
+    "phi_deg": 1.7183580016554572,
+    "eta_mesh": 0.8432160251737982,
+    "eta_total": 0.8305677847961912,
+    "eta_total_range": [
+     0.8347838649220602,
+     0.8263517046703223
+    ],
+    "loss_fixedPin_W": 35.580765192799845,
+    "T_sump_fixedPin_C": 47.61920072970847,
+    "P_in_fixedT2_W": 202.28616879862474,
+    "loss_fixedT2_W": 34.273793684642584,
+    "T_sump_fixedT2_C": 46.78834027095135,
+    "dT_sump_vs_decl_fixedPin_K": -4.080799270291536,
+    "dT_sump_vs_decl_fixedT2_K": -4.911659729048651,
+    "nu_at_new_sump_cSt": 150.51892535543556,
+    "eta_at_new_sump_Pas": 0.12903782578204687
+   },
+   {
+    "mu": 0.05,
+    "phi_deg": 2.862405226111748,
+    "eta_mesh": 0.76281463025958,
+    "eta_total": 0.7513724108056863,
+    "eta_total_range": [
+     0.7551864839569842,
+     0.7475583376543884
+    ],
+    "loss_fixedPin_W": 52.21179373080588,
+    "T_sump_fixedPin_C": 58.19178315744088,
+    "P_in_fixedT2_W": 223.60732533927458,
+    "loss_fixedT2_W": 55.59495022529242,
+    "T_sump_fixedT2_C": 60.34250407179304,
+    "dT_sump_vs_decl_fixedPin_K": 6.491783157440878,
+    "dT_sump_vs_decl_fixedT2_K": 8.642504071793034,
+    "nu_at_new_sump_cSt": 77.62020788663796,
+    "eta_at_new_sump_Pas": 0.06597327609969135
+   },
+   {
+    "mu": 0.07,
+    "phi_deg": 4.004172940709388,
+    "eta_mesh": 0.6960025353733433,
+    "eta_total": 0.6855624973427432,
+    "eta_total_range": [
+     0.6890425100196099,
+     0.6820824846658765
+    ],
+    "loss_fixedPin_W": 66.03187555802393,
+    "T_sump_fixedPin_C": 66.97740660474378,
+    "P_in_fixedT2_W": 245.07229576472193,
+    "loss_fixedT2_W": 77.05992065073977,
+    "T_sump_fixedT2_C": 73.98809241368457,
+    "dT_sump_vs_decl_fixedPin_K": 15.277406604743774,
+    "dT_sump_vs_decl_fixedT2_K": 22.288092413684566,
+    "nu_at_new_sump_cSt": 44.31560180328874,
+    "eta_at_new_sump_Pas": 0.037344287205747374
+   }
+  ],
+  "mu_for_eta_total_0p80": 0.03726587384293972,
+  "mu_for_eta_mesh_0p80": 0.04026715363252091,
+  "mu_for_eta_total_0p80_without_aux": 0.04026715363252091,
+  "note": "with 1.5 pct bearing/seal loss the assumed total 0.80 requires mu = 0.037; the declared design mu = 0.05 gives eta_total = 0.751, i.e. the 0.80 assumption is optimistic unless mu <= 0.037",
+  "coupling_mu005": {
+   "T_sump_C": 60.34250407179304,
+   "eta_Pas": 0.06597327609969135,
+   "nu_cSt": 77.62020788663796,
+   "hmin_um": 0.1649337668696419,
+   "lam": 0.1475212458022488,
+   "regime": "boundary",
+   "T_bulk_C": 75.34250407179303
+  },
+  "thermal_0p25kW": {
+   "P_friction_W": 65.4298327587459,
+   "T_sump_C": 66.59467939663132
+  }
+ },
+ "verdicts": [
+  {
+   "item": "Kinematics / sliding speed",
+   "method": "v1, v2, vs=v1/cos(gamma), contact-line decomposition",
+   "result": "v1=1.759 m/s, v2=0.293 m/s, vs=1.784 m/s, u_n=0.289 m/s, vs/u_n=6.2",
+   "criterion": "consistent with ratio i=10, gamma=9.462 deg",
+   "verdict": "PASS (kinematic check)"
+  },
+  {
+   "item": "Base-oil EHL film at pitch (sump 51.7 C)",
+   "method": "Dowson-Higginson line contact, alpha=20-25 GPa^-1, u_e=u_n=0.289 m/s",
+   "result": "h_min=0.220-0.249 um, h_c=0.229-0.258 um (alpha 20-25)",
+   "criterion": "h_min > 0.1 um rough-surface indicator",
+   "verdict": "PASS (thin film predicted)"
+  },
+  {
+   "item": "Film ratio lambda at pitch",
+   "method": "lambda = h_min/Rq, Rq=sqrt(Rq1^2+Rq2^2), Ra 0.4/0.8 um baseline",
+   "result": "lambda=0.20 (alpha 20), 0.22 (alpha 25); range 0.10-0.85 over all variants",
+   "criterion": "lambda >= 1 boundary/mixed limit; >= 3 full EHL",
+   "verdict": "FAIL for full-film EHL -> BOUNDARY/MIXED; EP oil essential"
+  },
+  {
+   "item": "Film ratio at root-end / worst TCA points",
+   "method": "DH with local R_eq, f' from TCA (4845 pts)",
+   "result": "lambda_min=0.08, median=0.17, max=0.24; 100% points lambda<1",
+   "criterion": "lambda >= 1",
+   "verdict": "FAIL (boundary) -> WATCH: root-end R_eq collapse"
+  },
+  {
+   "item": "Flash temperature at pitch, mu=0.03/0.05/0.07",
+   "method": "Jaeger moving-band full solution (Pe~1.4), u_perp=0.289 m/s, bulk=66.7 C",
+   "result": "dT_f=11.2/18.7/26.2 K; T_contact=77.9/85.4/92.9 C",
+   "criterion": "T_contact < 250-350 C (assumed EP scuffing limit)",
+   "verdict": "PASS (analytical)"
+  },
+  {
+   "item": "Flash temperature worst point (TCA) / root-end asset, mu=0.03/0.05/0.07",
+   "method": "Jaeger full solution on all 4845 TCA points; conservative root-end f'=52 N/mm, R=0.788 mm",
+   "result": "TCA worst dT_f=18.8/31.3/43.8 K; root-end asset dT_f=23.5/39.2/54.9 K; T_contact max=85/98/111 C (TCA) / 90/106/122 C (asset)",
+   "criterion": "T_contact < 250-350 C",
+   "verdict": "PASS (analytical margin) - NOT VERIFIED BY TEST"
+  },
+  {
+   "item": "Mesh + total efficiency at mu=0.05",
+   "method": "eta=tan(gamma)/tan(gamma+atan mu), 1.5% bearing/seal loss",
+   "result": "eta_mesh=0.763, eta_total=0.751 (mu 0.03/0.07: eta_total 0.831/0.686)",
+   "criterion": "declared eta_total = 0.80",
+   "verdict": "WATCH: 0.80 needs mu=0.037; at mu=0.05 eta=0.751"
+  },
+  {
+   "item": "Thermal balance at rated T2=11.46 N.m",
+   "method": "loss from efficiency, linear housing hA=1.573 W/K",
+   "result": "loss=55.6 W (fixed P_in: 52.2 W) vs 42 W declared; sump=60.3 C (58.2 C at fixed P_in) vs 51.7 C",
+   "criterion": "sump <= 90 C",
+   "verdict": "WATCH: +8.6 K over declared; still below 90 C"
+  },
+  {
+   "item": "Film ratio with thermal feedback (mu=0.05, T_sump=60.3 C)",
+   "method": "DH at corrected sump temperature",
+   "result": "h_min=0.165 um, lambda=0.15 (vs 0.20 at 51.7 C)",
+   "criterion": "lambda >= 1",
+   "verdict": "FAIL (more boundary) -> WATCH"
+  },
+  {
+   "item": "Scuffing / wear / pitting resistance",
+   "method": "no FZG/FeS-MA or gear test, no wear model",
+   "result": "not tested",
+   "criterion": "ISO/TR 14521 / AGMA 6016 / FZG test",
+   "verdict": "NOT VERIFIED BY TEST"
+  }
+ ]
+}

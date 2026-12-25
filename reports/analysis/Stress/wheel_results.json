@@ -1,0 +1,407 @@
+{
+  "study": "Worm wheel GB-113 (CuSn12 bronze, E=110 GPa) - independent 3D linear-elastic FEA",
+  "geometry": {
+    "step": "<REPO_ROOT>\\work\\fea\\wheel.step",
+    "axis": "Z (part frame)",
+    "teeth_zone_z_mm": [
+      -9.0,
+      9.0
+    ],
+    "hub_z_mm": [
+      -10,
+      10
+    ],
+    "bore_D_mm": 26.0,
+    "keyway": "8 x 3.3 on -Y side of hub",
+    "root_radius_mm": 17.65,
+    "tip_radius_mm": "21.2 (conjugate envelope loft, 20 teeth)"
+  },
+  "material": {
+    "part": "Worm wheel GB-113 (08_Worm_Wheel, delivered STEP work/fea/wheel.step)",
+    "material": "CuSn12 bronze (homogeneous, isotropic, linear-elastic)",
+    "E_MPa": 110000.0,
+    "nu": 0.33,
+    "density_kg_m3": 8800.0,
+    "Rp0_2_MPa": 170.0,
+    "Rm_MPa": 300.0
+  },
+  "load": {
+    "point": "rated worm-wheel mesh, single tooth pair at the top of the wheel (+Y direction of the PART frame)",
+    "P_in_kW": 0.25,
+    "n_in_rpm": 1400.0,
+    "ratio": 10.0,
+    "eta": 0.8,
+    "T_in_Nm": 1.7052,
+    "T_out_Nm": 13.6414,
+    "Ft2_N": 682.07,
+    "Fr2_N": 248.25,
+    "Fa2_N": 142.1,
+    "F_vector_rated_N": [
+      -682.07,
+      -248.25,
+      142.1
+    ],
+    "peak_factor": 2.0
+  },
+  "constraints": "all translational DOFs fixed on bore cylindrical surface r = 13.0 mm (all z)",
+  "root_zone_definition_mm": {
+    "r_min": 17.5,
+    "r_max": 19.0,
+    "z_abs_max": 9.0
+  },
+  "acceptance": {
+    "rated": "SF = Rp0.2 / sigma_vm(root) >= 2.0",
+    "peak": "SF >= 1.25 at 2.0x rated forces"
+  },
+  "levels": [
+    {
+      "mesh_level": "M0",
+      "mesh_params": {
+        "lc_tooth": 0.42,
+        "lc_rim": 1.0,
+        "lc_hub": 1.7
+      },
+      "nodes": 37798,
+      "tets": 164055,
+      "ndof": 113394,
+      "mesh_volume_mm3": 12717.9,
+      "occ_volume_mm3": 12709.3,
+      "min_tet_volume_mm3": 4.532e-05,
+      "meshing_time_s": 40.4,
+      "assembly_time_s": 22.6,
+      "solver": "pyamg smoothed-aggregation + CG (tol=1e-09)",
+      "fixed_dofs": 5094,
+      "free_dofs": 108300,
+      "amg_setup_s": 1.31,
+      "solve_s": 31.64,
+      "cg_iterations": 194,
+      "relative_residual": 8.85402506237611e-10,
+      "converged": true,
+      "selection": {
+        "loaded_patch": {
+          "facets": 1279,
+          "area_mm2": 54.557,
+          "r_range_mm": [
+            18.31,
+            21.17
+          ],
+          "z_range_mm": [
+            -8.95,
+            8.95
+          ],
+          "rel_angle_range_deg": [
+            2.88,
+            6.68
+          ],
+          "mean_outward_normal": [
+            -0.961,
+            0.111,
+            0.129
+          ]
+        },
+        "bore_fixed_nodes": 1698,
+        "bore_z_range_mm": [
+          -9.2,
+          9.2
+        ],
+        "root_zone_elements": 31322
+      },
+      "traction_MPa": [
+        -12.5021,
+        -4.5503,
+        2.6046
+      ],
+      "applied_force_N": [
+        -682.07,
+        -248.25,
+        142.1
+      ],
+      "reaction_force_N": [
+        682.07,
+        248.25,
+        -142.1
+      ],
+      "force_balance_error_pct": 0.0,
+      "applied_moment_Nmm": [
+        2802.89,
+        233.92,
+        13862.31
+      ],
+      "reaction_moment_Nmm": [
+        -2802.89,
+        -233.92,
+        -13862.31
+      ],
+      "moment_balance_error_pct": 0.0,
+      "rated": {
+        "max_vm_MPa": 79.492,
+        "max_vm_loc_mm": [
+          -1.482,
+          17.618,
+          -0.162
+        ],
+        "root_vm_MPa": 79.492,
+        "root_vm_loc_mm": [
+          -1.482,
+          17.618,
+          -0.162
+        ],
+        "root_zone_vm_p99_MPa": 52.428,
+        "root_zone_vm_p95_MPa": 30.621,
+        "root_zone_vm_median_MPa": 1.111,
+        "nodal_max_vm_MPa": 59.79,
+        "max_disp_um": 3.6084,
+        "max_disp_loc_mm": [
+          -1.047,
+          21.174,
+          -0.034
+        ],
+        "SF_root_vs_Rp0_2": 2.139,
+        "SF_max_vs_Rp0_2": 2.139,
+        "SF_root_vs_Rm": 3.774
+      },
+      "hotspots_rated": [
+        {
+          "vm_MPa": 79.49,
+          "loc": [
+            -1.48,
+            17.62,
+            -0.16
+          ]
+        },
+        {
+          "vm_MPa": 79.17,
+          "loc": [
+            -2.41,
+            17.66,
+            -5.71
+          ]
+        },
+        {
+          "vm_MPa": 78.65,
+          "loc": [
+            -0.67,
+            17.73,
+            8.88
+          ]
+        },
+        {
+          "vm_MPa": 76.76,
+          "loc": [
+            -2.8,
+            17.52,
+            -8.4
+          ]
+        },
+        {
+          "vm_MPa": 73.71,
+          "loc": [
+            -1.17,
+            17.73,
+            3.17
+          ]
+        }
+      ],
+      "total_time_s": 96.0,
+      "peak": {
+        "load_factor": 2.0,
+        "max_vm_MPa": 158.984,
+        "max_vm_loc_mm": [
+          -1.482,
+          17.618,
+          -0.162
+        ],
+        "root_vm_MPa": 158.984,
+        "root_vm_loc_mm": [
+          -1.482,
+          17.618,
+          -0.162
+        ],
+        "max_disp_um": 7.2168,
+        "SF_root_vs_Rp0_2": 1.069,
+        "SF_max_vs_Rp0_2": 1.069,
+        "SF_root_vs_Rm": 1.887,
+        "elastic_linearity_note": "peak results = 2.0 x rated (exact for linear elasticity)"
+      }
+    },
+    {
+      "mesh_level": "M1",
+      "mesh_params": {
+        "lc_tooth": 0.3,
+        "lc_rim": 0.85,
+        "lc_hub": 1.5
+      },
+      "nodes": 68338,
+      "tets": 328670,
+      "ndof": 205014,
+      "mesh_volume_mm3": 12716.2,
+      "occ_volume_mm3": 12709.3,
+      "min_tet_volume_mm3": 1.708e-05,
+      "meshing_time_s": 43.3,
+      "assembly_time_s": 46.0,
+      "solver": "pyamg smoothed-aggregation + CG (tol=1e-09)",
+      "fixed_dofs": 6861,
+      "free_dofs": 198153,
+      "amg_setup_s": 3.07,
+      "solve_s": 111.6,
+      "cg_iterations": 256,
+      "relative_residual": 9.532357705989225e-10,
+      "converged": true,
+      "selection": {
+        "loaded_patch": {
+          "facets": 1894,
+          "area_mm2": 54.832,
+          "r_range_mm": [
+            18.3,
+            21.18
+          ],
+          "z_range_mm": [
+            -8.95,
+            8.95
+          ],
+          "rel_angle_range_deg": [
+            2.87,
+            6.68
+          ],
+          "mean_outward_normal": [
+            -0.961,
+            0.11,
+            0.129
+          ]
+        },
+        "bore_fixed_nodes": 2287,
+        "bore_z_range_mm": [
+          -9.2,
+          9.2
+        ],
+        "root_zone_elements": 67610
+      },
+      "traction_MPa": [
+        -12.4394,
+        -4.5275,
+        2.5916
+      ],
+      "applied_force_N": [
+        -682.07,
+        -248.25,
+        142.1
+      ],
+      "reaction_force_N": [
+        682.07,
+        248.25,
+        -142.1
+      ],
+      "force_balance_error_pct": 0.0,
+      "applied_moment_Nmm": [
+        2798.43,
+        244.02,
+        13858.57
+      ],
+      "reaction_moment_Nmm": [
+        -2798.43,
+        -244.02,
+        -13858.57
+      ],
+      "moment_balance_error_pct": 0.0,
+      "rated": {
+        "max_vm_MPa": 104.618,
+        "max_vm_loc_mm": [
+          -1.339,
+          17.666,
+          1.261
+        ],
+        "root_vm_MPa": 104.618,
+        "root_vm_loc_mm": [
+          -1.339,
+          17.666,
+          1.261
+        ],
+        "root_zone_vm_p99_MPa": 54.014,
+        "root_zone_vm_p95_MPa": 31.494,
+        "root_zone_vm_median_MPa": 1.408,
+        "nodal_max_vm_MPa": 84.219,
+        "max_disp_um": 3.7358,
+        "max_disp_loc_mm": [
+          -1.064,
+          21.173,
+          -0.122
+        ],
+        "SF_root_vs_Rp0_2": 1.625,
+        "SF_max_vs_Rp0_2": 1.625,
+        "SF_root_vs_Rm": 2.868
+      },
+      "hotspots_rated": [
+        {
+          "vm_MPa": 104.62,
+          "loc": [
+            -1.34,
+            17.67,
+            1.26
+          ]
+        },
+        {
+          "vm_MPa": 96.96,
+          "loc": [
+            -0.57,
+            17.72,
+            8.47
+          ]
+        },
+        {
+          "vm_MPa": 91.83,
+          "loc": [
+            -1.94,
+            17.6,
+            -3.04
+          ]
+        },
+        {
+          "vm_MPa": 87.32,
+          "loc": [
+            -1.03,
+            17.7,
+            6.16
+          ]
+        },
+        {
+          "vm_MPa": 85.28,
+          "loc": [
+            -2.83,
+            17.43,
+            -7.89
+          ]
+        }
+      ],
+      "total_time_s": 204.0,
+      "peak": {
+        "load_factor": 2.0,
+        "max_vm_MPa": 209.236,
+        "max_vm_loc_mm": [
+          -1.339,
+          17.666,
+          1.261
+        ],
+        "root_vm_MPa": 209.236,
+        "root_vm_loc_mm": [
+          -1.339,
+          17.666,
+          1.261
+        ],
+        "max_disp_um": 7.4716,
+        "SF_root_vs_Rp0_2": 0.812,
+        "SF_max_vs_Rp0_2": 0.812,
+        "SF_root_vs_Rm": 1.434,
+        "elastic_linearity_note": "peak results = 2.0 x rated (exact for linear elasticity)"
+      }
+    }
+  ],
+  "convergence": {
+    "from": "M0",
+    "to": "M1",
+    "dof_ratio": 1.81,
+    "max_disp_change_pct": 3.53,
+    "root_vm_change_pct": 31.61,
+    "max_vm_change_pct": 31.61,
+    "root_zone_vm_p95_change_pct": 2.85
+  }
+}

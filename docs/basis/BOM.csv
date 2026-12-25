@@ -1,0 +1,20 @@
+Item,Part Number,Description,Qty,Material,Standard / Spec
+1,GB-101,Gearbox Housing,1,AlSi7Mg0.3-T6,GB-101
+2,GB-102,Top Cover,1,AlSi7Mg0.3-T6,GB-102
+3,GB-103A,Bearing Retainer Input (6208) with oil seal seat D52x6,2,S235JR (1.0038),GB-103A
+4,GB-103B,Bearing Retainer Output (6209) with oil seal seat D55x6,2,S235JR (1.0038),GB-103B
+5,GB-104,"Gasket, flat 2.4x1.5, closed loop 98x78 R6",1,NBR 70 Shore A,GB-104
+6,GB-105A,"Worm Shaft (integral worm z1=2, m=2, q=12, LH)",1,C45 (1.0503),GB-105A
+7,GB-105B,"Output Shaft (wheel seat D26, keyseat 8x7x16)",1,C45 (1.0503),GB-105B
+8,GB-106A,"Ball bearing 6208 (40x80x18), simplified",2,100Cr6 (bearing steel),ISO 15 / SKF 6208
+9,GB-106B,"Ball bearing 6209 (45x85x19), simplified",2,100Cr6 (bearing steel),ISO 15 / SKF 6209
+10,GB-107,Hex socket head cap screw M8x25,4,Steel 8.8 (zinc plated),ISO 4762
+11,GB-108,Plain washer 8 (16x8.4x1.6),4,Steel 8.8 (zinc plated),ISO 7089
+12,GB-109,Hex socket head cap screw M5x12,8,Steel 8.8 (zinc plated),ISO 4762
+13,GB-110,Hex socket head cap screw M5x16,8,Steel 8.8 (zinc plated),ISO 4762
+14,GB-111,"Drain plug M12x1.5 with bonded seal, hex AF18",1,Steel 8.8 / NBR,DIN 910 (simplified)
+15,GB-112,"Breather / filler plug M10x1.5, hex AF17",1,Steel 8.8 / NBR,DIN 3401 (simplified)
+16,GB-113,"Worm Wheel (z2=20, m=2, LH, bore D26 keyed 8x3.3)",1,CuSn12 (CuSn12-C),GB-113 / DIN 3975
+17,GB-114,Parallel key DIN 6885-A 8x7x16,1,C45 (1.0503),DIN 6885-A
+18,GB-115,"Oil seal DIN 3760 36x52x7 NBR (input shaft, in retainer seat)",2,NBR 70 Shore A,DIN 3760 / ISO 6194
+19,GB-116,"Oil seal DIN 3760 40x55x8 NBR (output shaft, in retainer seat)",2,NBR 70 Shore A,DIN 3760 / ISO 6194

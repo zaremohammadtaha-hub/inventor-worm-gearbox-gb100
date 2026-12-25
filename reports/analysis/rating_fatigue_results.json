@@ -1,0 +1,1322 @@
+{
+ "generated": "2026-12-23T20:03:11+03:30",
+ "script": "calc_rating_fatigue.py",
+ "inputs": {
+  "P_in_kW": [
+   0.21,
+   0.25
+  ],
+  "n1_rpm": 1400.0,
+  "n2_rpm": 140.0,
+  "ratio": 10.0,
+  "cycles_per_hour_wheel": 8400.0,
+  "life_target_h": 20000.0,
+  "vs_m_s_geometry": 1.7835574557087897,
+  "vs_m_s_tca_brief": 1.78,
+  "Fn_0p21_N": 609.8,
+  "Fn_0p25_N": 725.9523809523808,
+  "sigma_scale_0p25_over_0p21": 1.0910894511799618,
+  "TCA_L_mean_mm": 18.604764168263156,
+  "TCA_contact_ratio": 1.5805555555555555,
+  "TCA_R_eq_median_mm": 5.358374926960976,
+  "TCA_pitch_R_eq_mm": 6.923790367776707,
+  "TCA_bhalf_range_mm": [
+   0.022073357596786133,
+   0.0876180601103953
+  ],
+  "TCA_p0_pitch_0p21_MPa": 354.22749831103744,
+  "TCA_p0_interior_phase_max_MPa": {
+   "max": 1022.6258532347662,
+   "mean": 531.6222778410754,
+   "min": 386.4395545496127,
+   "n_phases": 180
+  },
+  "TCA_p0_max_interior_MPa": 1022.6258532347662,
+  "TCA_p0_max_all_MPa": 1136.0979157527975,
+  "TCA_p0_pitch_0p25_MPa": 386.4938867250407,
+  "TCA_p0_phase_mean_0p25_MPa": 580.0474593646601,
+  "TCA_p0_interior_max_0p25_MPa": 1115.776280968361,
+  "TCA_p0_all_max_0p25_MPa": 1239.5844513854183,
+  "FEA_wheel_root_rated_MPa": [
+   65.54,
+   78.02
+  ],
+  "FEA_wheel_root_peak2x_MPa": [
+   131.07,
+   156.04
+  ],
+  "FEA_worm_root_rated_MPa": [
+   34.15,
+   40.65
+  ],
+  "FEA_worm_root_peak2x_MPa": [
+   68.3,
+   81.31
+  ],
+  "materials": {
+   "wheel_CuSn12": {
+    "Rp0p2_MPa": 170.0,
+    "Rm_MPa": 300.0,
+    "E_GPa": 110.0,
+    "density_g_cm3": 8.8,
+    "hardness_HB_assumed": [
+     100,
+     120
+    ],
+    "H_MPa_assumed": [
+     1000,
+     1200
+    ]
+   },
+   "worm_C45": {
+    "Rp0p2_MPa": 430.0,
+    "Rm_MPa": 650.0
+   }
+  }
+ },
+ "contact_pitting": {
+  "disclaimer": "Simplified ISO/TR 14521-style rating for screening only; NOT a certified ISO/TR 14521 or AGMA 6016 calculation.",
+  "formula": "sigma_HP = sigma_Hlim * Z_NT * Z_L * Z_v * Z_R * Z_W; S_H = sigma_HP/sigma_H; N = N_ref*(sigma_H/sigma_HP_eff)^-p",
+  "assumptions": {
+   "sigma_Hlim_MPa_nominal": 425.0,
+   "sigma_Hlim_MPa_assumed_band": [
+    400.0,
+    450.0
+   ],
+   "sigma_Hlim_MPa_sensitivity_envelope": [
+    350.0,
+    500.0
+   ],
+   "Z_W": {
+    "value": 1.0,
+    "basis": "bronze wheel CuSn12; no material credit/penalty"
+   },
+   "Z_NT": {
+    "formula": "Z_NT = 1 for N<=N_ref; (N_ref/N)^(1/p) for N>N_ref",
+    "N_ref_cycles": 100000000.0,
+    "p_nominal": 7.0,
+    "N_life_target_20k_cycles": 168000000.0,
+    "Z_NT_20k": 0.928566389315628,
+    "N_life_50k_cycles": 420000000.0,
+    "Z_NT_50k": 0.8146374795707882,
+    "prompt_cycle_range_2.52e8_6.3e8": {
+     "cycles": [
+      252000000.0,
+      630000000.0
+     ],
+     "Z_NT": [
+      0.8763085833903961,
+      0.7687913582846128
+     ],
+     "equivalent_hours_at_140rpm": [
+      30000.0,
+      75000.0
+     ],
+     "note": "2.52e8-6.3e8 wheel cycles correspond to 30,000-75,000 h, NOT 20,000-50,000 h. Correct 20k-50k h = 1.68e8-4.2e8 cycles."
+    },
+    "equivalent_hours_at_N_ref": 11904.761904761905
+   },
+   "Z_L": {
+    "formula": "clamp((nu_op/nu_ref)^0.10, 0.80, 1.10)",
+    "oil": "ISO VG 220 EP mineral worm-gear oil, nu40=220 mm2/s, nu100=19 mm2/s (assumed)",
+    "T_oil_C": 51.7,
+    "nu_op_mm2_s_ASTM_D341": 116.78914908948254,
+    "nu_ref_mm2_s_assumed": 100.0,
+    "Z_L": 1.0156410584886324
+   },
+   "Z_v": {
+    "formula": "clamp((vs/vs_ref)^0.10, 0.85, 1.10)",
+    "vs_m_s_geometry": 1.7835574557087897,
+    "vs_m_s_tca": 1.78,
+    "vs_ref_m_s_assumed": 1.0,
+    "Z_v": 1.0595676992521719
+   },
+   "Z_R": {
+    "formula": "clamp((Ra_ref/Ra)^0.10, 0.80, 1.05)",
+    "Ra_nom_um": 1.2,
+    "Ra_ref_um": 0.8,
+    "Z_R_nominal": 0.960264500792218,
+    "Z_R_range": {
+     "Ra_0.8_um": 1.0,
+     "Ra_1.6_um": 0.9330329915368074
+    }
+   }
+  },
+  "factors": {
+   "Z_L": 1.0156410584886324,
+   "Z_v": 1.0595676992521719,
+   "Z_R": 0.960264500792218,
+   "Z_W": 1.0,
+   "product_Z_no_life": 1.0333794812285917,
+   "Z_NT_20k": 0.928566389315628,
+   "product_Z_20k": 0.9595614536772902,
+   "Z_NT_50k": 0.8146374795707882,
+   "product_Z_50k": 0.8418296560282286
+  },
+  "sigma_HP_MPa": {
+   "eff_no_life_factor_nominal": 439.1862795221515,
+   "eff_sensitivity_350_500": [
+    361.6828184300071,
+    516.6897406142958
+   ],
+   "20k_h_nominal": 407.8136178128483,
+   "20k_h_sensitivity_350_500": [
+    335.84650878705156,
+    479.780726838645
+   ],
+   "20k_h_range_Z_R_Ra_0.8_1.6": [
+    396.2486997108137,
+    424.68884091456266
+   ],
+   "50k_h_nominal": 357.77760381199715
+  },
+  "S_Hmin_assumed": [
+   1.0,
+   1.3
+  ],
+  "stress_scale_0p25_over_0p21": 1.0910894511799618,
+  "load_scale_0p25_over_0p21": 1.1904761904761905,
+  "cases": [
+   {
+    "key": "hand_nominal",
+    "label": "Hand Hertzian estimate (L=10 mm)",
+    "sigma_H_0p21_MPa": 456.2,
+    "sigma_H_0p25_MPa": 497.7550076282986,
+    "0p21_S_H_20k": 0.8939360320316709,
+    "0p21_utilization": 1.118648274784578,
+    "0p21_S_H_20k_range_sigmaHlim_350_500": [
+     0.7361826146143173,
+     1.0516894494490245
+    ],
+    "0p21_life": {
+     "p6": {
+      "N_cycles": 79608767.15380186,
+      "hours": 9477.234184976413,
+      "infinite": false
+     },
+     "p7": {
+      "N_cycles": 76639803.29597434,
+      "hours": 9123.786106663612,
+      "infinite": false
+     },
+     "p8": {
+      "N_cycles": 73781565.26275426,
+      "hours": 8783.519674137413,
+      "infinite": false
+     }
+    },
+    "0p21_life_hours_p7": 9123.786106663612,
+    "0p21_life_hours_p6_p8_range": [
+     8783.519674137413,
+     9477.234184976413
+    ],
+    "0p21_verdict_20k": "FAIL",
+    "0p25_S_H_20k": 0.8193059066467202,
+    "0p25_utilization": 1.2205453321981163,
+    "0p25_S_H_20k_range_sigmaHlim_350_500": [
+     0.6747225113561226,
+     0.9638893019373178
+    ],
+    "0p25_life": {
+     "p6": {
+      "N_cycles": 47184434.727126986,
+      "hours": 5617.19461037226,
+      "infinite": false
+     },
+     "p7": {
+      "N_cycles": 41632441.70641783,
+      "hours": 4956.243060287837,
+      "infinite": false
+     },
+     "p8": {
+      "N_cycles": 36733728.24029623,
+      "hours": 4373.062885749551,
+      "infinite": false
+     }
+    },
+    "0p25_life_hours_p7": 4956.243060287837,
+    "0p25_life_hours_p6_p8_range": [
+     4373.062885749551,
+     5617.19461037226
+    ],
+    "0p25_verdict_20k": "FAIL"
+   },
+   {
+    "key": "tca_pitch",
+    "label": "TCA pitch point (r=12, rho=20, R_eq=6.92 mm)",
+    "sigma_H_0p21_MPa": 354.22749831103744,
+    "sigma_H_0p25_MPa": 386.4938867250407,
+    "0p21_S_H_20k": 1.151276001319238,
+    "0p21_utilization": 0.8686014464421286,
+    "0p21_S_H_20k_range_sigmaHlim_350_500": [
+     0.9481096481452549,
+     1.3544423544932211
+    ],
+    "0p21_life": {
+     "p6": {
+      "N_cycles": null,
+      "hours": null,
+      "infinite": true
+     },
+     "p7": {
+      "N_cycles": null,
+      "hours": null,
+      "infinite": true
+     },
+     "p8": {
+      "N_cycles": null,
+      "hours": null,
+      "infinite": true
+     }
+    },
+    "0p21_life_hours_p7": null,
+    "0p21_life_hours_p6_p8_range": null,
+    "0p21_verdict_20k": "WATCH (meets S_H>=1.0 only; below 1.3)",
+    "0p25_S_H_20k": 1.0551618843662975,
+    "0p25_utilization": 0.9477218754926631,
+    "0p25_S_H_20k_range_sigmaHlim_350_500": [
+     0.8689568459487157,
+     1.2413669227838795
+    ],
+    "0p25_life": {
+     "p6": {
+      "N_cycles": null,
+      "hours": null,
+      "infinite": true
+     },
+     "p7": {
+      "N_cycles": null,
+      "hours": null,
+      "infinite": true
+     },
+     "p8": {
+      "N_cycles": null,
+      "hours": null,
+      "infinite": true
+     }
+    },
+    "0p25_life_hours_p7": null,
+    "0p25_life_hours_p6_p8_range": null,
+    "0p25_verdict_20k": "WATCH (meets S_H>=1.0 only; below 1.3)"
+   },
+   {
+    "key": "tca_band_low",
+    "label": "TCA typical interior band, low (390 MPa)",
+    "sigma_H_0p21_MPa": 390.0,
+    "sigma_H_0p25_MPa": 425.5248859601851,
+    "0p21_S_H_20k": 1.0456759431098674,
+    "0p21_utilization": 0.956319217812331,
+    "0p21_S_H_20k_range_sigmaHlim_350_500": [
+     0.8611448943257732,
+     1.2302069918939615
+    ],
+    "0p21_life": {
+     "p6": {
+      "N_cycles": null,
+      "hours": null,
+      "infinite": true
+     },
+     "p7": {
+      "N_cycles": null,
+      "hours": null,
+      "infinite": true
+     },
+     "p8": {
+      "N_cycles": null,
+      "hours": null,
+      "infinite": true
+     }
+    },
+    "0p21_life_hours_p7": null,
+    "0p21_life_hours_p6_p8_range": null,
+    "0p21_verdict_20k": "WATCH (meets S_H>=1.0 only; below 1.3)",
+    "0p25_S_H_20k": 0.9583778323390609,
+    "0p25_utilization": 1.0434298105157067,
+    "0p25_S_H_20k_range_sigmaHlim_350_500": [
+     0.7892523325145209,
+     1.127503332163601
+    ],
+    "0p25_life": {
+     "p6": {
+      "N_cycles": null,
+      "hours": null,
+      "infinite": true
+     },
+     "p7": {
+      "N_cycles": null,
+      "hours": null,
+      "infinite": true
+     },
+     "p8": {
+      "N_cycles": null,
+      "hours": null,
+      "infinite": true
+     }
+    },
+    "0p25_life_hours_p7": null,
+    "0p25_life_hours_p6_p8_range": null,
+    "0p25_verdict_20k": "FAIL"
+   },
+   {
+    "key": "tca_band_high",
+    "label": "TCA typical interior band, high (580 MPa)",
+    "sigma_H_0p21_MPa": 580.0,
+    "sigma_H_0p25_MPa": 632.8318816843779,
+    "0p21_S_H_20k": 0.7031269272635315,
+    "0p21_utilization": 1.4222183239260309,
+    "0p21_S_H_20k_range_sigmaHlim_350_500": [
+     0.5790457048052613,
+     0.8272081497218018
+    ],
+    "0p21_life": {
+     "p6": {
+      "N_cycles": 18850575.892760824,
+      "hours": 2244.1161777096218,
+      "infinite": false
+     },
+     "p7": {
+      "N_cycles": 14273990.160675146,
+      "hours": 1699.2845429375172,
+      "infinite": false
+     },
+     "p8": {
+      "N_cycles": 10808518.332073646,
+      "hours": 1286.7283728659102,
+      "infinite": false
+     }
+    },
+    "0p21_life_hours_p7": 1699.2845429375172,
+    "0p21_life_hours_p6_p8_range": [
+     1286.7283728659102,
+     2244.1161777096218
+    ],
+    "0p21_verdict_20k": "FAIL",
+    "0p25_S_H_20k": 0.6444264734693685,
+    "0p25_utilization": 1.5517674105105381,
+    "0p25_S_H_20k_range_sigmaHlim_350_500": [
+     0.530704154621833,
+     0.758148792316904
+    ],
+    "0p25_life": {
+     "p6": {
+      "N_cycles": 11172811.733942918,
+      "hours": 1330.0966349932046,
+      "infinite": false
+     },
+     "p7": {
+      "N_cycles": 7753948.179998849,
+      "hours": 923.089069047482,
+      "infinite": false
+     },
+     "p8": {
+      "N_cycles": 5381251.7215744415,
+      "hours": 640.6252049493382,
+      "infinite": false
+     }
+    },
+    "0p25_life_hours_p7": 923.089069047482,
+    "0p25_life_hours_p6_p8_range": [
+     640.6252049493382,
+     1330.0966349932046
+    ],
+    "0p25_verdict_20k": "FAIL"
+   },
+   {
+    "key": "tca_phase_mean",
+    "label": "TCA interior per-phase max, mean",
+    "sigma_H_0p21_MPa": 531.6222778410754,
+    "sigma_H_0p25_MPa": 580.0474593646601,
+    "0p21_S_H_20k": 0.7671116031272888,
+    "0p21_utilization": 1.3035912844015052,
+    "0p21_S_H_20k_range_sigmaHlim_350_500": [
+     0.6317389672812967,
+     0.9024842389732809
+    ],
+    "0p21_life": {
+     "p6": {
+      "N_cycles": 31788757.430114068,
+      "hours": 3784.375884537389,
+      "infinite": false
+     },
+     "p7": {
+      "N_cycles": 26261476.78208764,
+      "hours": 3126.366283581862,
+      "infinite": false
+     },
+     "p8": {
+      "N_cycles": 21695253.873710584,
+      "hours": 2582.768318298879,
+      "infinite": false
+     }
+    },
+    "0p21_life_hours_p7": 3126.366283581862,
+    "0p21_life_hours_p6_p8_range": [
+     2582.768318298879,
+     3784.375884537389
+    ],
+    "0p21_verdict_20k": "FAIL",
+    "0p25_S_H_20k": 0.703069397561945,
+    "0p25_utilization": 1.4223346990606194,
+    "0p25_S_H_20k_range_sigmaHlim_350_500": [
+     0.5789983274039547,
+     0.8271404677199351
+    ],
+    "0p25_life": {
+     "p6": {
+      "N_cycles": 18841323.68385833,
+      "hours": 2243.014724268849,
+      "infinite": false
+     },
+     "p7": {
+      "N_cycles": 14265816.902378956,
+      "hours": 1698.3115359974947,
+      "infinite": false
+     },
+     "p8": {
+      "N_cycles": 10801445.551649561,
+      "hours": 1285.8863751963763,
+      "infinite": false
+     }
+    },
+    "0p25_life_hours_p7": 1698.3115359974947,
+    "0p25_life_hours_p6_p8_range": [
+     1285.8863751963763,
+     2243.014724268849
+    ],
+    "0p25_verdict_20k": "FAIL"
+   },
+   {
+    "key": "tca_interior_max",
+    "label": "TCA interior maximum (root end, R_eq=0.876 mm)",
+    "sigma_H_0p21_MPa": 1022.6258532347662,
+    "sigma_H_0p25_MPa": 1115.776280968361,
+    "0p21_S_H_20k": 0.3987906393358371,
+    "0p21_utilization": 2.507581425846511,
+    "0p21_S_H_20k_range_sigmaHlim_350_500": [
+     0.3284158206295129,
+     0.46916545804216125
+    ],
+    "0p21_life": {
+     "p6": {
+      "N_cycles": 627468.5685848023,
+      "hours": 74.69863911723837,
+      "infinite": false
+     },
+     "p7": {
+      "N_cycles": 269478.40726121847,
+      "hours": 32.080762769192674,
+      "infinite": false
+     },
+     "p8": {
+      "N_cycles": 115732.66871969016,
+      "hours": 13.777698657105972,
+      "infinite": false
+     }
+    },
+    "0p21_life_hours_p7": 32.080762769192674,
+    "0p21_life_hours_p6_p8_range": [
+     13.777698657105972,
+     74.69863911723837
+    ],
+    "0p21_verdict_20k": "FAIL",
+    "0p25_S_H_20k": 0.3654976582392615,
+    "0p25_utilization": 2.7359956417159355,
+    "0p25_S_H_20k_range_sigmaHlim_350_500": [
+     0.3009980714911566,
+     0.42999724498736647
+    ],
+    "0p25_life": {
+     "p6": {
+      "N_cycles": 371903.1304744869,
+      "hours": 44.27418219934368,
+      "infinite": false
+     },
+     "p7": {
+      "N_cycles": 146386.65026467136,
+      "hours": 17.426982174365637,
+      "infinite": false
+     },
+     "p8": {
+      "N_cycles": 57619.98117190162,
+      "hours": 6.859521568083526,
+      "infinite": false
+     }
+    },
+    "0p25_life_hours_p7": 17.426982174365637,
+    "0p25_life_hours_p6_p8_range": [
+     6.859521568083526,
+     44.27418219934368
+    ],
+    "0p25_verdict_20k": "FAIL"
+   },
+   {
+    "key": "tca_all_max",
+    "label": "TCA all-points maximum (root end, R_eq=0.788 mm)",
+    "sigma_H_0p21_MPa": 1136.0979157527975,
+    "sigma_H_0p25_MPa": 1239.5844513854183,
+    "0p21_S_H_20k": 0.3589599207587879,
+    "0p21_utilization": 2.7858263337203457,
+    "0p21_S_H_20k_range_sigmaHlim_350_500": [
+     0.2956140523895901,
+     0.4223057891279858
+    ],
+    "0p21_life": {
+     "p6": {
+      "N_cycles": 333732.1185584711,
+      "hours": 39.7300141141037,
+      "infinite": false
+     },
+     "p7": {
+      "N_cycles": 129012.26687808892,
+      "hours": 15.35860319977249,
+      "infinite": false
+     },
+     "p8": {
+      "N_cycles": 49872.829372600885,
+      "hours": 5.937241591976296,
+      "infinite": false
+     }
+    },
+    "0p21_life_hours_p7": 15.35860319977249,
+    "0p21_life_hours_p6_p8_range": [
+     5.937241591976296,
+     39.7300141141037
+    ],
+    "0p21_verdict_20k": "FAIL",
+    "0p25_S_H_20k": 0.3289922016664992,
+    "0p25_utilization": 3.039585725541617,
+    "0p25_S_H_20k_range_sigmaHlim_350_500": [
+     0.2709347543135876,
+     0.38704964901941075
+    ],
+    "0p25_life": {
+     "p6": {
+      "N_cycles": 197804.36159808026,
+      "hours": 23.548138285485745,
+      "infinite": false
+     },
+     "p7": {
+      "N_cycles": 70082.32601370715,
+      "hours": 8.343134049250851,
+      "infinite": false
+     },
+     "p8": {
+      "N_cycles": 24830.25338678478,
+      "hours": 2.9559825460458073,
+      "infinite": false
+     }
+    },
+    "0p25_life_hours_p7": 8.343134049250851,
+    "0p25_life_hours_p6_p8_range": [
+     2.9559825460458073,
+     23.548138285485745
+    ],
+    "0p25_verdict_20k": "FAIL"
+   }
+  ],
+  "sensitivity": {
+   "sigma_Hlim_MPa": [
+    350.0,
+    375.0,
+    400.0,
+    425.0,
+    450.0,
+    475.0,
+    500.0
+   ],
+   "note": "S_H scales linearly with sigma_Hlim (all other factors fixed, p=7, 20,000 h)",
+   "S_H_20k_by_sigmaHlim": {
+    "hand_nominal": {
+     "0p21": [
+      0.7361826146143172,
+      0.7887670870867685,
+      0.8413515595592197,
+      0.8939360320316709,
+      0.9465205045041223,
+      0.9991049769765735,
+      1.0516894494490248
+     ],
+     "0p25": [
+      0.6747225113561225,
+      0.7229169764529884,
+      0.7711114415498542,
+      0.8193059066467202,
+      0.8675003717435861,
+      0.915694836840452,
+      0.9638893019373179
+     ]
+    },
+    "tca_pitch": {
+     "0p21": [
+      0.9481096481452547,
+      1.0158317658699159,
+      1.0835538835945768,
+      1.151276001319238,
+      1.218998119043899,
+      1.2867202367685602,
+      1.3544423544932211
+     ],
+     "0p25": [
+      0.8689568459487156,
+      0.9310251920879096,
+      0.9930935382271036,
+      1.0551618843662975,
+      1.1172302305054915,
+      1.1792985766446855,
+      1.2413669227838795
+     ]
+    },
+    "tca_band_low": {
+     "0p21": [
+      0.8611448943257731,
+      0.9226552439204712,
+      0.9841655935151693,
+      1.0456759431098674,
+      1.1071862927045655,
+      1.1686966422992637,
+      1.2302069918939618
+     ],
+     "0p25": [
+      0.7892523325145208,
+      0.8456274991227007,
+      0.9020026657308808,
+      0.9583778323390609,
+      1.014752998947241,
+      1.071128165555421,
+      1.1275033321636012
+     ]
+    },
+    "tca_band_high": {
+     "0p21": [
+      0.5790457048052612,
+      0.6204061122913513,
+      0.6617665197774414,
+      0.7031269272635315,
+      0.7444873347496217,
+      0.7858477422357117,
+      0.8272081497218019
+     ],
+     "0p25": [
+      0.5307041546218328,
+      0.568611594237678,
+      0.6065190338535232,
+      0.6444264734693685,
+      0.6823339130852137,
+      0.7202413527010589,
+      0.7581487923169041
+     ]
+    },
+    "tca_phase_mean": {
+     "0p21": [
+      0.6317389672812966,
+      0.6768631792299606,
+      0.7219873911786248,
+      0.7671116031272888,
+      0.8122358150759529,
+      0.8573600270246169,
+      0.902484238973281
+     ],
+     "0p25": [
+      0.5789983274039546,
+      0.6203553507899514,
+      0.6617123741759482,
+      0.703069397561945,
+      0.7444264209479416,
+      0.7857834443339384,
+      0.8271404677199352
+     ]
+    },
+    "tca_interior_max": {
+     "0p21": [
+      0.32841582062951286,
+      0.3518740935316209,
+      0.375332366433729,
+      0.3987906393358371,
+      0.42224891223794514,
+      0.4457071851400532,
+      0.4691654580421613
+     ],
+     "0p25": [
+      0.30099807149115654,
+      0.3224979337405249,
+      0.3439977959898932,
+      0.3654976582392615,
+      0.38699752048862984,
+      0.4084973827379982,
+      0.4299972449873665
+     ]
+    },
+    "tca_all_max": {
+     "0p21": [
+      0.29561405238959004,
+      0.31672934184598933,
+      0.3378446313023886,
+      0.3589599207587879,
+      0.3800752102151872,
+      0.40119049967158654,
+      0.42230578912798583
+     ],
+     "0p25": [
+      0.27093475431358754,
+      0.2902872367645581,
+      0.30963971921552863,
+      0.3289922016664992,
+      0.3483446841174697,
+      0.36769716656844026,
+      0.3870496490194108
+     ]
+    }
+   }
+  },
+  "verdict": "FAIL at nominal hand stress and TCA interior mean/peak stresses for 20,000 h (S_H<1.0); TCA pitch point WATCH (1.05-1.15, below 1.3); root-end pressure peaks (1.0-1.2 GPa) FAIL any pitting criterion unless end/tip relief + root fillet are applied. Overall: WATCH-to-FAIL (NOT verified by test)."
+ },
+ "wear": {
+  "disclaimer": "Archard-type screening only. K range 1e-6..1e-4 is a boundary-lubricated EP bronze/steel assumption; EHD/mixed film effective K is expected far lower and is NOT measured here.",
+  "formula": "Vdot = K * Fn * s / H with s = vs * 3600 * 1000 [mm/h] (vs in m/s); depth_rate = Vdot / A_nom; k_specific = K/H",
+  "assumptions": {
+   "vs_m_s": 1.7835574557087897,
+   "sliding_m_per_h": 6420.806840551642,
+   "Fn_0p21_N": 609.8,
+   "Fn_0p25_N": 725.9523809523808,
+   "H_bronze_MPa": [
+    1000.0,
+    1200.0
+   ],
+   "H_bronze_basis": "HB 100-120 assumed",
+   "K_range": [
+    1e-06,
+    1e-05,
+    0.0001
+   ],
+   "K_basis": "boundary EP-lubricated bronze/steel, unverified",
+   "L_mean_mm": 18.604764168263156,
+   "working_depth_mm": 4.4,
+   "contact_ratio": 1.5805555555555555,
+   "A_nom_mm2": 129.38579881017677,
+   "A_nom_basis": "L_mean 18.605 mm * working depth 4.4 mm * contact ratio 1.581; assumed nominal working flank area swept per active contact line (generous vs local Hertz strip)",
+   "A_hertz_strip_18.6x2b_mm2": [
+    0.821339224979892,
+    3.26022669046922
+   ],
+   "A_hertz_note": "actual instantaneous Hertz strip 18.6 mm * 2b (b=0.022-0.088 mm) = 0.82-3.26 mm2; local depth if no load redistribution would be ~40-160x higher",
+   "wear_limit_mm": 0.2,
+   "backlash_initial_mm": 0.57,
+   "backlash_note": "TCA report total pitch backlash 0.57 mm (0.38 mm worm groove widening + 0.19 mm wheel thinning = 0.57 mm total; gearbox_calc.json backlash_mm=0.38 is the groove widening only)."
+  },
+  "results": {
+   "0p21kW": [
+    {
+     "K": 1e-06,
+     "Fn_N": 609.8,
+     "H_MPa": 1000.0,
+     "k_specific_mm3_per_Nmm": 9.999999999999999e-10,
+     "k_specific_mm3_per_Nm": 1e-06,
+     "sliding_m_per_h": 6420.806840551642,
+     "volume_rate_mm3_per_h": 3.915408011368392,
+     "depth_rate_mm_per_h": 0.030261497377411004,
+     "depth_per_1000h_mm": 30.261497377411004,
+     "depth_per_km_sliding_mm": 0.004713036558939855,
+     "time_to_0.2mm_hours": 6.6090582863653005
+    },
+    {
+     "K": 1e-05,
+     "Fn_N": 609.8,
+     "H_MPa": 1000.0,
+     "k_specific_mm3_per_Nmm": 1e-08,
+     "k_specific_mm3_per_Nm": 1e-05,
+     "sliding_m_per_h": 6420.806840551642,
+     "volume_rate_mm3_per_h": 39.15408011368392,
+     "depth_rate_mm_per_h": 0.30261497377411,
+     "depth_per_1000h_mm": 302.61497377411,
+     "depth_per_km_sliding_mm": 0.04713036558939856,
+     "time_to_0.2mm_hours": 0.6609058286365301
+    },
+    {
+     "K": 0.0001,
+     "Fn_N": 609.8,
+     "H_MPa": 1000.0,
+     "k_specific_mm3_per_Nmm": 1.0000000000000001e-07,
+     "k_specific_mm3_per_Nm": 0.0001,
+     "sliding_m_per_h": 6420.806840551642,
+     "volume_rate_mm3_per_h": 391.54080113683915,
+     "depth_rate_mm_per_h": 3.0261497377411,
+     "depth_per_1000h_mm": 3026.1497377411,
+     "depth_per_km_sliding_mm": 0.4713036558939856,
+     "time_to_0.2mm_hours": 0.06609058286365302
+    }
+   ],
+   "0p25kW": [
+    {
+     "K": 1e-06,
+     "Fn_N": 725.9523809523808,
+     "H_MPa": 1000.0,
+     "k_specific_mm3_per_Nmm": 9.999999999999999e-10,
+     "k_specific_mm3_per_Nm": 1e-06,
+     "sliding_m_per_h": 6420.806840551642,
+     "volume_rate_mm3_per_h": 4.661200013533798,
+     "depth_rate_mm_per_h": 0.03602559211596547,
+     "depth_per_1000h_mm": 36.025592115965466,
+     "depth_per_km_sliding_mm": 0.005610757808261732,
+     "time_to_0.2mm_hours": 5.551608960546854
+    },
+    {
+     "K": 1e-05,
+     "Fn_N": 725.9523809523808,
+     "H_MPa": 1000.0,
+     "k_specific_mm3_per_Nmm": 1e-08,
+     "k_specific_mm3_per_Nm": 1e-05,
+     "sliding_m_per_h": 6420.806840551642,
+     "volume_rate_mm3_per_h": 46.612000135338,
+     "depth_rate_mm_per_h": 0.3602559211596548,
+     "depth_per_1000h_mm": 360.2559211596548,
+     "depth_per_km_sliding_mm": 0.05610757808261733,
+     "time_to_0.2mm_hours": 0.5551608960546852
+    },
+    {
+     "K": 0.0001,
+     "Fn_N": 725.9523809523808,
+     "H_MPa": 1000.0,
+     "k_specific_mm3_per_Nmm": 1.0000000000000001e-07,
+     "k_specific_mm3_per_Nm": 0.0001,
+     "sliding_m_per_h": 6420.806840551642,
+     "volume_rate_mm3_per_h": 466.1200013533799,
+     "depth_rate_mm_per_h": 3.6025592115965472,
+     "depth_per_1000h_mm": 3602.5592115965474,
+     "depth_per_km_sliding_mm": 0.5610757808261733,
+     "time_to_0.2mm_hours": 0.05551608960546854
+    }
+   ],
+   "H_1200_sensitivity_0p21kW": [
+    {
+     "K": 1e-06,
+     "Fn_N": 609.8,
+     "H_MPa": 1200.0,
+     "k_specific_mm3_per_Nmm": 8.333333333333332e-10,
+     "k_specific_mm3_per_Nm": 8.333333333333332e-07,
+     "sliding_m_per_h": 6420.806840551642,
+     "volume_rate_mm3_per_h": 3.26284000947366,
+     "depth_rate_mm_per_h": 0.025217914481175836,
+     "depth_per_1000h_mm": 25.217914481175836,
+     "depth_per_km_sliding_mm": 0.003927530465783213,
+     "time_to_0.2mm_hours": 7.930869943638361
+    },
+    {
+     "K": 1e-05,
+     "Fn_N": 609.8,
+     "H_MPa": 1200.0,
+     "k_specific_mm3_per_Nmm": 8.333333333333334e-09,
+     "k_specific_mm3_per_Nm": 8.333333333333334e-06,
+     "sliding_m_per_h": 6420.806840551642,
+     "volume_rate_mm3_per_h": 32.6284000947366,
+     "depth_rate_mm_per_h": 0.25217914481175835,
+     "depth_per_1000h_mm": 252.17914481175836,
+     "depth_per_km_sliding_mm": 0.03927530465783213,
+     "time_to_0.2mm_hours": 0.7930869943638361
+    },
+    {
+     "K": 0.0001,
+     "Fn_N": 609.8,
+     "H_MPa": 1200.0,
+     "k_specific_mm3_per_Nmm": 8.333333333333334e-08,
+     "k_specific_mm3_per_Nm": 8.333333333333334e-05,
+     "sliding_m_per_h": 6420.806840551642,
+     "volume_rate_mm3_per_h": 326.28400094736594,
+     "depth_rate_mm_per_h": 2.5217914481175834,
+     "depth_per_1000h_mm": 2521.7914481175835,
+     "depth_per_km_sliding_mm": 0.39275304657832133,
+     "time_to_0.2mm_hours": 0.07930869943638362
+    }
+   ]
+  },
+  "allowable_K_for_0.2mm_in_20000h": {
+   "V_allow_mm3_per_h": 0.0012938579881017678,
+   "K_allow": {
+    "0p21kW": {
+     "H_1000": 3.304529143182651e-10,
+     "H_1200": 3.965434971819181e-10
+    },
+    "0p25kW": {
+     "H_1000": 2.775804480273427e-10,
+     "H_1200": 3.3309653763281124e-10
+    }
+   },
+   "depth_rate_allow_mm_per_h": 1e-05,
+   "depth_per_1000h_allow_mm": 0.01
+  },
+  "backlash": {
+   "initial_mm": 0.57,
+   "wear_limit_mm": 0.2,
+   "delta_backlash_single_flank_mm": 0.21283555449518243,
+   "backlash_at_limit_single_flank_mm": 0.7828355544951824,
+   "backlash_at_limit_both_flanks_mm": 0.9956711089903648,
+   "note": "Normal wear depth converted to circumferential backlash via 1/cos(20 deg) (~+0.213 mm per 0.2 mm on one flank); both flanks wearing doubles the opening.",
+   "maintenance_interval_note": "If effective K <= K_allow, 0.2 mm is reached at ~20,000 h; inspect backlash/oil at ~10,000 h (0.1 mm wear, backlash ~0.68 mm) and change oil at 300 h run-in then 2500-5000 h / 1 year. If boundary K (1e-6..1e-4) applies, 0.2 mm is reached in 6.6-0.07 h at 0.21 kW -> immediate failure; rig wear test is mandatory."
+  },
+  "verdict": "WATCH / NOT VERIFIED BY TEST: with boundary K=1e-6..1e-4 the wear limit is exceeded in <7 h (conditional FAIL); 20,000 h life at 0.2 mm requires effective K <= 2.8e-10..3.3e-10 (EHD/mixed regime), which cannot be credited without oil-film/rig wear test."
+ },
+ "bending_fatigue": {
+  "disclaimer": "S-N curves and Miner damage are simplified assumptions for screening; FEA root stress at the sharp unfilleted corner already includes the notch; no mean-stress or size correction credited.",
+  "wheel_material": {
+   "material": "CuSn12",
+   "Rm_MPa": 300.0,
+   "sigma_FL_MPa_band": [
+    105.0,
+    120.0,
+    135.0
+   ],
+   "sigma_FL_MPa_nominal": 120.0,
+   "sigma_FL_basis": "0.35-0.45 Rm assumed; nominal 0.40 Rm",
+   "m": 9.0,
+   "N_ref_cycles": 3000000.0,
+   "cycles_per_hour": 8400.0,
+   "S_N": "N = 3e6*(sigma_FL/sigma)^m for sigma>sigma_FL; N=infinite otherwise"
+  },
+  "worm_material": {
+   "material": "C45",
+   "Rm_MPa": 650.0,
+   "sigma_FL_MPa_nominal": 260.0,
+   "sigma_FL_MPa_band_0.35_0.45Rm": [
+    227.49999999999997,
+    292.5
+   ],
+   "m": 9.0,
+   "N_ref_cycles": 3000000.0
+  },
+  "cycles_target_20k_h": 168000000.0,
+  "wheel_results": [
+   {
+    "key": "rated_0p21kW",
+    "label": "Wheel root, 0.21 kW rated",
+    "stress_MPa": 65.54,
+    "life": {
+     "sigmaFL_105": {
+      "N_cycles": null,
+      "hours": null,
+      "infinite": true
+     },
+     "sigmaFL_120": {
+      "N_cycles": null,
+      "hours": null,
+      "infinite": true
+     },
+     "sigmaFL_135": {
+      "N_cycles": null,
+      "hours": null,
+      "infinite": true
+     }
+    }
+   },
+   {
+    "key": "rated_0p25kW",
+    "label": "Wheel root, 0.25 kW reference",
+    "stress_MPa": 78.02,
+    "life": {
+     "sigmaFL_105": {
+      "N_cycles": null,
+      "hours": null,
+      "infinite": true
+     },
+     "sigmaFL_120": {
+      "N_cycles": null,
+      "hours": null,
+      "infinite": true
+     },
+     "sigmaFL_135": {
+      "N_cycles": null,
+      "hours": null,
+      "infinite": true
+     }
+    }
+   },
+   {
+    "key": "peak2x_0p21kW",
+    "label": "Wheel root, 0.21 kW 2x peak",
+    "stress_MPa": 131.07,
+    "life": {
+     "sigmaFL_105": {
+      "N_cycles": 407657.32605647005,
+      "hours": 48.530634054341675,
+      "infinite": false
+     },
+     "sigmaFL_120": {
+      "N_cycles": 1355884.744227564,
+      "hours": 161.41485050328143,
+      "infinite": false
+     },
+     "sigmaFL_135": {
+      "N_cycles": null,
+      "hours": null,
+      "infinite": true
+     }
+    }
+   },
+   {
+    "key": "peak2x_0p25kW",
+    "label": "Wheel root, 0.25 kW 2x peak",
+    "stress_MPa": 156.04,
+    "life": {
+     "sigmaFL_105": {
+      "N_cycles": 84859.69599364037,
+      "hours": 10.102344761147663,
+      "infinite": false
+     },
+     "sigmaFL_120": {
+      "N_cycles": 282246.7789567639,
+      "hours": 33.60080701866237,
+      "infinite": false
+     },
+     "sigmaFL_135": {
+      "N_cycles": 814707.4663795853,
+      "hours": 96.98898409280778,
+      "infinite": false
+     }
+    }
+   }
+  ],
+  "worm_results": [
+   {
+    "key": "rated_0p21kW",
+    "label": "Worm root, 0.21 kW rated",
+    "stress_MPa": 34.15,
+    "life_at_sigmaFL_260": {
+     "N_cycles": null,
+     "hours": null,
+     "infinite": true
+    },
+    "infinite_over_band_227.5_292.5": true
+   },
+   {
+    "key": "rated_0p25kW",
+    "label": "Worm root, 0.25 kW reference",
+    "stress_MPa": 40.65,
+    "life_at_sigmaFL_260": {
+     "N_cycles": null,
+     "hours": null,
+     "infinite": true
+    },
+    "infinite_over_band_227.5_292.5": true
+   },
+   {
+    "key": "peak2x_0p21kW",
+    "label": "Worm root, 0.21 kW 2x peak",
+    "stress_MPa": 68.3,
+    "life_at_sigmaFL_260": {
+     "N_cycles": null,
+     "hours": null,
+     "infinite": true
+    },
+    "infinite_over_band_227.5_292.5": true
+   },
+   {
+    "key": "peak2x_0p25kW",
+    "label": "Worm root, 0.25 kW 2x peak",
+    "stress_MPa": 81.31,
+    "life_at_sigmaFL_260": {
+     "N_cycles": null,
+     "hours": null,
+     "infinite": true
+    },
+    "infinite_over_band_227.5_292.5": true
+   }
+  ],
+  "miner_90_10": [
+   {
+    "key": "0p21kW_90rated_10peak2x",
+    "label": "90% at 0.21 kW rated + 10% at 2x peak (0.21 kW)",
+    "sigma_rated_MPa": 65.54,
+    "sigma_peak_MPa": 131.07,
+    "duty_fraction_rated": 0.9,
+    "duty_fraction_peak": 0.1,
+    "by_sigmaFL": {
+     "sigmaFL_105": {
+      "peak_life_cycles": 407657.32605647005,
+      "damage_per_hour": 0.0020605541623055254,
+      "life_hours": 485.3063405434167,
+      "life_at_20k_damage_used": true,
+      "infinite": false,
+      "allowable_cycles_in_20k_h": 168000000.0,
+      "required_peak_life_for_20k": 16800000.0,
+      "equivalent_allowable_peak_stress_20k_MPa": 86.70762607816832
+     },
+     "sigmaFL_120": {
+      "peak_life_cycles": 1355884.744227564,
+      "damage_per_hour": 0.0006195216839603435,
+      "life_hours": 1614.1485050328142,
+      "life_at_20k_damage_used": true,
+      "infinite": false,
+      "allowable_cycles_in_20k_h": 168000000.0,
+      "required_peak_life_for_20k": 16800000.0,
+      "equivalent_allowable_peak_stress_20k_MPa": 99.09442980362093
+     },
+     "sigmaFL_135": {
+      "peak_life_cycles": null,
+      "damage_per_hour": 0.0,
+      "life_hours": null,
+      "life_at_20k_damage_used": false,
+      "infinite": true,
+      "allowable_cycles_in_20k_h": 168000000.0,
+      "required_peak_life_for_20k": 16800000.0,
+      "equivalent_allowable_peak_stress_20k_MPa": null
+     }
+    }
+   },
+   {
+    "key": "0p25kW_90rated_10peak2x",
+    "label": "90% at 0.25 kW reference + 10% at 2x peak (0.25 kW)",
+    "sigma_rated_MPa": 78.02,
+    "sigma_peak_MPa": 156.04,
+    "duty_fraction_rated": 0.9,
+    "duty_fraction_peak": 0.1,
+    "by_sigmaFL": {
+     "sigmaFL_105": {
+      "peak_life_cycles": 84859.69599364037,
+      "damage_per_hour": 0.009898692072417416,
+      "life_hours": 101.02344761147664,
+      "life_at_20k_damage_used": true,
+      "infinite": false,
+      "allowable_cycles_in_20k_h": 168000000.0,
+      "required_peak_life_for_20k": 16800000.0,
+      "equivalent_allowable_peak_stress_20k_MPa": 86.70762607816832
+     },
+     "sigmaFL_120": {
+      "peak_life_cycles": 282246.7789567639,
+      "damage_per_hour": 0.0029761189945366065,
+      "life_hours": 336.0080701866237,
+      "life_at_20k_damage_used": true,
+      "infinite": false,
+      "allowable_cycles_in_20k_h": 168000000.0,
+      "required_peak_life_for_20k": 16800000.0,
+      "equivalent_allowable_peak_stress_20k_MPa": 99.09442980362093
+     },
+     "sigmaFL_135": {
+      "peak_life_cycles": 814707.4663795853,
+      "damage_per_hour": 0.0010310449267548882,
+      "life_hours": 969.8898409280777,
+      "life_at_20k_damage_used": true,
+      "infinite": false,
+      "allowable_cycles_in_20k_h": 168000000.0,
+      "required_peak_life_for_20k": 16800000.0,
+      "equivalent_allowable_peak_stress_20k_MPa": 111.48123352907355
+     }
+    }
+   }
+  ],
+  "allowable_peak_at_10pct_duty_20k_h": {
+   "N_peak_allow_cycles": 16800000.0,
+   "sigma_allow_MPa_by_sigmaFL": {
+    "sigmaFL_105": 86.70762607816832,
+    "sigmaFL_120": 99.09442980362093,
+    "sigmaFL_135": 111.48123352907355
+   },
+   "note": "Allowable peak stress = sigma_FL*(3e6/1.68e7)^(1/9) = 0.826*sigma_FL; compare with 131.07 MPa (0.21 kW 2x) and 156.04 MPa (0.25 kW 2x)."
+  },
+  "required_sigmaFL_for_2x_peak_20k_h_MPa": {
+   "at_0p21kW_peak_131.07": 158.7213330877381,
+   "at_0p25kW_peak_156.04": 188.95915781651524,
+   "ratio_to_Rm_at_0p21": 0.5290711102924603,
+   "ratio_to_Rm_at_0p25": 0.6298638593883842
+  },
+  "fillet_effect_R0.4_0.6_25_35pct_reduction": {
+   "peak_0p21kW_filleted_MPa": [
+    98.3025,
+    85.1955
+   ],
+   "peak_0p25kW_filleted_MPa": [
+    117.03,
+    101.426
+   ],
+   "note": "Filleted 0.21 kW 2x peak (85-98 MPa) < 105 MPa lower sigma_FL -> infinite in this S-N model; 0.25 kW 2x peak (101-117 MPa) is infinite for sigma_FL>=120 MPa but 101.4-117 MPa straddles 105 MPa (at 105 MPa finite only at the 75% residual case)."
+  },
+  "verdict": "Wheel: PASS at 0.21 and 0.25 kW rated stresses (65.5/78.0 MPa < 105 MPa -> infinite), FAIL for 2x peak at sharp unfilleted root in 90/10 duty at 0.21 kW (life ~50-160 h for sigma_FL=105-120 MPa; infinite only if sigma_FL>131.07 MPa); 0.25 kW 2x peak fails all bounds (10-97 h). R0.4-0.6 root fillet reducing peak 25-35% -> ~85-98 MPa at 0.21 kW, infinite life -> PASS predicted. Worm C45: PASS/infinite at all stresses (34-81 MPa << 228-293 MPa). Overall cyclic bending: WATCH-to-FAIL until root fillet is added."
+ },
+ "summary_verdicts": [
+  {
+   "item": "Contact: hand nominal (456/498 MPa)",
+   "method": "Simplified ISO/TR 14521-style S_H (sigma_HP 20k h ~407 MPa, band 336-481)",
+   "result_0p21": "sigma_H=456.2 MPa, S_H=0.89, U=1.12, life p7=9124 h (p6-8: 8784-9477 h)",
+   "result_0p25": "sigma_H=497.8 MPa, S_H=0.82, U=1.22, life p7=4956 h (p6-8: 4373-5617 h)",
+   "criterion": "S_H>=1.0-1.3 at 20,000 h; life>=20,000 h",
+   "verdict": "FAIL"
+  },
+  {
+   "item": "Contact: TCA pitch point (354/386 MPa)",
+   "method": "same",
+   "result_0p21": "sigma_H=354.2 MPa, S_H=1.15, U=0.87, life=infinite (below sigma_HP_eff=439.2 MPa)",
+   "result_0p25": "sigma_H=386.5 MPa, S_H=1.06, U=0.95, life=infinite",
+   "criterion": "S_H>=1.0-1.3 at 20,000 h",
+   "verdict": "WATCH (S_H 1.05-1.15; meets 1.0, below 1.3)"
+  },
+  {
+   "item": "Contact: TCA typical interior band (390-580 / 426-633 MPa)",
+   "method": "same",
+   "result_0p21": "S_H=0.70-1.05 (U=1.42-0.96); life at high end 1699 h (p6-8 1287-2244 h), low end infinite",
+   "result_0p25": "S_H=0.64-0.96 (U=1.55-1.04); life at high end 923 h",
+   "criterion": "S_H>=1.0-1.3 at 20,000 h (every phase)",
+   "verdict": "FAIL (upper part of band; WATCH at low end)"
+  },
+  {
+   "item": "Contact: TCA interior per-phase mean max (532/580 MPa)",
+   "method": "same",
+   "result_0p21": "S_H=0.77, U=1.30, life p7=3126 h (p6-8: 2583-3784 h)",
+   "result_0p25": "S_H=0.70, U=1.42, life p7=1698 h (p6-8: 1286-2243 h)",
+   "criterion": "S_H>=1.0-1.3 at 20,000 h; life>=20,000 h",
+   "verdict": "FAIL"
+  },
+  {
+   "item": "Contact: TCA root-end peaks (interior max 1023/1116; all-points max 1136/1240 MPa)",
+   "method": "same; peaks outside ideal line-contact validity, shown as design warning",
+   "result_0p21": "S_H=0.36-0.40, U=2.5-2.8, life (5.9-75) h across 1023-1136 MPa and p=6-8",
+   "result_0p25": "S_H=0.33-0.37, U=2.7-3.0, life (3.0-44) h across 1116-1240 MPa and p=6-8",
+   "criterion": "no root-end pressure spike; S_H>=1.0-1.3 everywhere",
+   "verdict": "FAIL unless tip/end relief + root fillet applied"
+  },
+  {
+   "item": "Wear: Archard-type, boundary K=1e-6..1e-4",
+   "method": "Archard V=K*Fn*s/H, nominal flank area 129.4 mm2, H=1000-1200 MPa",
+   "result_0p21": "K=1e-6: 3.9 mm3/h, 30.3 mm/1000 h, 0.2 mm in 6.61 h; K=1e-4: 0.2 mm in 0.066 h; allowable K<=3.30e-10 for 20k h",
+   "result_0p25": "K=1e-6: 4.7 mm3/h, 36.0 mm/1000 h, 0.2 mm in 5.55 h; K=1e-4: 0.2 mm in 0.056 h; allowable K<=2.78e-10",
+   "criterion": "<=0.2 mm flank wear in 20,000 h (backlash 0.57 -> ~0.78 mm)",
+   "verdict": "WATCH / NOT VERIFIED BY TEST (conditional FAIL if boundary K applies; needs rig wear test)"
+  },
+  {
+   "item": "Bending: wheel root rated (65.5/78.0 MPa)",
+   "method": "S-N, sigma_FL=105-135 MPa, m=9, 3e6 ref",
+   "result_0p21": "65.54 MPa < 105 MPa -> N=infinite (all sigma_FL)",
+   "result_0p25": "78.02 MPa < 105 MPa -> N=infinite (all sigma_FL)",
+   "criterion": "N>=1.68e8 cycles (20,000 h) or sigma<sigma_FL",
+   "verdict": "PASS"
+  },
+  {
+   "item": "Bending: wheel root 2x peak (131.1/156.0 MPa), sharp unfilleted root",
+   "method": "S-N, sigma_FL=105/120/135 MPa, m=9; FEA corner stress includes notch",
+   "result_0p21": "131.07 MPa: life sigma_FL120=161 h (1.36e+06 cyc), sigma_FL105=49 h, sigma_FL135=infinite",
+   "result_0p25": "156.04 MPa: life 97-10 h (sigma_FL=135-105 MPa); all finite",
+   "criterion": "20,000 h at 10% peak duty: allowable peak 87-112 MPa (sigma_FL 105-135)",
+   "verdict": "FAIL (sharp corner); PASS predicted with R0.4-0.6 fillet reducing peak 25-35%"
+  },
+  {
+   "item": "Bending: Miner damage, 90% rated + 10% 2x peak",
+   "method": "Palmgren-Miner, wheel, 8400 cycles/h; rated damage zero",
+   "result_0p21": "life ~infinite / 1614 / 485 h for sigma_FL=135/120/105 MPa",
+   "result_0p25": "life ~970 / 336 / 101 h for sigma_FL=135/120/105 MPa",
+   "criterion": "Miner life >=20,000 h (target damage rate <=5e-5 /h)",
+   "verdict": "FAIL unfilleted; PASS predicted only with root fillet (for sigma_FL>=120 MPa at 0.21 kW)"
+  },
+  {
+   "item": "Bending: worm C45 root (34.2/40.7 MPa rated; 68.3/81.3 MPa 2x peak)",
+   "method": "S-N sigma_FL=260 MPa nominal (band 228-293 MPa), m=9",
+   "result_0p21": "34.15 MPa rated, 68.3 MPa peak -> infinite (<<228 MPa lowest band)",
+   "result_0p25": "40.65 MPa rated, 81.31 MPa peak -> infinite (<<228 MPa lowest band)",
+   "criterion": "sigma<sigma_FL",
+   "verdict": "PASS"
+  }
+ ],
+ "overall_verdict": "NOT READY for 20,000 h/0.25 kW service on analysis alone: contact/pitting FAIL at hand nominal/interior mean/peaks (WATCH at pitch point); wear WATCH / NOT VERIFIED (conditional FAIL if boundary K applies); wheel bending PASS for rated load, FAIL for 2x peak at sharp unfilleted root, PASS predicted after R0.4-0.6 root fillet + tip/end relief; worm bending PASS. Mandatory: relieve/fillet CAD, re-run FEA/TCA, and run rig pitting/wear/endurance test (ISO/TR 14521 or AGMA 6016 software + test).",
+ "artifacts": {
+  "results_json": "rating_fatigue_results.json",
+  "script": "calc_rating_fatigue.py",
+  "sn_curves_png": "sn_curves.png",
+  "pitting_life_png": "pitting_life.png",
+  "report_md": "Durability_Rating_Report.md"
+ }
+}

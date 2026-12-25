@@ -1,0 +1,155 @@
+{
+ "gear": {
+  "type": "2-start LH cylindrical worm gear set (ZA worm) - Rev C2 conjugate wheel",
+  "m_x": 2.0,
+  "q": 12.0,
+  "z1": 2,
+  "z2": 20,
+  "d1_mm": 24.0,
+  "d2_mm": 40.0,
+  "a_mm": 32.0,
+  "ratio": 10.0,
+  "lead_angle_deg": 9.462,
+  "lead_mm": 12.566370614359172,
+  "da1": 28.0,
+  "df1": 19.2,
+  "da2_used_radius": 21.2,
+  "df2_used_radius": 17.65,
+  "face_b2": 18.0,
+  "backlash_mm": 0.38,
+  "hand": "LH pair",
+  "tooth_form": "Rev C2: conjugate wheel flank = TCA envelope of the ZA worm ridge flank (11-section loft, 20x pattern) thinned 0.285 mm/flank (0.57 mm total backlash), radial extension to root r=17.65, radial tip trim r=21.2, sharp unfilleted root corner; wheel volume 12.714 cm3, mass 0.1119 kg"
+ },
+ "fea_reference_0p25kW": {
+  "wheel_root_rated_MPa": 104.62,
+  "wheel_root_peak_MPa": 209.24,
+  "wheel_p95_rated_MPa": 31.49,
+  "wheel_p99_rated_MPa": 54.01,
+  "wheel_disp_rated_um": 3.736,
+  "wheel_FEA_case": "Rev C2 CONJUGATE wheel (08_Worm_Wheel.ipt), 20 teeth, sharp unfilleted root; mesh M1 328,670 tets / 205,014 DOF; M0->M1 root +31.6 % (mesh-sensitive corner), p95 +2.85 %, disp +3.5 %",
+  "worm_root_rated_MPa": 40.65,
+  "worm_max_rated_MPa": 47.47,
+  "worm_root_peak_MPa": 81.31,
+  "worm_p95_rated_MPa": 13.7,
+  "worm_disp_rated_um": 0.75,
+  "Rp_wheel": 170.0,
+  "Rp_worm": 430.0,
+  "wheel_SF_rated": 1.625,
+  "wheel_SF_peak": 0.812,
+  "worm_SF_rated": 10.58,
+  "worm_SF_peak": 5.29
+ },
+ "fea_reference_0p25kW_straight_wheel_superseded": {
+  "wheel_root_rated_MPa": 78.02,
+  "wheel_root_peak_MPa": 156.04,
+  "wheel_p95_rated_MPa": 34.06,
+  "wheel_disp_rated_um": 3.576,
+  "wheel_SF_rated": 2.179,
+  "wheel_SF_peak": 1.089,
+  "note": "simplified straight-flank wheel (old 08_Worm_Wheel.ipt, not conjugate); allowed 0.21 kW but does not represent the true conjugate tooth load"
+ },
+ "declared_rating": {
+  "P_in_kW": 0.16,
+  "T_in_Nm": 1.091,
+  "T_out_Nm": 8.73,
+  "n_out_rpm": 140.0,
+  "T2_max_by_peak_criterion": 8.87,
+  "T2_max_by_rated_criterion": 11.08,
+  "P_max_by_peak_criterion_kW": 0.1625,
+  "P_max_by_rated_criterion_kW": 0.2031,
+  "wheel_root_rated_MPa": 66.96,
+  "wheel_root_peak2x_MPa": 133.91,
+  "wheel_SF_rated": 2.54,
+  "wheel_SF_peak2x": 1.27,
+  "worm_root_rated_MPa": 26.02,
+  "worm_root_peak2x_MPa": 52.03,
+  "worm_SF_rated": 16.5,
+  "worm_SF_peak2x": 8.3,
+  "wheel_disp_rated_um": 2.39,
+  "consistent_percent_of_governing_capacity": 98.5,
+  "note": "Rev C2 declared continuous rating for the conjugate sharp-root wheel = 0.16 kW exactly (T_in 1.091 N.m, T_out 8.73 N.m, 140 rpm); governing limit = 2x peak criterion T2 <= 8.87 N.m (P_in <= 0.1625 kW); rated-only limit P_in <= 0.203 kW. The 0.21 kW of the old straight-flank wheel is NOT supported by the conjugate-wheel FEA (wheel root at 0.21 kW = 87.9 MPa -> SF 1.93 rated, 0.97 at 2x peak); add a root fillet R0.4-0.6 (expected 20-35 % peak reduction) and re-FEA to recover >= 0.21 kW."
+ },
+ "duty_declared": {
+  "P_in_kW": 0.16,
+  "n_in_rpm": 1400.0,
+  "eta": 0.8,
+  "T_in_Nm": 1.091,
+  "n_out_rpm": 140.0,
+  "T_out_Nm": 8.73,
+  "peak_factor": 2.0
+ },
+ "forces_declared_N": {
+  "Ft_wheel": 436.6,
+  "Fr": 158.9,
+  "Fa_wheel=Ft_worm": 91.0
+ },
+ "efficiency": {
+  "mu_assumed": 0.05,
+  "eta_mesh_formula": 0.763,
+  "eta_total_assumed": 0.8,
+  "note": "see Lubrication_Thermal_Film_Report.md: mu=0.05 gives eta_mesh 0.763 / eta_total ~0.751; eta 0.80 requires mu~0.037"
+ },
+ "thermal_declared": {
+  "P_loss_W": 32.0,
+  "dT_K": 20.4,
+  "T_oil_C_at_25C": 45.4,
+  "limit_C": 90,
+  "watch_note": "with mu=0.05 friction integral (Lubrication_Thermal_Film_Report) loss is ~55 W at 0.21 kW -> ~42 W at 0.16 kW -> sump ~52 degC; still < 90 degC"
+ },
+ "thermal_reference_0p25kW": {
+  "P_loss_W": 50.0,
+  "dT_K": 31.8,
+  "T_oil_C_at_25C": 56.8
+ },
+ "wheel_tooth_hand_declared": {
+  "b_mm": 18.0,
+  "h_mm": 3.55,
+  "s_root_mm": 4.662,
+  "M_Nmm": 1549.8,
+  "sigma_bending_MPa": 23.77,
+  "sigma_compression_MPa": 1.89,
+  "sigma_total_MPa": 25.66,
+  "SF_vs_Rp02": 6.63,
+  "note": "Lewis cantilever on the old straight-flank root thickness; the conjugate tooth root is thinner (5.03 deg half-angle vs 5.84 deg) - FEA governs"
+ },
+ "hertz_contact_declared": {
+  "E_star_MPa": 80423.0,
+  "R_eq_mm": 7.5,
+  "Fn_N": 464.6,
+  "contact_len_assumed_mm": 10.0,
+  "sigma_H_MPa": 398.2,
+  "TCA_pitch_MPa": 309.2,
+  "TCA_interior_mean_phase_max_MPa": 464.0,
+  "TCA_interior_max_MPa": 892.6,
+  "note": "simplified + TCA (see TCA_Report, Durability_Rating_Report, Lubrication_Thermal_Film_Report): boundary lubrication lambda~0.2; surface durability WATCH/NOT VERIFIED BY TEST"
+ },
+ "shafts_key_declared": {
+  "tau_input_neck_D18_MPa": 0.95,
+  "tau_output_neck_D26_MPa": 2.53,
+  "key_shear_MPa": 5.25,
+  "key_bearing_MPa": 11.99,
+  "FOS_key_shear": 33.2
+ },
+ "bearings_declared": {
+  "6208_C_kN": 32.5,
+  "Fr_each_N": 91.5,
+  "P_eq_N": 187.7,
+  "L10h_input": 61805202.0,
+  "6209_C_kN": 35.1,
+  "Fr_each_out_N": 232.3,
+  "P_eq_out_N": 266.5,
+  "L10h_output": 271946599.0
+ },
+ "cover_bolts": {
+  "M8_8_8_As_mm2": 36.6,
+  "F_preload_N": 14274.0,
+  "T_tight_Nm_K020": 22.8,
+  "note": "ASSUMED guidance; confirm vs company standard; Al tap engagement 14 mm"
+ },
+ "companion_analyses": {
+  "TCA": "06_Analysis/TCA/TCA_Report.md + tca_results.json (conjugate envelope flank, contact ratio 1.58, Hertz, CAD rebuilt Rev C2)",
+  "durability_rating": "06_Analysis/Durability_Rating_Report.md (ISO/TR 14521-style contact, wear, bending fatigue)",
+  "lubrication_film_flash": "06_Analysis/Lubrication_Thermal_Film_Report.md (EHL lambda, flash temperature, efficiency)",
+  "virtual_tests": "06_Analysis/Virtual_Test_Report.md (thermal transient, seals, bearings, breather, oil life, test protocol)"
+ }
+}

@@ -1,0 +1,97 @@
+{
+  "job": "GB-113_Worm_Wheel_A3",
+  "sheet": "08_Worm_Wheel_Drawing",
+  "started": "2026-12-23T19:49:00",
+  "dims": [
+    {
+      "tag": "WW_Bore_Dia_26",
+      "kind": "dia",
+      "expect": 26.0,
+      "model_mm": 26.0,
+      "raw": "n26",
+      "display": "n26",
+      "override": null,
+      "ok": true,
+      "note": "bore dia 26 H7 through (arc; keyway interrupts bottom)"
+    },
+    {
+      "tag": "WW_Hub_Dia_34",
+      "kind": "dia",
+      "expect": 34.0,
+      "model_mm": 34.0,
+      "raw": "n34",
+      "display": "n34",
+      "override": null,
+      "ok": true,
+      "note": "hub dia 34 x 20 flush with faces"
+    },
+    {
+      "tag": "WW_Keyway_Width_8",
+      "kind": "lin",
+      "expect": 8.0,
+      "model_mm": 8.0,
+      "raw": "8",
+      "display": "8",
+      "override": null,
+      "ok": true,
+      "note": "keyway width 8 JS9 (DIN 6885), on local -Y side"
+    },
+    {
+      "tag": "WW_Keyway_29.3",
+      "kind": "lin",
+      "expect": 29.3,
+      "model_mm": 29.3,
+      "raw": "29",
+      "display": "29.3",
+      "override": "29.3",
+      "ok": true,
+      "note": "bore bottom to keyway top = 26 + 3.3 (hub keyway depth 3.3)"
+    },
+    {
+      "tag": "WW_BoreChamfer_0.8",
+      "kind": "lin",
+      "expect": 0.8,
+      "model_mm": 0.8,
+      "raw": "1",
+      "display": "0.8 x 45°",
+      "override": "0.8 x 45°",
+      "ok": true,
+      "note": "bore end chamfer 0.8 (arcs dia 26 / dia 27.6 at faces)"
+    },
+    {
+      "tag": "WW_TipDia_42.4_ref",
+      "kind": "lin",
+      "expect": 42.4,
+      "model_mm": 42.4,
+      "raw": "42",
+      "display": "Ø42.4 (ref)",
+      "override": "Ø42.4 (ref)",
+      "ok": true,
+      "note": "reference: across opposite tip vertices (r=21.2, nominal da2=42.4)"
+    },
+    {
+      "tag": "WW_RootDia_35.3_ref",
+      "kind": "lin",
+      "expect": 35.3,
+      "model_mm": 35.3,
+      "raw": "35",
+      "display": "Ø35.3 (ref)",
+      "override": "Ø35.3 (ref)",
+      "ok": true,
+      "note": "reference: across opposite root vertices (r=17.65, nominal df2=35.3)"
+    },
+    {
+      "tag": "WW_Width_20",
+      "kind": "lin",
+      "expect": 20.0,
+      "model_mm": 20.0,
+      "raw": "20",
+      "display": "20",
+      "override": null,
+      "ok": true,
+      "note": "width 20 = hub width; toothed ring 18 (z -9..+9)"
+    }
+  ],
+  "count": 8,
+  "all_ok": true
+}

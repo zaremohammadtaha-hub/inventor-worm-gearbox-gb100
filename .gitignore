@@ -1,0 +1,19 @@
+# Inventor / Windows local artefacts
+**/OldVersions/
+*.bak
+*.000[0-9].*
+*.lck
+~$*
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

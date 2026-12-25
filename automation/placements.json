@@ -1,0 +1,1553 @@
+{
+ "occurrences": [
+  {
+   "name": "Housing",
+   "file": "<REPO_ROOT>\\01_Models\\01_Housing.ipt",
+   "transform": {
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "lx": [
+     1,
+     0,
+     0
+    ],
+    "ly": [
+     0,
+     1,
+     0
+    ],
+    "lz": [
+     0,
+     0,
+     1
+    ]
+   },
+   "group": "Housing",
+   "partno": "GB-101",
+   "description": "Gearbox Housing (body + base + seats)",
+   "material": "AlSi7Mg0.3-T6",
+   "note": ""
+  },
+  {
+   "name": "Top_Cover",
+   "file": "<REPO_ROOT>\\01_Models\\02_Top_Cover.ipt",
+   "transform": {
+    "origin": [
+     0,
+     0,
+     152
+    ],
+    "lx": [
+     1,
+     0,
+     0
+    ],
+    "ly": [
+     0,
+     1,
+     0
+    ],
+    "lz": [
+     0,
+     0,
+     1
+    ]
+   },
+   "group": "Cover",
+   "partno": "GB-102",
+   "description": "Top Cover",
+   "material": "AlSi7Mg0.3-T6",
+   "note": ""
+  },
+  {
+   "name": "Gasket",
+   "file": "<REPO_ROOT>\\01_Models\\04_Gasket_Installed.ipt",
+   "transform": {
+    "origin": [
+     0,
+     0,
+     150.9
+    ],
+    "lx": [
+     1,
+     0,
+     0
+    ],
+    "ly": [
+     0,
+     1,
+     0
+    ],
+    "lz": [
+     0,
+     0,
+     1
+    ]
+   },
+   "group": "Seal",
+   "partno": "GB-104",
+   "description": "Gasket NBR flat 1.5 mm (installed model)",
+   "material": "NBR 70 Shore A",
+   "note": ""
+  },
+  {
+   "name": "Retainer_In_PX",
+   "file": "<REPO_ROOT>\\01_Models\\03a_Bearing_Retainer_Input.ipt",
+   "transform": {
+    "origin": [
+     70,
+     0,
+     100
+    ],
+    "lx": [
+     0,
+     1,
+     0
+    ],
+    "ly": [
+     0,
+     0,
+     1
+    ],
+    "lz": [
+     1,
+     0,
+     0
+    ]
+   },
+   "group": "Retainers",
+   "partno": "GB-103A",
+   "description": "Bearing Retainer Input (6208)",
+   "material": "S235JR zinc plated",
+   "note": ""
+  },
+  {
+   "name": "Retainer_In_NX",
+   "file": "<REPO_ROOT>\\01_Models\\03a_Bearing_Retainer_Input.ipt",
+   "transform": {
+    "origin": [
+     -70,
+     0,
+     100
+    ],
+    "lx": [
+     0,
+     -1,
+     0
+    ],
+    "ly": [
+     0,
+     0,
+     1
+    ],
+    "lz": [
+     -1,
+     0,
+     0
+    ]
+   },
+   "group": "Retainers",
+   "partno": "GB-103A",
+   "description": "Bearing Retainer Input (6208)",
+   "material": "S235JR zinc plated",
+   "note": ""
+  },
+  {
+   "name": "Retainer_Out_PY",
+   "file": "<REPO_ROOT>\\01_Models\\03b_Bearing_Retainer_Output.ipt",
+   "transform": {
+    "origin": [
+     0,
+     60,
+     68
+    ],
+    "lx": [
+     1,
+     0,
+     0
+    ],
+    "ly": [
+     0,
+     0,
+     -1
+    ],
+    "lz": [
+     0,
+     1,
+     0
+    ]
+   },
+   "group": "Retainers",
+   "partno": "GB-103B",
+   "description": "Bearing Retainer Output (6209)",
+   "material": "S235JR zinc plated",
+   "note": ""
+  },
+  {
+   "name": "Retainer_Out_NY",
+   "file": "<REPO_ROOT>\\01_Models\\03b_Bearing_Retainer_Output.ipt",
+   "transform": {
+    "origin": [
+     0,
+     -60,
+     68
+    ],
+    "lx": [
+     1,
+     0,
+     0
+    ],
+    "ly": [
+     0,
+     0,
+     1
+    ],
+    "lz": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "group": "Retainers",
+   "partno": "GB-103B",
+   "description": "Bearing Retainer Output (6209)",
+   "material": "S235JR zinc plated",
+   "note": ""
+  },
+  {
+   "name": "Bearing_6208_PX",
+   "file": "<REPO_ROOT>\\01_Models\\06a_Bearing_6208.ipt",
+   "transform": {
+    "origin": [
+     50,
+     0,
+     100
+    ],
+    "lx": [
+     0,
+     1,
+     0
+    ],
+    "ly": [
+     0,
+     0,
+     1
+    ],
+    "lz": [
+     1,
+     0,
+     0
+    ]
+   },
+   "group": "Bearings",
+   "partno": "GB-106A",
+   "description": "Deep groove ball bearing 6208 (40x80x18)",
+   "material": "100Cr6 (bearing steel)",
+   "note": ""
+  },
+  {
+   "name": "Bearing_6208_NX",
+   "file": "<REPO_ROOT>\\01_Models\\06a_Bearing_6208.ipt",
+   "transform": {
+    "origin": [
+     -50,
+     0,
+     100
+    ],
+    "lx": [
+     0,
+     -1,
+     0
+    ],
+    "ly": [
+     0,
+     0,
+     1
+    ],
+    "lz": [
+     -1,
+     0,
+     0
+    ]
+   },
+   "group": "Bearings",
+   "partno": "GB-106A",
+   "description": "Deep groove ball bearing 6208 (40x80x18)",
+   "material": "100Cr6 (bearing steel)",
+   "note": ""
+  },
+  {
+   "name": "Bearing_6209_PY",
+   "file": "<REPO_ROOT>\\01_Models\\06b_Bearing_6209.ipt",
+   "transform": {
+    "origin": [
+     0,
+     39,
+     68
+    ],
+    "lx": [
+     1,
+     0,
+     0
+    ],
+    "ly": [
+     0,
+     0,
+     -1
+    ],
+    "lz": [
+     0,
+     1,
+     0
+    ]
+   },
+   "group": "Bearings",
+   "partno": "GB-106B",
+   "description": "Deep groove ball bearing 6209 (45x85x19)",
+   "material": "100Cr6 (bearing steel)",
+   "note": ""
+  },
+  {
+   "name": "Bearing_6209_NY",
+   "file": "<REPO_ROOT>\\01_Models\\06b_Bearing_6209.ipt",
+   "transform": {
+    "origin": [
+     0,
+     -39,
+     68
+    ],
+    "lx": [
+     1,
+     0,
+     0
+    ],
+    "ly": [
+     0,
+     0,
+     1
+    ],
+    "lz": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "group": "Bearings",
+   "partno": "GB-106B",
+   "description": "Deep groove ball bearing 6209 (45x85x19)",
+   "material": "100Cr6 (bearing steel)",
+   "note": ""
+  },
+  {
+   "name": "Input_Shaft",
+   "file": "<REPO_ROOT>\\01_Models\\05a_Input_Shaft.ipt",
+   "transform": {
+    "origin": [
+     0,
+     0,
+     100
+    ],
+    "lx": [
+     0.0,
+     -0.656059,
+     0.75471
+    ],
+    "ly": [
+     -0.0,
+     -0.75471,
+     -0.656059
+    ],
+    "lz": [
+     1,
+     0,
+     0
+    ]
+   },
+   "group": "Shafts",
+   "partno": "GB-105A",
+   "description": "Worm Shaft (input, integral worm z1=2 m=2 q=12 LH)",
+   "material": "C45 (1.0503)",
+   "note": ""
+  },
+  {
+   "name": "Output_Shaft",
+   "file": "<REPO_ROOT>\\01_Models\\05b_Output_Shaft.ipt",
+   "transform": {
+    "origin": [
+     0,
+     0,
+     68
+    ],
+    "lx": [
+     1,
+     0,
+     0
+    ],
+    "ly": [
+     0,
+     0,
+     -1
+    ],
+    "lz": [
+     0,
+     1,
+     0
+    ]
+   },
+   "group": "Shafts",
+   "partno": "GB-105B",
+   "description": "Output Shaft (wheel seat D26, keyseat 8x7x16)",
+   "material": "C45 (1.0503)",
+   "note": ""
+  },
+  {
+   "name": "Worm_Wheel",
+   "file": "<REPO_ROOT>\\01_Models\\08_Worm_Wheel.ipt",
+   "transform": {
+    "origin": [
+     0,
+     0,
+     68
+    ],
+    "lx": [
+     1,
+     0,
+     0
+    ],
+    "ly": [
+     0,
+     0,
+     -1
+    ],
+    "lz": [
+     0,
+     1,
+     0
+    ]
+   },
+   "group": "Gears",
+   "partno": "GB-113",
+   "description": "Worm Wheel (z2=20, m=2, LH, keyway 8x3.3)",
+   "material": "CuSn12 bronze",
+   "note": ""
+  },
+  {
+   "name": "Key_Wheel",
+   "file": "<REPO_ROOT>\\02_Hardware\\HW16_Key_8x7x16.ipt",
+   "transform": {
+    "origin": [
+     0,
+     0,
+     68
+    ],
+    "lx": [
+     1,
+     0,
+     0
+    ],
+    "ly": [
+     0,
+     0,
+     -1
+    ],
+    "lz": [
+     0,
+     1,
+     0
+    ]
+   },
+   "group": "Gears",
+   "partno": "GB-114",
+   "description": "Parallel key DIN 6885-A 8x7x16",
+   "material": "C45 (1.0503)",
+   "note": ""
+  },
+  {
+   "name": "Washer_M8_1",
+   "file": "<REPO_ROOT>\\02_Hardware\\HW11_Washer_ISO7089_8.ipt",
+   "transform": {
+    "origin": [
+     -60.0,
+     -50.0,
+     162
+    ],
+    "lx": [
+     1,
+     0,
+     0
+    ],
+    "ly": [
+     0,
+     1,
+     0
+    ],
+    "lz": [
+     0,
+     0,
+     1
+    ]
+   },
+   "group": "Fasteners",
+   "partno": "GB-108",
+   "description": "Plain washer ISO 7089 - 8",
+   "material": "Steel 8.8 (zinc plated)",
+   "note": ""
+  },
+  {
+   "name": "SHCS_M8x25_1",
+   "file": "<REPO_ROOT>\\02_Hardware\\HW10_SHCS_M8x25.ipt",
+   "transform": {
+    "origin": [
+     -60.0,
+     -50.0,
+     163.6
+    ],
+    "lx": [
+     1,
+     0,
+     0
+    ],
+    "ly": [
+     0,
+     -1,
+     0
+    ],
+    "lz": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "group": "Fasteners",
+   "partno": "GB-107",
+   "description": "Hex socket head cap screw ISO 4762 M8x25",
+   "material": "Steel 8.8 (zinc plated)",
+   "note": ""
+  },
+  {
+   "name": "Washer_M8_2",
+   "file": "<REPO_ROOT>\\02_Hardware\\HW11_Washer_ISO7089_8.ipt",
+   "transform": {
+    "origin": [
+     60.0,
+     -50.0,
+     162
+    ],
+    "lx": [
+     1,
+     0,
+     0
+    ],
+    "ly": [
+     0,
+     1,
+     0
+    ],
+    "lz": [
+     0,
+     0,
+     1
+    ]
+   },
+   "group": "Fasteners",
+   "partno": "GB-108",
+   "description": "Plain washer ISO 7089 - 8",
+   "material": "Steel 8.8 (zinc plated)",
+   "note": ""
+  },
+  {
+   "name": "SHCS_M8x25_2",
+   "file": "<REPO_ROOT>\\02_Hardware\\HW10_SHCS_M8x25.ipt",
+   "transform": {
+    "origin": [
+     60.0,
+     -50.0,
+     163.6
+    ],
+    "lx": [
+     1,
+     0,
+     0
+    ],
+    "ly": [
+     0,
+     -1,
+     0
+    ],
+    "lz": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "group": "Fasteners",
+   "partno": "GB-107",
+   "description": "Hex socket head cap screw ISO 4762 M8x25",
+   "material": "Steel 8.8 (zinc plated)",
+   "note": ""
+  },
+  {
+   "name": "Washer_M8_3",
+   "file": "<REPO_ROOT>\\02_Hardware\\HW11_Washer_ISO7089_8.ipt",
+   "transform": {
+    "origin": [
+     60.0,
+     50.0,
+     162
+    ],
+    "lx": [
+     1,
+     0,
+     0
+    ],
+    "ly": [
+     0,
+     1,
+     0
+    ],
+    "lz": [
+     0,
+     0,
+     1
+    ]
+   },
+   "group": "Fasteners",
+   "partno": "GB-108",
+   "description": "Plain washer ISO 7089 - 8",
+   "material": "Steel 8.8 (zinc plated)",
+   "note": ""
+  },
+  {
+   "name": "SHCS_M8x25_3",
+   "file": "<REPO_ROOT>\\02_Hardware\\HW10_SHCS_M8x25.ipt",
+   "transform": {
+    "origin": [
+     60.0,
+     50.0,
+     163.6
+    ],
+    "lx": [
+     1,
+     0,
+     0
+    ],
+    "ly": [
+     0,
+     -1,
+     0
+    ],
+    "lz": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "group": "Fasteners",
+   "partno": "GB-107",
+   "description": "Hex socket head cap screw ISO 4762 M8x25",
+   "material": "Steel 8.8 (zinc plated)",
+   "note": ""
+  },
+  {
+   "name": "Washer_M8_4",
+   "file": "<REPO_ROOT>\\02_Hardware\\HW11_Washer_ISO7089_8.ipt",
+   "transform": {
+    "origin": [
+     -60.0,
+     50.0,
+     162
+    ],
+    "lx": [
+     1,
+     0,
+     0
+    ],
+    "ly": [
+     0,
+     1,
+     0
+    ],
+    "lz": [
+     0,
+     0,
+     1
+    ]
+   },
+   "group": "Fasteners",
+   "partno": "GB-108",
+   "description": "Plain washer ISO 7089 - 8",
+   "material": "Steel 8.8 (zinc plated)",
+   "note": ""
+  },
+  {
+   "name": "SHCS_M8x25_4",
+   "file": "<REPO_ROOT>\\02_Hardware\\HW10_SHCS_M8x25.ipt",
+   "transform": {
+    "origin": [
+     -60.0,
+     50.0,
+     163.6
+    ],
+    "lx": [
+     1,
+     0,
+     0
+    ],
+    "ly": [
+     0,
+     -1,
+     0
+    ],
+    "lz": [
+     0,
+     0,
+     -1
+    ]
+   },
+   "group": "Fasteners",
+   "partno": "GB-107",
+   "description": "Hex socket head cap screw ISO 4762 M8x25",
+   "material": "Steel 8.8 (zinc plated)",
+   "note": ""
+  },
+  {
+   "name": "SHCS_M5x12_In_PX_1",
+   "file": "<REPO_ROOT>\\02_Hardware\\HW12_SHCS_M5x12.ipt",
+   "transform": {
+    "origin": [
+     76.0,
+     31.8198,
+     131.8198
+    ],
+    "lx": [
+     0,
+     -1,
+     0
+    ],
+    "ly": [
+     0,
+     0,
+     1
+    ],
+    "lz": [
+     -1,
+     0,
+     0
+    ]
+   },
+   "group": "Fasteners",
+   "partno": "GB-109",
+   "description": "Hex socket head cap screw ISO 4762 M5x12",
+   "material": "Steel 8.8 (zinc plated)",
+   "note": ""
+  },
+  {
+   "name": "SHCS_M5x12_In_PX_2",
+   "file": "<REPO_ROOT>\\02_Hardware\\HW12_SHCS_M5x12.ipt",
+   "transform": {
+    "origin": [
+     76.0,
+     -31.8198,
+     131.8198
+    ],
+    "lx": [
+     0,
+     -1,
+     0
+    ],
+    "ly": [
+     0,
+     0,
+     1
+    ],
+    "lz": [
+     -1,
+     0,
+     0
+    ]
+   },
+   "group": "Fasteners",
+   "partno": "GB-109",
+   "description": "Hex socket head cap screw ISO 4762 M5x12",
+   "material": "Steel 8.8 (zinc plated)",
+   "note": ""
+  },
+  {
+   "name": "SHCS_M5x12_In_PX_3",
+   "file": "<REPO_ROOT>\\02_Hardware\\HW12_SHCS_M5x12.ipt",
+   "transform": {
+    "origin": [
+     76.0,
+     -31.8198,
+     68.1802
+    ],
+    "lx": [
+     0,
+     -1,
+     0
+    ],
+    "ly": [
+     0,
+     0,
+     1
+    ],
+    "lz": [
+     -1,
+     0,
+     0
+    ]
+   },
+   "group": "Fasteners",
+   "partno": "GB-109",
+   "description": "Hex socket head cap screw ISO 4762 M5x12",
+   "material": "Steel 8.8 (zinc plated)",
+   "note": ""
+  },
+  {
+   "name": "SHCS_M5x12_In_PX_4",
+   "file": "<REPO_ROOT>\\02_Hardware\\HW12_SHCS_M5x12.ipt",
+   "transform": {
+    "origin": [
+     76.0,
+     31.8198,
+     68.1802
+    ],
+    "lx": [
+     0,
+     -1,
+     0
+    ],
+    "ly": [
+     0,
+     0,
+     1
+    ],
+    "lz": [
+     -1,
+     0,
+     0
+    ]
+   },
+   "group": "Fasteners",
+   "partno": "GB-109",
+   "description": "Hex socket head cap screw ISO 4762 M5x12",
+   "material": "Steel 8.8 (zinc plated)",
+   "note": ""
+  },
+  {
+   "name": "SHCS_M5x12_In_NX_1",
+   "file": "<REPO_ROOT>\\02_Hardware\\HW12_SHCS_M5x12.ipt",
+   "transform": {
+    "origin": [
+     -76.0,
+     31.8198,
+     131.8198
+    ],
+    "lx": [
+     0,
+     1,
+     0
+    ],
+    "ly": [
+     0,
+     0,
+     1
+    ],
+    "lz": [
+     1,
+     0,
+     0
+    ]
+   },
+   "group": "Fasteners",
+   "partno": "GB-109",
+   "description": "Hex socket head cap screw ISO 4762 M5x12",
+   "material": "Steel 8.8 (zinc plated)",
+   "note": ""
+  },
+  {
+   "name": "SHCS_M5x12_In_NX_2",
+   "file": "<REPO_ROOT>\\02_Hardware\\HW12_SHCS_M5x12.ipt",
+   "transform": {
+    "origin": [
+     -76.0,
+     -31.8198,
+     131.8198
+    ],
+    "lx": [
+     0,
+     1,
+     0
+    ],
+    "ly": [
+     0,
+     0,
+     1
+    ],
+    "lz": [
+     1,
+     0,
+     0
+    ]
+   },
+   "group": "Fasteners",
+   "partno": "GB-109",
+   "description": "Hex socket head cap screw ISO 4762 M5x12",
+   "material": "Steel 8.8 (zinc plated)",
+   "note": ""
+  },
+  {
+   "name": "SHCS_M5x12_In_NX_3",
+   "file": "<REPO_ROOT>\\02_Hardware\\HW12_SHCS_M5x12.ipt",
+   "transform": {
+    "origin": [
+     -76.0,
+     -31.8198,
+     68.1802
+    ],
+    "lx": [
+     0,
+     1,
+     0
+    ],
+    "ly": [
+     0,
+     0,
+     1
+    ],
+    "lz": [
+     1,
+     0,
+     0
+    ]
+   },
+   "group": "Fasteners",
+   "partno": "GB-109",
+   "description": "Hex socket head cap screw ISO 4762 M5x12",
+   "material": "Steel 8.8 (zinc plated)",
+   "note": ""
+  },
+  {
+   "name": "SHCS_M5x12_In_NX_4",
+   "file": "<REPO_ROOT>\\02_Hardware\\HW12_SHCS_M5x12.ipt",
+   "transform": {
+    "origin": [
+     -76.0,
+     31.8198,
+     68.1802
+    ],
+    "lx": [
+     0,
+     1,
+     0
+    ],
+    "ly": [
+     0,
+     0,
+     1
+    ],
+    "lz": [
+     1,
+     0,
+     0
+    ]
+   },
+   "group": "Fasteners",
+   "partno": "GB-109",
+   "description": "Hex socket head cap screw ISO 4762 M5x12",
+   "material": "Steel 8.8 (zinc plated)",
+   "note": ""
+  },
+  {
+   "name": "SHCS_M5x16_Out_PY_1",
+   "file": "<REPO_ROOT>\\02_Hardware\\HW13_SHCS_M5x16.ipt",
+   "transform": {
+    "origin": [
+     33.5876,
+     66.0,
+     101.5876
+    ],
+    "lx": [
+     1,
+     0,
+     0
+    ],
+    "ly": [
+     0,
+     0,
+     1
+    ],
+    "lz": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "group": "Fasteners",
+   "partno": "GB-110",
+   "description": "Hex socket head cap screw ISO 4762 M5x16",
+   "material": "Steel 8.8 (zinc plated)",
+   "note": ""
+  },
+  {
+   "name": "SHCS_M5x16_Out_PY_2",
+   "file": "<REPO_ROOT>\\02_Hardware\\HW13_SHCS_M5x16.ipt",
+   "transform": {
+    "origin": [
+     -33.5876,
+     66.0,
+     101.5876
+    ],
+    "lx": [
+     1,
+     0,
+     0
+    ],
+    "ly": [
+     0,
+     0,
+     1
+    ],
+    "lz": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "group": "Fasteners",
+   "partno": "GB-110",
+   "description": "Hex socket head cap screw ISO 4762 M5x16",
+   "material": "Steel 8.8 (zinc plated)",
+   "note": ""
+  },
+  {
+   "name": "SHCS_M5x16_Out_PY_3",
+   "file": "<REPO_ROOT>\\02_Hardware\\HW13_SHCS_M5x16.ipt",
+   "transform": {
+    "origin": [
+     -33.5876,
+     66.0,
+     34.4124
+    ],
+    "lx": [
+     1,
+     0,
+     0
+    ],
+    "ly": [
+     0,
+     0,
+     1
+    ],
+    "lz": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "group": "Fasteners",
+   "partno": "GB-110",
+   "description": "Hex socket head cap screw ISO 4762 M5x16",
+   "material": "Steel 8.8 (zinc plated)",
+   "note": ""
+  },
+  {
+   "name": "SHCS_M5x16_Out_PY_4",
+   "file": "<REPO_ROOT>\\02_Hardware\\HW13_SHCS_M5x16.ipt",
+   "transform": {
+    "origin": [
+     33.5876,
+     66.0,
+     34.4124
+    ],
+    "lx": [
+     1,
+     0,
+     0
+    ],
+    "ly": [
+     0,
+     0,
+     1
+    ],
+    "lz": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "group": "Fasteners",
+   "partno": "GB-110",
+   "description": "Hex socket head cap screw ISO 4762 M5x16",
+   "material": "Steel 8.8 (zinc plated)",
+   "note": ""
+  },
+  {
+   "name": "SHCS_M5x16_Out_NY_1",
+   "file": "<REPO_ROOT>\\02_Hardware\\HW13_SHCS_M5x16.ipt",
+   "transform": {
+    "origin": [
+     33.5876,
+     -66.0,
+     101.5876
+    ],
+    "lx": [
+     1,
+     0,
+     0
+    ],
+    "ly": [
+     0,
+     0,
+     -1
+    ],
+    "lz": [
+     0,
+     1,
+     0
+    ]
+   },
+   "group": "Fasteners",
+   "partno": "GB-110",
+   "description": "Hex socket head cap screw ISO 4762 M5x16",
+   "material": "Steel 8.8 (zinc plated)",
+   "note": ""
+  },
+  {
+   "name": "SHCS_M5x16_Out_NY_2",
+   "file": "<REPO_ROOT>\\02_Hardware\\HW13_SHCS_M5x16.ipt",
+   "transform": {
+    "origin": [
+     -33.5876,
+     -66.0,
+     101.5876
+    ],
+    "lx": [
+     1,
+     0,
+     0
+    ],
+    "ly": [
+     0,
+     0,
+     -1
+    ],
+    "lz": [
+     0,
+     1,
+     0
+    ]
+   },
+   "group": "Fasteners",
+   "partno": "GB-110",
+   "description": "Hex socket head cap screw ISO 4762 M5x16",
+   "material": "Steel 8.8 (zinc plated)",
+   "note": ""
+  },
+  {
+   "name": "SHCS_M5x16_Out_NY_3",
+   "file": "<REPO_ROOT>\\02_Hardware\\HW13_SHCS_M5x16.ipt",
+   "transform": {
+    "origin": [
+     -33.5876,
+     -66.0,
+     34.4124
+    ],
+    "lx": [
+     1,
+     0,
+     0
+    ],
+    "ly": [
+     0,
+     0,
+     -1
+    ],
+    "lz": [
+     0,
+     1,
+     0
+    ]
+   },
+   "group": "Fasteners",
+   "partno": "GB-110",
+   "description": "Hex socket head cap screw ISO 4762 M5x16",
+   "material": "Steel 8.8 (zinc plated)",
+   "note": ""
+  },
+  {
+   "name": "SHCS_M5x16_Out_NY_4",
+   "file": "<REPO_ROOT>\\02_Hardware\\HW13_SHCS_M5x16.ipt",
+   "transform": {
+    "origin": [
+     33.5876,
+     -66.0,
+     34.4124
+    ],
+    "lx": [
+     1,
+     0,
+     0
+    ],
+    "ly": [
+     0,
+     0,
+     -1
+    ],
+    "lz": [
+     0,
+     1,
+     0
+    ]
+   },
+   "group": "Fasteners",
+   "partno": "GB-110",
+   "description": "Hex socket head cap screw ISO 4762 M5x16",
+   "material": "Steel 8.8 (zinc plated)",
+   "note": ""
+  },
+  {
+   "name": "Drain_Plug_M12",
+   "file": "<REPO_ROOT>\\02_Hardware\\HW14_Plug_M12x1.5.ipt",
+   "transform": {
+    "origin": [
+     -70,
+     0.0,
+     29.5
+    ],
+    "lx": [
+     0,
+     -1,
+     0
+    ],
+    "ly": [
+     0,
+     0,
+     1
+    ],
+    "lz": [
+     -1,
+     0,
+     0
+    ]
+   },
+   "group": "Plugs",
+   "partno": "GB-111",
+   "description": "Drain plug M12x1.5 with bonded seal",
+   "material": "Steel 8.8 / NBR",
+   "note": ""
+  },
+  {
+   "name": "Breather_M10",
+   "file": "<REPO_ROOT>\\02_Hardware\\HW15_Breather_M10x1.5.ipt",
+   "transform": {
+    "origin": [
+     34.0,
+     0.0,
+     162
+    ],
+    "lx": [
+     1,
+     0,
+     0
+    ],
+    "ly": [
+     0,
+     1,
+     0
+    ],
+    "lz": [
+     0,
+     0,
+     1
+    ]
+   },
+   "group": "Plugs",
+   "partno": "GB-112",
+   "description": "Breather / filler plug M10x1.5",
+   "material": "Steel 8.8 / NBR",
+   "note": ""
+  },
+  {
+   "name": "OilSeal_In_PX",
+   "file": "<REPO_ROOT>\\02_Hardware\\HW17_OilSeal_36x52x7.ipt",
+   "transform": {
+    "origin": [
+     69,
+     0,
+     100
+    ],
+    "lx": [
+     0,
+     1,
+     0
+    ],
+    "ly": [
+     0,
+     0,
+     1
+    ],
+    "lz": [
+     1,
+     0,
+     0
+    ]
+   },
+   "group": "Seals",
+   "partno": "GB-115",
+   "description": "Oil seal DIN 3760 36x52x7 NBR (input shaft)",
+   "material": "NBR 70 Shore A",
+   "note": ""
+  },
+  {
+   "name": "OilSeal_In_NX",
+   "file": "<REPO_ROOT>\\02_Hardware\\HW17_OilSeal_36x52x7.ipt",
+   "transform": {
+    "origin": [
+     -69,
+     0,
+     100
+    ],
+    "lx": [
+     0,
+     -1,
+     0
+    ],
+    "ly": [
+     0,
+     0,
+     1
+    ],
+    "lz": [
+     -1,
+     0,
+     0
+    ]
+   },
+   "group": "Seals",
+   "partno": "GB-115",
+   "description": "Oil seal DIN 3760 36x52x7 NBR (input shaft)",
+   "material": "NBR 70 Shore A",
+   "note": ""
+  },
+  {
+   "name": "OilSeal_Out_PY",
+   "file": "<REPO_ROOT>\\02_Hardware\\HW18_OilSeal_40x55x8.ipt",
+   "transform": {
+    "origin": [
+     0,
+     58,
+     68
+    ],
+    "lx": [
+     1,
+     0,
+     0
+    ],
+    "ly": [
+     0,
+     0,
+     -1
+    ],
+    "lz": [
+     0,
+     1,
+     0
+    ]
+   },
+   "group": "Seals",
+   "partno": "GB-116",
+   "description": "Oil seal DIN 3760 40x55x8 NBR (output shaft)",
+   "material": "NBR 70 Shore A",
+   "note": ""
+  },
+  {
+   "name": "OilSeal_Out_NY",
+   "file": "<REPO_ROOT>\\02_Hardware\\HW18_OilSeal_40x55x8.ipt",
+   "transform": {
+    "origin": [
+     0,
+     -58,
+     68
+    ],
+    "lx": [
+     1,
+     0,
+     0
+    ],
+    "ly": [
+     0,
+     0,
+     1
+    ],
+    "lz": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "group": "Seals",
+   "partno": "GB-116",
+   "description": "Oil seal DIN 3760 40x55x8 NBR (output shaft)",
+   "material": "NBR 70 Shore A",
+   "note": ""
+  }
+ ],
+ "bom": [
+  {
+   "item": 1,
+   "partno": "GB-101",
+   "description": "Gearbox Housing",
+   "qty": 1,
+   "material": "AlSi7Mg0.3-T6",
+   "standard": "GB-101"
+  },
+  {
+   "item": 2,
+   "partno": "GB-102",
+   "description": "Top Cover",
+   "qty": 1,
+   "material": "AlSi7Mg0.3-T6",
+   "standard": "GB-102"
+  },
+  {
+   "item": 3,
+   "partno": "GB-103A",
+   "description": "Bearing Retainer Input (6208) with oil seal seat D52x6",
+   "qty": 2,
+   "material": "S235JR (1.0038)",
+   "standard": "GB-103A"
+  },
+  {
+   "item": 4,
+   "partno": "GB-103B",
+   "description": "Bearing Retainer Output (6209) with oil seal seat D55x6",
+   "qty": 2,
+   "material": "S235JR (1.0038)",
+   "standard": "GB-103B"
+  },
+  {
+   "item": 5,
+   "partno": "GB-104",
+   "description": "Gasket, flat 2.4x1.5, closed loop 98x78 R6",
+   "qty": 1,
+   "material": "NBR 70 Shore A",
+   "standard": "GB-104"
+  },
+  {
+   "item": 6,
+   "partno": "GB-105A",
+   "description": "Worm Shaft (integral worm z1=2, m=2, q=12, LH)",
+   "qty": 1,
+   "material": "C45 (1.0503)",
+   "standard": "GB-105A"
+  },
+  {
+   "item": 7,
+   "partno": "GB-105B",
+   "description": "Output Shaft (wheel seat D26, keyseat 8x7x16)",
+   "qty": 1,
+   "material": "C45 (1.0503)",
+   "standard": "GB-105B"
+  },
+  {
+   "item": 8,
+   "partno": "GB-106A",
+   "description": "Ball bearing 6208 (40x80x18), simplified",
+   "qty": 2,
+   "material": "100Cr6 (bearing steel)",
+   "standard": "ISO 15 / SKF 6208"
+  },
+  {
+   "item": 9,
+   "partno": "GB-106B",
+   "description": "Ball bearing 6209 (45x85x19), simplified",
+   "qty": 2,
+   "material": "100Cr6 (bearing steel)",
+   "standard": "ISO 15 / SKF 6209"
+  },
+  {
+   "item": 10,
+   "partno": "GB-107",
+   "description": "Hex socket head cap screw M8x25",
+   "qty": 4,
+   "material": "Steel 8.8 (zinc plated)",
+   "standard": "ISO 4762"
+  },
+  {
+   "item": 11,
+   "partno": "GB-108",
+   "description": "Plain washer 8 (16x8.4x1.6)",
+   "qty": 4,
+   "material": "Steel 8.8 (zinc plated)",
+   "standard": "ISO 7089"
+  },
+  {
+   "item": 12,
+   "partno": "GB-109",
+   "description": "Hex socket head cap screw M5x12",
+   "qty": 8,
+   "material": "Steel 8.8 (zinc plated)",
+   "standard": "ISO 4762"
+  },
+  {
+   "item": 13,
+   "partno": "GB-110",
+   "description": "Hex socket head cap screw M5x16",
+   "qty": 8,
+   "material": "Steel 8.8 (zinc plated)",
+   "standard": "ISO 4762"
+  },
+  {
+   "item": 14,
+   "partno": "GB-111",
+   "description": "Drain plug M12x1.5 with bonded seal, hex AF18",
+   "qty": 1,
+   "material": "Steel 8.8 / NBR",
+   "standard": "DIN 910 (simplified)"
+  },
+  {
+   "item": 15,
+   "partno": "GB-112",
+   "description": "Breather / filler plug M10x1.5, hex AF17",
+   "qty": 1,
+   "material": "Steel 8.8 / NBR",
+   "standard": "DIN 3401 (simplified)"
+  },
+  {
+   "item": 16,
+   "partno": "GB-113",
+   "description": "Worm Wheel (z2=20, m=2, LH, bore D26 keyed 8x3.3)",
+   "qty": 1,
+   "material": "CuSn12 (CuSn12-C)",
+   "standard": "GB-113 / DIN 3975"
+  },
+  {
+   "item": 17,
+   "partno": "GB-114",
+   "description": "Parallel key DIN 6885-A 8x7x16",
+   "qty": 1,
+   "material": "C45 (1.0503)",
+   "standard": "DIN 6885-A"
+  },
+  {
+   "item": 18,
+   "partno": "GB-115",
+   "description": "Oil seal DIN 3760 36x52x7 NBR (input shaft, in retainer seat)",
+   "qty": 2,
+   "material": "NBR 70 Shore A",
+   "standard": "DIN 3760 / ISO 6194"
+  },
+  {
+   "item": 19,
+   "partno": "GB-116",
+   "description": "Oil seal DIN 3760 40x55x8 NBR (output shaft, in retainer seat)",
+   "qty": 2,
+   "material": "NBR 70 Shore A",
+   "standard": "DIN 3760 / ISO 6194"
+  }
+ ]
+}

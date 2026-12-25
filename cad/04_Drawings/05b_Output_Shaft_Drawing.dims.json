@@ -1,0 +1,252 @@
+{
+  "job": "05b_Output_Shaft_Drawing",
+  "sheet": "05b_Output_Shaft_Drawing",
+  "started": "2026-12-23T16:14:00",
+  "dims": [
+    {
+      "tag": "OS_Overall_164",
+      "kind": "lin",
+      "expect": 164.0,
+      "model_mm": 164.0,
+      "raw": "164",
+      "display": "164",
+      "override": null,
+      "ok": true,
+      "note": "overall length 164 (Z -82..+82)"
+    },
+    {
+      "tag": "OS_Len_24_L",
+      "kind": "lin",
+      "expect": 24.0,
+      "model_mm": 24.0,
+      "raw": "24",
+      "display": "24",
+      "override": null,
+      "ok": true,
+      "note": "seal journal length left 24"
+    },
+    {
+      "tag": "OS_Len_19_L1",
+      "kind": "lin",
+      "expect": 19.0,
+      "model_mm": 19.0,
+      "raw": "19",
+      "display": "19",
+      "override": null,
+      "ok": true,
+      "note": "bearing seat length left 19 (dia45 k6)"
+    },
+    {
+      "tag": "OS_Len_6_L",
+      "kind": "lin",
+      "expect": 6.0,
+      "model_mm": 6.0,
+      "raw": "6",
+      "display": "6",
+      "override": null,
+      "ok": true,
+      "note": "collar width left 6"
+    },
+    {
+      "tag": "OS_Len_19_L2",
+      "kind": "lin",
+      "expect": 19.0,
+      "model_mm": 19.0,
+      "raw": "19",
+      "display": "19",
+      "override": null,
+      "ok": true,
+      "note": "intermediate journal left 19"
+    },
+    {
+      "tag": "OS_Len_20_Wheel",
+      "kind": "lin",
+      "expect": 20.0,
+      "model_mm": 20.0,
+      "raw": "20",
+      "display": "20",
+      "override": null,
+      "ok": true,
+      "note": "wheel seat length 20 (dia26 k6)"
+    },
+    {
+      "tag": "OS_Len_19_R1",
+      "kind": "lin",
+      "expect": 19.0,
+      "model_mm": 19.0,
+      "raw": "19",
+      "display": "19",
+      "override": null,
+      "ok": true,
+      "note": "intermediate journal right 19"
+    },
+    {
+      "tag": "OS_Len_6_R",
+      "kind": "lin",
+      "expect": 6.0,
+      "model_mm": 6.0,
+      "raw": "6",
+      "display": "6",
+      "override": null,
+      "ok": true,
+      "note": "collar width right 6"
+    },
+    {
+      "tag": "OS_Len_19_R2",
+      "kind": "lin",
+      "expect": 19.0,
+      "model_mm": 19.0,
+      "raw": "19",
+      "display": "19",
+      "override": null,
+      "ok": true,
+      "note": "bearing seat length right 19 (dia45 k6)"
+    },
+    {
+      "tag": "OS_Len_24_R",
+      "kind": "lin",
+      "expect": 24.0,
+      "model_mm": 24.0,
+      "raw": "24",
+      "display": "24",
+      "override": null,
+      "ok": true,
+      "note": "seal journal length right 24"
+    },
+    {
+      "tag": "OS_Len_4_L",
+      "kind": "lin",
+      "expect": 4.0,
+      "model_mm": 4.0,
+      "raw": "4",
+      "display": "4",
+      "override": null,
+      "ok": true,
+      "note": "dia32 shoulder width left 4"
+    },
+    {
+      "tag": "OS_Len_4_R",
+      "kind": "lin",
+      "expect": 4.0,
+      "model_mm": 4.0,
+      "raw": "4",
+      "display": "4",
+      "override": null,
+      "ok": true,
+      "note": "dia32 shoulder width right 4"
+    },
+    {
+      "tag": "OS_Keyseat_L_16",
+      "kind": "lin",
+      "expect": 16.0,
+      "model_mm": 16.0,
+      "raw": "16",
+      "display": "16",
+      "override": null,
+      "ok": true,
+      "note": "keyseat length 16 (Z -8..+8), ends milled square"
+    },
+    {
+      "tag": "OS_Chamfer_1x45",
+      "kind": "lin",
+      "expect": 1.0,
+      "model_mm": 1.0,
+      "raw": "1",
+      "display": "1×45°",
+      "override": "1×45°",
+      "ok": true,
+      "note": "chamfer 1x45 deg both ends (axial leg)"
+    },
+    {
+      "tag": "OS_Dia_2x54",
+      "kind": "dia",
+      "expect": 54.0,
+      "model_mm": 54.0,
+      "raw": "n54",
+      "display": "2×Ø54",
+      "override": "2×Ø54",
+      "ok": true,
+      "note": "collars 2x dia54, bearing inner-ring abutment"
+    },
+    {
+      "tag": "OS_Dia_2x45_k6",
+      "kind": "dia",
+      "expect": 45.0,
+      "model_mm": 45.0,
+      "raw": "n45",
+      "display": "2×Ø45 k6",
+      "override": "2×Ø45 k6",
+      "ok": true,
+      "note": "bearing seats 2x dia45 k6, Ra 0.8"
+    },
+    {
+      "tag": "OS_Dia_4x40_h11",
+      "kind": "dia",
+      "expect": 40.0,
+      "model_mm": 40.0,
+      "raw": "n40",
+      "display": "4×Ø40 h11",
+      "override": "4×Ø40 h11",
+      "ok": true,
+      "note": "2 seal journals (outer, Ra 0.4) + 2 intermediate journals"
+    },
+    {
+      "tag": "OS_Dia_2x32",
+      "kind": "dia",
+      "expect": 32.0,
+      "model_mm": 32.0,
+      "raw": "n32",
+      "display": "2×Ø32",
+      "override": "2×Ø32",
+      "ok": true,
+      "note": "shoulders 2x dia32, wheel axial location"
+    },
+    {
+      "tag": "OS_Dia_26_k6",
+      "kind": "dia",
+      "expect": 26.0,
+      "model_mm": 26.0,
+      "raw": "n26",
+      "display": "Ø26 k6",
+      "override": "Ø26 k6",
+      "ok": true,
+      "note": "wheel seat dia26 k6, Ra 1.6"
+    },
+    {
+      "tag": "OS_Keyseat_W_8N9",
+      "kind": "lin",
+      "expect": 8.0,
+      "model_mm": 8.0,
+      "raw": "8",
+      "display": "8 N9",
+      "override": "8 N9",
+      "ok": true,
+      "note": "keyseat width 8 N9 (X -4..+4), DIN 6885"
+    },
+    {
+      "tag": "OS_Keyseat_AxisToFloor_9",
+      "kind": "lin",
+      "expect": 9.0,
+      "model_mm": 9.0,
+      "raw": "9",
+      "display": "9",
+      "override": null,
+      "ok": true,
+      "note": "keyseat floor (-9) to shaft axis = 9 -> across 22 (13+9), depth 4.0 (13-9)"
+    }
+  ],
+  "count": 21,
+  "all_ok": true,
+  "title": "OUTPUT SHAFT - GB-105B",
+  "part_no": "GB-105B",
+  "part_name": "Output Shaft",
+  "rev": "C",
+  "material": "C45 (1.0503)",
+  "mass_kg": 1.667,
+  "model": "<REPO_ROOT>\\01_Models\\05b_Output_Shaft.ipt",
+  "pdf_pages": 1,
+  "pdf_size_mm": [
+    420.2,
+    297.0
+  ]
+}

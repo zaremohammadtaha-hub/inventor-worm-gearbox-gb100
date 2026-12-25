@@ -1,0 +1,142 @@
+{
+  "geometry": {
+    "n_theta": 360,
+    "theta_step_deg": 0.5,
+    "L_mean_mm": 18.604764168263156,
+    "L_min_mm": 11.82635683291116,
+    "L_max_mm": 26.147051673410573,
+    "Lbig_mean_mm": 18.58310824530522,
+    "nspaces_mean": 1.5805555555555555,
+    "nspaces_min": 1,
+    "nspaces_max": 2,
+    "nspaces_big_mean": 1.5638888888888889,
+    "nspaces_hist": {
+      "1": 151,
+      "2": 209
+    },
+    "contact_ratio_mean": 1.5805555555555555,
+    "nseg_mean": 1.5805555555555555,
+    "cad_min_margin_deg": -4.198386477851327,
+    "cad_margin_deg_min_per_phase": -3.229495910226282,
+    "cad_max_margin_deg": -0.09476387982294651
+  },
+  "cad_margin": {
+    "n_points": 1002,
+    "margin_mm_min": -1.5507374571239663,
+    "margin_mm_max": -0.033943713677175955,
+    "margin_mm_mean": -0.41291426293540434,
+    "margin_mm_min_abs_neg": -1.5507374571239663,
+    "neg_points": 1002,
+    "pos_points": 0,
+    "margin_deg_min": -4.192445604846169,
+    "margin_deg_max": -0.10332312578750864
+  },
+  "pitch_point_cad": {
+    "rho_mm": 20.0,
+    "beta_rel_deg": 5.044309905374286,
+    "cad_tooth_half_deg": 4.227845047312859,
+    "margin_deg": -0.816464858061427,
+    "margin_mm": -0.28500000000000136
+  },
+  "stress": {
+    "P_kW": 0.21,
+    "T2_Nm": 11.46,
+    "n_phases": 180,
+    "n_points": 4845,
+    "n_interior_points": 4777,
+    "p0_max_all_MPa": 1136.0979157527975,
+    "p0_max_all_at": {
+      "theta_deg": 56.0,
+      "Y_mm": 1.4249226665113959,
+      "rho_mm": 18.90438936835408,
+      "R_eq_mm": 0.7882956059615852,
+      "seg_len_mm": 0.5859717108963186
+    },
+    "p0_mean_all_MPa": 448.55149706081596,
+    "p0_max_seg_ge2mm_MPa": 1025.64303195686,
+    "p0_max_interior_MPa": 1022.6258532347662,
+    "p0_max_interior_at": {
+      "theta_deg": 53.0,
+      "Y_mm": 0.8459353579266939,
+      "rho_mm": 18.867442645266642,
+      "R_eq_mm": 0.876042822456691,
+      "fprime_N_mm": 35.78722920507304,
+      "bhalf_mm": 0.02227878127482638
+    },
+    "p0_mean_interior_MPa": 440.86737741531346,
+    "p0_phase_max_all": {
+      "max": 1136.0979157527975,
+      "mean": 547.3242458998137,
+      "min": 417.9905482456456
+    },
+    "p0_phase_max_interior": {
+      "max": 1022.6258532347662,
+      "mean": 531.6222778410754,
+      "min": 386.4395545496127,
+      "n_phases": 180
+    },
+    "R_eq_range_mm": [
+      0.7882956059615852,
+      10.472129997865721
+    ],
+    "R_eq_median_mm": 5.358374926960976,
+    "R_eq_interior_range_mm": [
+      0.876042822456691,
+      10.45803948210697
+    ],
+    "fprime_range_N_mm": [
+      23.5772703750633,
+      51.954209655761545
+    ],
+    "bhalf_range_mm": [
+      0.022073357596786133,
+      0.0876180601103953
+    ],
+    "scale_to_0p25kW": 1.0910894511799618,
+    "p0_max_interior_0p25kW_MPa": 1115.776280968361,
+    "p0_phase_max_interior_mean_0p25kW_MPa": 580.0474593646601,
+    "p0_phase_max_all_max_0p25kW_MPa": 1239.5844513854183,
+    "pitch_point": {
+      "R_eq_mm": 6.923790367776707,
+      "krel": -0.14442956052713496,
+      "brel_deg": 5.044309905374286,
+      "p0_at_median_fprime_MPa": 328.4103655100626,
+      "p0_at_fprime_pitch_MPa": 354.22749831103744,
+      "fprime_median_N_mm": 29.170698301209207
+    }
+  },
+  "worm_gear_data": {
+    "M_AX": 2.0,
+    "Q": 12.0,
+    "Z1": 2,
+    "Z2": 20,
+    "RATIO": 10.0,
+    "A_C": 32.0,
+    "D1": 24.0,
+    "RA1": 14.0,
+    "RF1": 9.6,
+    "D2": 40.0,
+    "RA2": 21.2,
+    "RF2": 17.65,
+    "B1": 28.0,
+    "B2": 18.0,
+    "LEAD": 12.566370614359172,
+    "GAMMA_DEG": 9.462322208025617,
+    "BACKLASH": 0.38,
+    "GROOVE_HALF_PITCH": 1.7607963267948965,
+    "ALPHA_X_DEG": 20.0,
+    "E_STAR_MPa": 80423.07411108133
+  },
+  "loads": {
+    "0.21kW": {
+      "T1_Nmm": 1432.5,
+      "T2_Nmm": 11460.0,
+      "Ft2_N": 573.0
+    },
+    "0.25kW": {
+      "T1_Nmm": 1705.357142857143,
+      "T2_Nmm": 13642.857142857143,
+      "Ft2_N": 682.1428571428571
+    }
+  }
+}
